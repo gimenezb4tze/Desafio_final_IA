@@ -14,8 +14,8 @@ O protótipo de partida, no commit `1395d01`, já tem busca, filtros e telas de 
 ## Perguntas em aberto para a equipe
 
 - [ ] **Fontes do n8n.** Quais fontes de vagas, cursos e projetos alimentarão a primeira versão? Para cada fonte escolhida, registrar o endereço, a forma de acesso e as condições de reutilização.
-- [ ] **Público da primeira entrega.** A primeira versão atenderá apenas estudantes de TDS ou incluirá também estudantes de ADS? Essa decisão define quais perfis e requisitos de escolaridade testar na demonstração.
-- [ ] **Regra do streak.** Qual ação contará como um dia de atividade? Entre as opções discutidas estão abrir a plataforma, salvar uma oportunidade ou acessar um curso ou projeto. Registrar a regra escolhida com um exemplo.
+- [x] **Público da primeira entrega.** A primeira versão atenderá exclusivamente estudantes do Técnico em Desenvolvimento de Sistemas (TDS).
+- [ ] **Regra do streak (em validação).** Qual ação contará como um dia de atividade? Entre as opções discutidas estão abrir a plataforma, salvar uma oportunidade ou acessar um curso ou projeto. Registrar a regra escolhida com um exemplo.
 
 ## Tarefas priorizadas
 
