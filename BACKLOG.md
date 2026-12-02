@@ -11,6 +11,12 @@ O protótipo de partida, no commit `1395d01`, já tem busca, filtros e telas de 
 - **Fontes externas.** **A confirmar** como acessar e reutilizar dados do Workalove, do SUAP e dos canais do IFSul. O plano parte de um catálogo com curadoria manual e links oficiais. A automação pode processar uma base cuja reutilização tenha sido confirmada enquanto o acesso direto às fontes é avaliado.
 - **Horas complementares.** **A confirmar** com a coordenação a versão aplicável à turma e as regras de contagem antes de publicar valores ou cálculos. [Regulamento de atividades complementares do TDS de Sapucaia do Sul](https://intranet.ifsul.edu.br/catalogo/download/documento/2594)
 
+## Perguntas em aberto para a equipe
+
+- [ ] **Fontes do n8n.** Quais fontes de vagas, cursos e projetos alimentarão a primeira versão? Para cada fonte escolhida, registrar o endereço, a forma de acesso e as condições de reutilização.
+- [ ] **Público da primeira entrega.** A primeira versão atenderá apenas estudantes de TDS ou incluirá também estudantes de ADS? Essa decisão define quais perfis e requisitos de escolaridade testar na demonstração.
+- [ ] **Regra do streak.** Qual ação contará como um dia de atividade? Entre as opções discutidas estão abrir a plataforma, salvar uma oportunidade ou acessar um curso ou projeto. Registrar a regra escolhida com um exemplo.
+
 ## Tarefas priorizadas
 
 **P0** prepara a entrega técnica ou resolve uma dependência institucional. **P1** fecha a demonstração web. **P, M e G** indicam esforço relativo pequeno, médio e grande.
