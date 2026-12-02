@@ -54,6 +54,26 @@ function Linha({ item, meta, onVer }) {
   )
 }
 
+function Cartao({ item, destaque, onVer }) {
+  return (
+    <li className={'cartao' + (destaque ? ' destaque' : '')}>
+      <span className="faixa" />
+      <div className="cartao-corpo">
+        <span className="tipo">{item.kind}</span>
+        <strong>{item.titulo}</strong>
+        <span className="org">{item.org}</span>
+        {destaque && <p className="resumo-card">{item.resumo}</p>}
+        <div className="cartao-rodape">
+          <span>Publicado em {item.data}</span>
+          <button className="btn-ver" onClick={() => onVer(item)}>
+            Ver
+          </button>
+        </div>
+      </div>
+    </li>
+  )
+}
+
 function Filtro({ label, valor, opcoes, onChange }) {
   return (
     <label className="filtro">
@@ -79,22 +99,34 @@ function Inicio({ q, onVer, irPara }) {
       <section className="banner">
         <img src={codigoImg} alt="" />
         <div className="banner-texto">
-          <h1>Oi, Aluno</h1>
+          <h1 id="inicio">Oi, Aluno</h1>
           <p>
             O IFstart reúne vagas, programas de entrada e cursos gratuitos para
-            alunos do curso técnico em Desenvolvimento de Sistemas. Feito por
-            alunos, para alunos.
+            alunos do curso técnico em Desenvolvimento de Sistemas.
           </p>
-          
+          <div className="atalhos">
+            <button className="stat" onClick={() => irPara('vagas')}>
+              <b>{vagas.length}</b>
+              <span>vagas</span>
+            </button>
+            <button className="stat" onClick={() => irPara('programas')}>
+              <b>{programas.length}</b>
+              <span>programas</span>
+            </button>
+            <button className="stat" onClick={() => irPara('cursos')}>
+              <b>{cursos.length}</b>
+              <span>cursos gratuitos</span>
+            </button>
+          </div>
         </div>
       </section>
       <h2>Novas hoje</h2>
       {novas.length === 0 ? (
         <Vazio texto="Nada encontrado. Tente outra palavra." />
       ) : (
-        <ul className="lista">
-          {novas.map((i) => (
-            <Linha key={i.id} item={i} meta={[i.kind, i.data]} onVer={onVer} />
+        <ul className="cartoes">
+          {novas.map((i, n) => (
+            <Cartao key={i.id} item={i} destaque={n === 0} onVer={onVer} />
           ))}
         </ul>
       )}
@@ -116,7 +148,7 @@ function Vagas({ q, onVer }) {
   )
   return (
     <>
-      <h1 className="vagas">Vagas</h1>
+      <h1 id="vagas">Vagas</h1>
       <div className="filtros">
         <Filtro label="Nível" valor={nivel} onChange={setNivel} opcoes={['Aprendiz', 'Estágio', 'Júnior']} />
         <Filtro label="Modalidade" valor={mod} onChange={setMod} opcoes={['Presencial', 'Híbrido', 'Remoto']} />
@@ -138,7 +170,7 @@ function Programas({ q, onVer }) {
   const lista = programas.filter((p) => bate(p, q))
   return (
     <>
-      <h1>Programas</h1>
+      <h1 id="programas">Programas</h1>
       <ul className="lista">
         {lista.map((p) => (
           <Linha
@@ -161,7 +193,7 @@ function Cursos({ q, onVer }) {
   const lista = cursos.filter((c) => bate(c, q) && (!tema || c.tema === tema))
   return (
     <>
-      <h1>Cursos gratuitos</h1>
+      <h1 id="cursos">Cursos gratuitos</h1>
       <div className="filtros">
         <Filtro label="Tema" valor={tema} onChange={setTema} opcoes={['Programação', 'Web', 'Dados', 'Ferramentas']} />
       </div>
@@ -177,7 +209,7 @@ function Cursos({ q, onVer }) {
 function Mundi() {
   return (
     <>
-      <h1>Mundi</h1>
+      <h1 id="mundi">Mundi</h1>
       <div className="texto">
         <h2>O que é</h2>
         <p>Um espaço para tirar dúvidas e trocar ideias com outros alunos sobre vagas, cursos e carreira.</p>
