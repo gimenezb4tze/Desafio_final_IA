@@ -4,6 +4,8 @@ O Codex encontra as skills versionadas em `.agents/skills/` ao trabalhar neste r
 
 ## Frontend e qualidade
 
+Para animar o indicador de sequência de dias, use [`$rossark-motion-skill`](.agents/skills/rossark-motion-skill/SKILL.md). No React web do IFstart, aplique os princípios de movimento com CSS ou SVG e respeite a preferência por movimento reduzido. Os templates incluídos são para React Native e SwiftUI. [Origem e licença MIT](https://github.com/rossark0/rossark-motion-skill/tree/9b20964e32f07f8ac7e2948cd175746fa4a7712f)
+
 | Recurso | Quando usar | Origem |
 | --- | --- | --- |
 | [`unslop`](.agents/skills/unslop/SKILL.md) | Refinar a identidade visual de telas existentes, com foco em composição, tipografia, espaçamento e uso de imagens | Cópia da skill local de [Damir Sokolovsky](https://github.com/heydamir/unslop), CC BY 4.0 |
