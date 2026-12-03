@@ -15,7 +15,7 @@ O protótipo de partida, no commit `1395d01`, já tem busca, filtros e telas de 
 
 - [ ] **Fontes do n8n.** Quais fontes de vagas, cursos e projetos alimentarão a primeira versão? Para cada fonte escolhida, registrar o endereço, a forma de acesso e as condições de reutilização.
 - [x] **Público da primeira entrega.** A primeira versão atenderá exclusivamente estudantes do Técnico em Desenvolvimento de Sistemas (TDS).
-- [ ] **Regra do streak (em validação).** Qual ação contará como um dia de atividade? Entre as opções discutidas estão abrir a plataforma, salvar uma oportunidade ou acessar um curso ou projeto. Registrar a regra escolhida com um exemplo.
+- [x] **Regra do streak.** Abrir, pelo IFstart, o link oficial de uma vaga, curso ou projeto conta como atividade. A primeira abertura válida do dia conta uma vez, no horário de Brasília.
 
 ## Tarefas priorizadas
 
@@ -37,7 +37,7 @@ O protótipo de partida, no commit `1395d01`, já tem busca, filtros e telas de 
 | P1 | IF-12 | Persistir favoritos no navegador | Lista de salvos disponível após recarregar | Salvar e remover funcionam nos detalhes, e a lista reflete as duas ações após recarregar a página. | IF-03 para fechar os IDs | M |
 | P1 | IF-13 | Validar o fluxo e ensaiar o pitch | Demonstração repetível com uma oportunidade real | Ensaiar busca, filtro, detalhes, link, favorito após recarregar e consulta de horas. Mostrar a habilidade extraída e um curso ou projeto relacionado. Conferir tela estreita, uso por teclado, lint e build. | IF-08 a IF-12 | M |
 
-A calculadora pode entrar após a validação das regras. O streak é candidato à primeira versão, com ação diária a definir. Pontuação por certificados e destaque visual de habilidades ficam para uma etapa futura. O Mundi pode ficar fora do roteiro enquanto o botão de acesso estiver sem destino.
+A calculadora pode entrar após a validação das regras. O streak é candidato à primeira versão e conta a abertura de um link oficial. Pontuação por certificados e destaque visual de habilidades ficam para uma etapa futura. O Mundi pode ficar fora do roteiro enquanto o botão de acesso estiver sem destino.
 
 ## Ordem e trabalho em paralelo
 
