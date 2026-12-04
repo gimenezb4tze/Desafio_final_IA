@@ -56,7 +56,18 @@ Fonte consultada em 04/12/2026: *CBL-DESAFIO-FINAL*, pp. 2–15 para as etapas e
 4. **IA e recomendação.** Reproduzir o [modelo local e a validação da IF-05](ENTREGA-DADOS.md#if-05--recomendação-executável) para conferir escolaridade, habilidades e preferências do perfil.
 5. **Interface ensaiada com exemplos.** Rodar os [comandos do repositório](AGENTS.md#comandos-do-projeto). Seguir as ações e comparar os resultados descritos no [ensaio no navegador](DEMONSTRACAO.md#ensaio-no-navegador). Repetir com dados reais após IF-09 e IF-10.
 
-No checkout conferido, o frontend lê exemplos locais. A verificação de fontes foi manual e a IA foi executada localmente sobre a amostra. A ingestão agendada e o consumo da saída no n8n seguem com Mohamad. O aceite da IF-08 pede que outra pessoa siga as instruções do pacote e obtenha saída com dados reais. Registrar nesse momento o commit, o ambiente e o resultado da execução.
+O [registro de reprodução da IF-08](BACKLOG.md#registro-de-reprodução-da-if-08) reúne os comandos e a evidência do pré-teste em clone limpo. O aceite da reprodução segue aberto até o retorno da segunda pessoa da equipe.
+
+### Evidências da integração no n8n
+
+Verificação em 04/12/2026. As branches publicadas do projeto e os PRs consultados ainda aguardam a exportação do workflow e um registro de execução.
+
+| Etapa | Evidência disponível | Teste integrado pendente |
+| --- | --- | --- |
+| Consulta a fontes e agendamento | O grupo relatou no WhatsApp um teste local bem-sucedido de uma API de vagas. O relatório de teste ainda precisa do nome ou endpoint da fonte, da amostra da resposta e do identificador da execução. | Executar a consulta agendada no n8n e guardar a fonte, o identificador, os campos retornados e a saída. Validar também a fonte de cursos. |
+| Leitura da curadoria | Planilha conferida com o CSV e permissão de leitor concedida a Mohamad. A confirmação de leitura pelo n8n segue aberta. | Executar a leitura da aba `projetos_ensino` e conferir o filtro de aprovação com uma cópia de teste identificada. |
+| Produção de recomendações | Os scripts locais reproduziram a análise, a recomendação e a validação da amostra. | Registrar uma execução que alimente o modelo com os dados do fluxo e consuma o JSON gerado. |
+| Duplicatas e encerramentos | A análise e a validação locais registraram, respectivamente, a contagem de duplicatas da amostra e a exclusão de vagas encerradas das recomendações. | Reexecutar com a mesma entrada e comparar os IDs. Marcar uma oportunidade como encerrada, reexecutar e verificar sua retirada da saída ativa. |
 
 ### Repasses para avaliação e integração
 

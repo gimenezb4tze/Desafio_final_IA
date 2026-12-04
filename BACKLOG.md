@@ -79,3 +79,19 @@ Bryan assumiu IF-02, IF-04 e IF-07 de Manuela e IF-05 de Nick. A carga registra 
 | IF-04 | Reproduzida na amostra | Em 04/12/2026, rodou localmente com Python 3.14.7. Os 8 registros únicos, sem duplicatas, geraram a mesma [saída exploratória](analise/resultado-exploratorio.json) byte a byte. A repetição com o catálogo da IF-03 segue no ensaio de integração. |
 | IF-05 | Reproduzida na amostra | Em 04/12/2026, a [recomendação](analise/resultado-recomendacoes.json) e a [validação](analise/validacao.json) rodaram localmente com Python 3.14.7 e coincidiram byte a byte com as saídas versionadas. Foram 12 verificações, sem divergências na saída final. O repasse para integração segue nas IF-06 e IF-09. |
 | IF-07 | Aberta, aguarda resposta | Consulta enviada em 04/12/2026 à [coordenação de TDS de Sapucaia do Sul](https://www.sapucaia.ifsul.edu.br/cursos-em-sapucaia). Registrar a resposta sobre matriz 254, transição e casos omissos nas [regras por matriz](HORAS-COMPLEMENTARES.md). |
+| IF-08 | Aberta, validação independente solicitada | Pré-teste de Bryan em clone limpo concluído. Pedido entregue a Nick em 04/12/2026. Aguardam-se a execução de Nick e as evidências do teste integrado descritas na [entrega técnica](ENTREGA-TECNICA.md#evidências-da-integração-no-n8n). |
+
+### Registro de reprodução da IF-08
+
+Pré-teste de Bryan em 04/12/2026, com Python 3.14.7 no Windows e checkout limpo do [commit bcf1a47](https://github.com/gimenezb4tze/Desafio_final_IA/commit/bcf1a473d68d04c5901b5285fdc9e05b50f4a92f). Os três comandos foram executados na raiz, conforme as [instruções da entrega de dados](ENTREGA-DADOS.md).
+
+```powershell
+python -B analise/explorar.py --saida analise/resultado-exploratorio.json
+python -B analise/recomendar.py --data 2026-12-04 --saida analise/resultado-recomendacoes.json
+python -B analise/validar.py --saida analise/validacao.json
+git diff -- analise/resultado-exploratorio.json analise/resultado-recomendacoes.json analise/validacao.json
+```
+
+Os três JSONs coincidiram byte a byte com os arquivos no commit. A análise contou 8 registros únicos. Os perfis `tds-uma-lacuna` e `tds-duas-lacunas` receberam a vaga da Proceconta (`vaga-pandape-3408589`). A validação executou 12 verificações com zero divergências. No Windows, o Git avisou sobre conversão de LF para CRLF e o comando `git diff` confirmou o conteúdo.
+
+Nick recebeu o roteiro para o mesmo commit e o pedido de retorno com a versão do Python, os resultados, eventuais erros e os passos em que precisou de ajuda. O registro da execução dele fica pendente até o retorno.
