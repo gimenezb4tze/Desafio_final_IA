@@ -5,6 +5,8 @@ Repositório de desenvolvimento do desafio final de ia &amp; dados
 
 - [Proposta, decisões e roteiro de validação](CONTEXTO.MD)
 - [Backlog e cinco frentes de trabalho](BACKLOG.md)
+- [Escopo, requisitos e evidências da entrega técnica](ENTREGA-TECNICA.md)
+- [Roteiro, ensaio e pitch](DEMONSTRACAO.md)
 - [Instruções de desenvolvimento](AGENTS.md)
 - [Skills do projeto](SKILLS.MD)
 

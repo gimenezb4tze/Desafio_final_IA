@@ -2,6 +2,8 @@
 
 A primeira demonstração deve permitir que um estudante de TDS do IFSul encontre uma vaga compatível, identifique uma habilidade pedida, encontre um curso ou projeto relacionado, abra a fonte oficial, salve a oportunidade e consulte as regras de horas complementares.
 
+O [caderno da entrega técnica](ENTREGA-TECNICA.md) reúne o recorte, as perguntas de pesquisa, as evidências por requisito e os repasses para Bryan. O [roteiro da demonstração](DEMONSTRACAO.md) registra o ensaio do protótipo e os casos que precisam rodar no fluxo integrado.
+
 O protótipo de partida, no commit `1395d01`, já tem busca, filtros e telas de detalhes. O [catálogo](frontend/src/data.js) usa exemplos, os botões de candidatura e acesso estão sem destino e os favoritos se perdem ao recarregar. Projetos e horas complementares ainda precisam de um espaço na [interface](frontend/src/App.jsx). Veja também o [contexto do projeto](CONTEXTO.MD).
 
 ## Requisitos e pontos a confirmar
