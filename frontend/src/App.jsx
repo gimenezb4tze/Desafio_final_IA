@@ -102,7 +102,7 @@ function Inicio({ q, onVer, irPara }) {
           <h1 id="inicio">Oi, Aluno</h1>
           <p>
             O IFstart reúne vagas, programas de entrada e cursos gratuitos para
-            alunos do curso técnico em Desenvolvimento de Sistemas.
+            alunos do curso técnico em Desenvolvimento de Sistemas. 
           </p>
           <div className="atalhos">
             <button className="stat" onClick={() => irPara('vagas')}>
@@ -132,9 +132,16 @@ function Inicio({ q, onVer, irPara }) {
       )}
       <aside className="mundi-bloco">
         <span>Ficou com dúvida? Pergunte no Mundi.</span>
-        <button className="link" onClick={() => irPara('mundi')}>
+        <a
+          className="link"
+          href="https://mundi.ifsul.edu.br/portal/sobre.php"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
           Conhecer o Mundi
-        </button>
+        </a>
+
+
       </aside>
     </>
   )
@@ -215,7 +222,19 @@ function Mundi() {
         <p>Um espaço para tirar dúvidas e trocar ideias com outros alunos sobre vagas, cursos e carreira.</p>
         <h2>Como usar</h2>
         <p>Entre, escolha um assunto e faça sua pergunta. Quem já passou por isso responde.</p>
-        <button className="btn-cta">Acessar o Mundi</button>
+        
+        <button>
+        <a
+          className="link"
+          href="https://mundi.ifsul.edu.br/portal/sobre.php"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+
+          Mundi
+        </a>
+        </button>
+
       </div>
     </>
   )
