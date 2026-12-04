@@ -1,0 +1,78 @@
+{
+  "id": "ifstartAmostra01",
+  "name": "IFstart - Resumir situacao da amostra",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "e7918db4-d95e-4631-8d11-36955da4f725",
+      "name": "Executar manualmente",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "url": "https://raw.githubusercontent.com/gimenezb4tze/Desafio_final_IA/7bb822f2e0d176809c07563b32c4b6dc79c24f61/dados/amostra-bruta.json",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "0dece8c0-541e-4ebe-9c0e-620efe8874ef",
+      "name": "Ler amostra versionada",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const { consulta_em, registros } = $input.first().json;\nif (typeof consulta_em !== 'string' || !Array.isArray(registros)) {\n  throw new Error('A amostra deve conter consulta_em e uma lista de registros.');\n}\n\nconst por_situacao = { aberto: [], encerrado: [], historico: [], revisao: [] };\nfor (const { id, status } of registros) {\n  if (typeof id !== 'string' || !id) {\n    throw new Error('Todo registro precisa de um ID.');\n  }\n  const situacao = Object.hasOwn(por_situacao, status) ? status : 'revisao';\n  por_situacao[situacao].push(id);\n}\n\nreturn [{ json: { consulta_em, total: registros.length, por_situacao } }];"
+      },
+      "id": "69ed28e2-840f-497a-9d7d-d953605c2a42",
+      "name": "Agrupar por situação",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Executar manualmente": {
+      "main": [
+        [
+          {
+            "node": "Ler amostra versionada",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ler amostra versionada": {
+      "main": [
+        [
+          {
+            "node": "Agrupar por situação",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false
+}

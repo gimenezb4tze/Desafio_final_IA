@@ -2,13 +2,15 @@
 
 ## IF-01 — Problema, público e recorte
 
+**Entrega final até segunda-feira, 7 de dezembro de 2026, às 23h59, no horário de Brasília.** O pacote técnico é o projeto final completo, com aplicação web funcional, dados reais rastreáveis, IA aplicada, análise exploratória, uma automação em execução no n8n, instruções de reprodução e evidências para avaliação e pitch.
+
 Um estudante do Técnico em Desenvolvimento de Sistemas (TDS) do IFSul Câmpus Sapucaia do Sul precisa garimpar anúncios em fontes diferentes, conferir se seu curso é aceito e descobrir como se preparar para os requisitos que ainda não domina. A frequência dessa dificuldade entre estudantes será verificada no ensaio com o público.
 
 **Big Idea** — Formação técnica e entrada no mercado de tecnologia.
 
 **Challenge** — Como ajudar estudantes de TDS do IFSul Sapucaia do Sul a encontrar vagas às quais podem se candidatar e uma forma de desenvolver as habilidades que ainda faltam?
 
-O percurso prioritário parte do perfil com habilidades autodeclaradas, interesses e modalidade de trabalho preferida. O estudante recebe uma recomendação explicada de estágio ou aprendizagem na área de tecnologia. A escolaridade e as demais condições obrigatórias vêm da publicação original. A explicação distingue requisitos atendidos, habilidades ausentes e diferenciais. Se faltar uma ou duas habilidades, o IFstart indica um curso gratuito ou projeto de ensino relacionado. A interface também deve abrir o destino oficial, persistir favoritos e permitir a consulta de horas complementares. A sequência de dias é opcional.
+O estudante preenche o perfil com habilidades autodeclaradas, interesses e modalidade de trabalho preferida. Pode buscar e filtrar oportunidades e recebe uma recomendação explicada de estágio ou aprendizagem em tecnologia. A escolaridade e as demais condições obrigatórias vêm da publicação original. A explicação distingue requisitos atendidos, habilidades ausentes e diferenciais. Se faltar uma ou duas habilidades, o IFstart indica um curso gratuito ou projeto de ensino relacionado. O estudante abre a fonte oficial, salva ou remove a vaga e consulta as horas complementares pela matriz do seu vínculo acadêmico.
 
 ### Guiding Questions
 
@@ -18,23 +20,28 @@ O percurso prioritário parte do perfil com habilidades autodeclaradas, interess
 | 2 | Quais fontes oferecem vagas e capacitações adequadas ao público? | Anúncios originais podem informar a escolaridade e os requisitos. O Moodle do IFRS fornece fichas públicas de cursos. Jooble Brasil, Microsoft Learn e EV.G são candidatos à ingestão. Projetos de ensino do IFSul entram pela planilha de curadoria. Ver a [origem dos dados](#origem-dos-dados). | Mohamad verifica cobertura, acesso gratuito, termos e qualidade das respostas. Bryan mantém a amostra e aprova os projetos. Mohamad recebeu acesso de leitor à planilha e ainda precisa confirmar a leitura pelo n8n. |
 | 3 | Como ligar uma habilidade ausente a uma capacitação? | Comparar habilidades técnicas explícitas com o perfil e conferir o conteúdo na ficha oficial do curso ou projeto. Um curso de redes só justifica a indicação quando sua ementa sustenta essa relação. O [cenário de ensaio](DEMONSTRACAO.md#casos-com-fontes-reais) registra a expectativa revisada manualmente. | Bryan registra a comparação e os erros em [IF-05](ENTREGA-DADOS.md#if-05--recomendação-executável). |
 | 4 | O estudante entende a indicação e consegue agir? | O protótipo permite buscar e abrir detalhes. Com o [roteiro](DEMONSTRACAO.md), o estudante deverá explicar a indicação e localizar a capacitação e a ação oficial sem ajuda. | Bryan observa estudantes de TDS no fluxo integrado e registra dificuldades. |
-| 5 | Como orientar sobre atividades complementares? | A matriz 254 (2022/1) registra 300 h. A matriz 669 (2026/1) registra 210 h, divididas em 150 h básicas e 60 h técnicas pelo Anexo I do PPC reformulado. [Vigência e regras](HORAS-COMPLEMENTARES.md) | Bryan encaminha as dúvidas sobre a aplicação do art. 7 de 2022/1, transições e casos omissos. |
+| 5 | Como orientar sobre atividades complementares? | A matriz 254 (2022/1) registra 300 h. A matriz 669 (2026/1) registra 210 h, divididas em 150 h básicas e 60 h técnicas pelo Anexo I do PPC reformulado. [Vigência e regras](HORAS-COMPLEMENTARES.md) | Exibir a fonte por regra e marcar dúvidas de interpretação ou transição como “a confirmar com a coordenação”. |
 
-### Requisitos do enunciado e evidências
+### Critérios da entrega final
 
-Fonte consultada em 04/12/2026: *CBL-DESAFIO-FINAL*, pp. 2–15 para as etapas e perguntas, p. 16 para os requisitos técnicos e p. 17 para a entrega. O PDF foi consultado na cópia fornecida à equipe. A p. 17 permite avaliação da parte técnica sem interface. A demonstração web é o percurso de produto acordado pela equipe.
+O enunciado *CBL-DESAFIO-FINAL* orienta as etapas e perguntas (pp. 2–15), os requisitos técnicos (p. 16) e a entrega (p. 17). Bryan definiu o prazo, o escopo do projeto completo e o aceite de uma automação funcional em 04/12/2026. Estados da tabela conferidos sobre a `main` após o PR #5, no commit `c4eb06c`.
 
-| Requisito | Evidência para a avaliação | Estado em 04/12/2026 |
-| --- | --- | --- |
-| IA aplicada ao problema real (p. 16) | Entrada com perfil e anúncios reais, saída registrada da IA e comparação com a revisão humana para elegibilidade, habilidades e capacitação. | [IF-05 executada sobre a amostra](ENTREGA-DADOS.md#if-05--recomendação-executável). |
-| Limpeza e tratamento de dados reais (p. 16) | Amostra com fonte, data de consulta e URL original. Comparação antes/depois para nulos, duplicatas, formatos e padronização. | [Amostra da IF-02 conferida](dados/amostra-bruta.json). Aguardando a saída da IF-03. |
-| Análise exploratória antes do uso (p. 16) | Relatório gerado sobre a amostra limpa, com volume por fonte, dados ausentes, escolaridade, habilidades e limites da amostra. | [Análise preliminar executada](analise/resultado-exploratorio.json). Falta repetir sobre a saída da IF-03. |
-| Automação de um processo (p. 16) | Exportação e instruções do workflow n8n. Execução agendada com fontes validadas, projetos aprovados, saída da IA, repetição sem duplicatas e retirada de itens encerrados. | Aguardando validação das fontes na IF-14 e execução da IF-06. |
-| Parte técnica funcional com dados reais, viável e entregue antes do pitch (p. 17) | Uma segunda pessoa da equipe executa o pacote e confere a saída com dados reais antes da apresentação. | Reprodução independente da amostra validada na IF-08. A execução integrada do n8n segue pendente. |
-| Documentação das perguntas, respostas e origem dos dados (p. 17) | Perguntas priorizadas, respostas com fontes, data da consulta e registro das fontes efetivamente usadas no pacote. | Fontes, data e limites da amostra em [Dados e recomendações](ENTREGA-DADOS.md). Atualizar após a IF-06. |
-| Pitch final (p. 17) | Roteiro e ensaio com registro dos testes e resultados. | [Pitch e ensaio inicial](DEMONSTRACAO.md) preparados. IF-13 segue aberta até o ensaio integrado. |
+| Parte da entrega | Responsável | Evidência disponível e trabalho restante | Como conferir até o prazo |
+| --- | --- | --- | --- |
+| IA aplicada ao problema real (p. 16, IF-05) | Bryan | Modelo e [validação versionada](analise/validacao.json) com dois perfis. Conferir a saída sobre os dados do pacote final. | Comparar a elegibilidade, as lacunas e a capacitação com os anúncios e a ementa. Passar pelos casos de técnico, superior, ambiguidade e oportunidade encerrada. |
+| Dados reais e limpeza (p. 16, IF-02 e IF-03) | Bryan e Nick | A [amostra bruta](dados/amostra-bruta.json) e a curadoria estão registradas. Falta entregar o catálogo limpo com a comparação antes/depois. | Conferir IDs, fonte, URL, data, prazo, escolaridade e situação. Registrar nulos, duplicatas e formatos corrigidos. Confirmar os destinos publicados e a situação das oportunidades usadas. |
+| Análise exploratória (p. 16, IF-04) | Bryan | A [análise da amostra](analise/resultado-exploratorio.json) foi reproduzida. Falta repetir sobre a entrada limpa do pacote final. | Rodar o script antes de aplicar a IA e conferir volume, dados ausentes, escolaridade, habilidades e limites da amostra. |
+| Automação (p. 16) | Mohamad, com evidência no pacote por Bryan | Workflow de resumo executado no n8n. A integração completa das fontes segue nas IF-06 e IF-14. [Registro da execução](automacao/resumo-amostra.execucao.json) | Reexecutar o workflow e conferir a data da consulta, os 8 registros e os IDs por situação. |
+| Perfil, busca, catálogo e recomendações (IF-09) | Samuel | Busca, filtros e detalhes usam exemplos locais na `main`. Falta conectar os dados reais e o perfil à explicação da recomendação. | Repetir o caso Proceconta com os dois perfis e verificar que a explicação e a capacitação acompanham as lacunas. Conferir busca, filtros, fonte, prazo quando informado e situação da oportunidade. |
+| Links oficiais (IF-10) | Samuel | URLs versionadas na amostra. Botões de candidatura e acesso ainda precisam levar aos destinos. | Abrir da tela de detalhes a fonte de candidatura e a capacitação. Conferir que um item encerrado exibe a situação. |
+| Horas complementares (IF-07 e IF-11) | Bryan e Samuel | [Regras por matriz](HORAS-COMPLEMENTARES.md) e [CSV](dados/horas-complementares.csv) disponíveis. Falta a consulta na aplicação. | Usar a matriz do vínculo confirmada pelo aluno. Conferir carga total, formação, limite, comprovante, fonte e estado de cada regra. Testar as duas matrizes e um vínculo de transição com interpretação em aberto. |
+| Favoritos persistentes (IF-12) | Samuel | A interface salva em memória. Falta persistência entre recargas. | Salvar uma vaga, recarregar, abrir Salvos, remover a vaga e recarregar novamente. |
+| Pacote funcional e documentação (p. 17, IF-08) | Bryan | Análise e IA reproduzidas por outra pessoa na amostra. Perguntas, fontes e limites registrados. Falta reunir o projeto final e as evidências do commit de entrega. | Rodar o pacote em checkout limpo e abrir a versão web a partir das instruções. Conferir se o documento permite localizar entradas, saídas e as fontes efetivamente usadas. |
+| Ensaio e pitch final (p. 17, IF-13) | Bryan e Samuel | [Roteiro e ensaio inicial](DEMONSTRACAO.md) disponíveis. Lint e build passaram na base `c4eb06c`. Falta ensaiar o projeto final e registrar o resultado. | Completar o percurso com a amostra real, testar teclado e tela estreita, rodar lint e build, e registrar commit, resultados e eventuais limitações da demonstração. |
 
-**A confirmar com o professor** — Qual é a data e o canal de envio da parte técnica? Em qual formato devem ser entregues código, dados, instruções e evidências? Há evidências obrigatórias além das páginas 16 e 17, como vídeo, captura do workflow ou relatório específico? Qual é a duração prevista para o pitch? Bryan registra a resposta da turma aqui e ajusta a entrega conforme a orientação.
+Na consulta de horas, o vínculo acadêmico define a matriz. A interpretação do art. 7 da matriz 254, os casos de transferência, reingresso e mudança de matriz e as dúvidas descritas para a matriz 669 devem aparecer como “a confirmar com a coordenação”. A entrega final utiliza as regras documentadas e a resposta pode ser incorporada em revisão posterior.
+
+Bryan reúne o commit, os dados, as instruções e as evidências para envio até o fim de 07/12. Canal, formato administrativo e duração do pitch seguem para conferência nos materiais da turma.
 
 ## IF-08 — Como os dados chegam à recomendação
 
@@ -60,7 +67,18 @@ O [registro de reprodução da IF-08](BACKLOG.md#registro-de-reprodução-da-if-
 
 ### Evidências da integração no n8n
 
-Verificação em 04/12/2026. As branches publicadas do projeto e os PRs consultados ainda aguardam a exportação do workflow e um registro de execução.
+O [workflow de resumo da amostra](automacao/resumo-amostra.n8n.json) lê, via HTTP, o JSON público [fixado no commit `7bb822f`](https://github.com/gimenezb4tze/Desafio_final_IA/blob/7bb822f2e0d176809c07563b32c4b6dc79c24f61/dados/amostra-bruta.json). Agrupa os IDs pelas situações registradas na data da consulta e encaminha situações desconhecidas ao grupo `revisao`. A execução usa a amostra datada e o acesso ao GitHub.
+
+A execução local nº 2, no n8n 2.49.9 em 04/12/2026 às 20h14 de Brasília, terminou com sucesso. O resultado agrupou 8 registros em 4 abertos, 2 encerrados, 2 históricos e 0 em revisão. Os IDs de cada grupo foram comparados com a entrada versionada. [Resultado da execução](automacao/resumo-amostra.execucao.json)
+
+Importe o JSON no n8n, inicie a execução manual e abra a saída do nó **Agrupar por situação**. Para reproduzir pela [CLI do n8n](https://docs.n8n.io/hosting/cli-commands/#start-a-workflow), use uma instância de teste e rode na raiz do repositório.
+
+```powershell
+n8n import:workflow --input=automacao/resumo-amostra.n8n.json
+n8n execute --id=ifstartAmostra01 --rawOutput
+```
+
+#### Testes pendentes na integração completa das fontes
 
 | Etapa | Evidência disponível | Teste integrado pendente |
 | --- | --- | --- |
@@ -73,13 +91,13 @@ Verificação em 04/12/2026. As branches publicadas do projeto e os PRs consulta
 
 | Quem entrega | Evidência | Critério que permite validar |
 | --- | --- | --- |
-| Professor, via Bryan · IF-01 | Confirmação do prazo, formato, canal e evidências da turma. | Fechar o recorte e as instruções de entrega. |
+| Bryan · IF-01 | Prazo, escopo e critérios documentados no [backlog](BACKLOG.md). | Usar os critérios para conferir o pacote final. |
 | Bryan · IF-02 | Amostra com origem, data, escolaridade e situação das vagas, mais acesso à planilha de projetos aprovada para o ensaio. | Reproduzir entradas reais e conferir rastreabilidade. |
 | Nick · IF-03 | Esquema, instruções de limpeza e comparação antes/depois. | Conferir nulos, duplicatas, formatos e preservação da fonte. |
 | Bryan · IF-04 | Relatório de análise, entrada analisada e instruções para gerar os números. | Reproduzir a análise exploratória anterior à IA. |
 | Bryan · IF-05 | Artefato executável e resultados revisados para técnico, superior, ambíguo e lacuna de uma ou duas habilidades. | Comparar a IA com revisão humana e conferir a explicação exibida. |
-| Mohamad · IF-14 e IF-06 | Acesso e amostra de cada fonte validada, exportação do workflow, configuração sem segredos e registro de execução. | Rodar o pacote técnico, comprovar automação, repetição sem duplicatas e remoção de encerrados. |
-| Bryan e Samuel · IF-07 e IF-11 | Regulamento aplicável à turma, resposta da coordenação sobre a divergência de carga horária, categorias, limites e comprovantes na tela. | Conferir uma atividade e sua referência oficial no ensaio. |
+| Mohamad · IF-14 e IF-06 | Exportação e registro de execução de uma automação para o pacote. Amostras, acessos e resultados dos testes da integração de fontes conforme a evolução da IF-06. | Reproduzir a automação. Na integração, também verificar repetição sem duplicatas e remoção de encerrados. |
+| Bryan e Samuel · IF-07 e IF-11 | Categorias, limites, comprovantes e fonte oficial por matriz na tela, com dúvidas sinalizadas. | Conferir uma regra de cada matriz e a sinalização de uma regra ainda em análise. |
 | Samuel · IF-09, IF-10 e IF-12 | Commit ou ambiente com perfil, recomendações, links e favoritos persistentes. | Completar o roteiro no navegador e repetir em tela estreita e por teclado. |
 
 Nick recebe a amostra da IF-02 e repassa o catálogo tratado a Bryan. Mohamad recebe o CSV de curadoria, o contrato e o JSON da IF-05. Samuel recebe a mesma saída de recomendação e a tabela de regras da IF-07. Bryan registra a resposta da coordenação e acompanha o ensaio integrado.
