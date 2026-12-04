@@ -1,0 +1,375 @@
+{
+  "modelo": "IFstart TF-IDF + vizinho mais próximo (v1)",
+  "avaliado_em": "2026-12-04",
+  "verificacoes": 12,
+  "divergencias_na_saida": 0,
+  "ajustes_do_rotulo_aprendido": [
+    {
+      "vaga": "vaga-pandape-3408589",
+      "trecho": "1",
+      "rotulo_classificador": "graduacao_obrigatoria",
+      "rotulo_com_regra": "tecnico_aceito"
+    }
+  ],
+  "casos": [
+    {
+      "caso": "interpretação e evidências",
+      "entrada": {
+        "vaga": "vaga-pandape-3408589",
+        "trechos": {
+          "1": "Requisitos: cursando Ensino Técnico ou Superior em Informática […] ou áreas correlatas.",
+          "2": "Requisitos: manutenção de computadores, redes e pacote Office.",
+          "3": "Diferenciais: sistemas operacionais Windows; redes e infraestrutura de TI; ferramentas de suporte remoto."
+        }
+      },
+      "esperado": {
+        "escolaridade": "tecnico_aceito",
+        "evidencias_escolaridade": [
+          "1"
+        ],
+        "obrigatorias": {
+          "manutenção de computadores": "2",
+          "redes": "2",
+          "pacote Office": "2"
+        },
+        "diferenciais": {
+          "Windows": "3",
+          "infraestrutura de TI": "3",
+          "suporte remoto": "3"
+        }
+      },
+      "observado": {
+        "escolaridade": "tecnico_aceito",
+        "evidencias_escolaridade": [
+          "1"
+        ],
+        "obrigatorias": {
+          "manutenção de computadores": "2",
+          "redes": "2",
+          "pacote Office": "2"
+        },
+        "diferenciais": {
+          "Windows": "3",
+          "infraestrutura de TI": "3",
+          "suporte remoto": "3"
+        }
+      },
+      "divergencia": false
+    },
+    {
+      "caso": "interpretação e evidências",
+      "entrada": {
+        "vaga": "vaga-pandape-3963377",
+        "trechos": {
+          "1": "Requisitos: Formação superior em andamento em Análise e Desenvolvimento de Sistemas […]",
+          "2": "Atividades: montagem, formatação, higienização e manutenção de desktops […]"
+        }
+      },
+      "esperado": {
+        "escolaridade": "graduacao_obrigatoria",
+        "evidencias_escolaridade": [
+          "1"
+        ],
+        "obrigatorias": {},
+        "diferenciais": {}
+      },
+      "observado": {
+        "escolaridade": "graduacao_obrigatoria",
+        "evidencias_escolaridade": [
+          "1"
+        ],
+        "obrigatorias": {},
+        "diferenciais": {}
+      },
+      "divergencia": false
+    },
+    {
+      "caso": "interpretação e evidências",
+      "entrada": {
+        "vaga": "vaga-gupy-12929949",
+        "trechos": {
+          "1": "Requisitos: Estudante de Tecnologia da Informação, Ciência da Computação e áreas correlatas; A partir do 2º semestre.",
+          "2": "Desejável: backup em nuvem, virtualização de desktops e metodologia ágil Kanban."
+        }
+      },
+      "esperado": {
+        "escolaridade": "ambigua",
+        "evidencias_escolaridade": [
+          "1"
+        ],
+        "obrigatorias": {},
+        "diferenciais": {
+          "backup em nuvem": "2",
+          "virtualização de desktops": "2",
+          "Kanban": "2"
+        }
+      },
+      "observado": {
+        "escolaridade": "ambigua",
+        "evidencias_escolaridade": [
+          "1"
+        ],
+        "obrigatorias": {},
+        "diferenciais": {
+          "backup em nuvem": "2",
+          "virtualização de desktops": "2",
+          "Kanban": "2"
+        }
+      },
+      "divergencia": false
+    },
+    {
+      "caso": "interpretação e evidências",
+      "entrada": {
+        "vaga": "vaga-gupy-12800570",
+        "trechos": {
+          "1": "Requisitos: cursando graduação ou curso técnico em TI ou áreas relacionadas.",
+          "2": "Requisitos: informática básica; noções de sistemas operacionais, redes e ferramentas de produtividade.",
+          "3": "Diferenciais (resumo): ITIL, ferramentas de service desk, gestão de incidentes/requisições/problemas, Active Directory, Microsoft 365 e redes."
+        }
+      },
+      "esperado": {
+        "escolaridade": "tecnico_aceito",
+        "evidencias_escolaridade": [
+          "1"
+        ],
+        "obrigatorias": {
+          "informática básica": "2",
+          "sistemas operacionais": "2",
+          "redes": "2",
+          "ferramentas de produtividade": "2"
+        },
+        "diferenciais": {
+          "ITIL": "3",
+          "service desk": "3",
+          "gestão de incidentes/requisições/problemas": "3",
+          "Active Directory": "3",
+          "Microsoft 365": "3"
+        }
+      },
+      "observado": {
+        "escolaridade": "tecnico_aceito",
+        "evidencias_escolaridade": [
+          "1"
+        ],
+        "obrigatorias": {
+          "redes": "2",
+          "informática básica": "2",
+          "sistemas operacionais": "2",
+          "ferramentas de produtividade": "2"
+        },
+        "diferenciais": {
+          "ITIL": "3",
+          "service desk": "3",
+          "gestão de incidentes/requisições/problemas": "3",
+          "Active Directory": "3",
+          "Microsoft 365": "3"
+        }
+      },
+      "divergencia": false
+    },
+    {
+      "caso": "recomendação e capacitação",
+      "entrada": {
+        "perfil": {
+          "id": "tds-uma-lacuna",
+          "habilidades": [
+            "manutenção de computadores",
+            "pacote Office"
+          ],
+          "interesses": [
+            "suporte"
+          ],
+          "modalidade": "presencial"
+        },
+        "vaga": "vaga-pandape-3408589"
+      },
+      "esperado": {
+        "estado": "recomendada",
+        "ativa": true,
+        "lacunas": [
+          "redes"
+        ],
+        "cobertura": {
+          "curso-ifrs-10534": [
+            "redes"
+          ]
+        },
+        "tem_lacunas_na_explicacao": true,
+        "interesses_coincidentes": [
+          "suporte"
+        ],
+        "modalidade_coincide": true
+      },
+      "observado": {
+        "estado": "recomendada",
+        "ativa": true,
+        "lacunas": [
+          "redes"
+        ],
+        "cobertura": {
+          "curso-ifrs-10534": [
+            "redes"
+          ]
+        },
+        "tem_lacunas_na_explicacao": true,
+        "interesses_coincidentes": [
+          "suporte"
+        ],
+        "modalidade_coincide": true
+      },
+      "divergencia": false
+    },
+    {
+      "caso": "controle de catálogo ativo",
+      "entrada": {
+        "perfil": "tds-uma-lacuna",
+        "vaga": "vaga-pandape-3963377"
+      },
+      "esperado": {
+        "estado": "inelegivel",
+        "ativa": false
+      },
+      "observado": {
+        "estado": "inelegivel",
+        "ativa": false
+      },
+      "divergencia": false
+    },
+    {
+      "caso": "controle de catálogo ativo",
+      "entrada": {
+        "perfil": "tds-uma-lacuna",
+        "vaga": "vaga-gupy-12929949"
+      },
+      "esperado": {
+        "estado": "revisao",
+        "ativa": false
+      },
+      "observado": {
+        "estado": "revisao",
+        "ativa": false
+      },
+      "divergencia": false
+    },
+    {
+      "caso": "controle de catálogo ativo",
+      "entrada": {
+        "perfil": "tds-uma-lacuna",
+        "vaga": "vaga-gupy-12800570"
+      },
+      "esperado": {
+        "estado": "encerrada",
+        "ativa": false
+      },
+      "observado": {
+        "estado": "encerrada",
+        "ativa": false
+      },
+      "divergencia": false
+    },
+    {
+      "caso": "recomendação e capacitação",
+      "entrada": {
+        "perfil": {
+          "id": "tds-duas-lacunas",
+          "habilidades": [
+            "pacote Office"
+          ],
+          "interesses": [
+            "suporte"
+          ],
+          "modalidade": "presencial"
+        },
+        "vaga": "vaga-pandape-3408589"
+      },
+      "esperado": {
+        "estado": "recomendada",
+        "ativa": true,
+        "lacunas": [
+          "manutenção de computadores",
+          "redes"
+        ],
+        "cobertura": {
+          "curso-ifrs-10534": [
+            "manutenção de computadores",
+            "redes"
+          ]
+        },
+        "tem_lacunas_na_explicacao": true,
+        "interesses_coincidentes": [
+          "suporte"
+        ],
+        "modalidade_coincide": true
+      },
+      "observado": {
+        "estado": "recomendada",
+        "ativa": true,
+        "lacunas": [
+          "manutenção de computadores",
+          "redes"
+        ],
+        "cobertura": {
+          "curso-ifrs-10534": [
+            "manutenção de computadores",
+            "redes"
+          ]
+        },
+        "tem_lacunas_na_explicacao": true,
+        "interesses_coincidentes": [
+          "suporte"
+        ],
+        "modalidade_coincide": true
+      },
+      "divergencia": false
+    },
+    {
+      "caso": "controle de catálogo ativo",
+      "entrada": {
+        "perfil": "tds-duas-lacunas",
+        "vaga": "vaga-pandape-3963377"
+      },
+      "esperado": {
+        "estado": "inelegivel",
+        "ativa": false
+      },
+      "observado": {
+        "estado": "inelegivel",
+        "ativa": false
+      },
+      "divergencia": false
+    },
+    {
+      "caso": "controle de catálogo ativo",
+      "entrada": {
+        "perfil": "tds-duas-lacunas",
+        "vaga": "vaga-gupy-12929949"
+      },
+      "esperado": {
+        "estado": "revisao",
+        "ativa": false
+      },
+      "observado": {
+        "estado": "revisao",
+        "ativa": false
+      },
+      "divergencia": false
+    },
+    {
+      "caso": "controle de catálogo ativo",
+      "entrada": {
+        "perfil": "tds-duas-lacunas",
+        "vaga": "vaga-gupy-12800570"
+      },
+      "esperado": {
+        "estado": "encerrada",
+        "ativa": false
+      },
+      "observado": {
+        "estado": "encerrada",
+        "ativa": false
+      },
+      "divergencia": false
+    }
+  ]
+}

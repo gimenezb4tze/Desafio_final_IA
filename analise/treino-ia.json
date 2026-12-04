@@ -1,0 +1,262 @@
+{
+  "escolaridade": [
+    [
+      "tecnico_aceito",
+      "Escolaridade: nível técnico em tecnologia da informação ou informática, cursando."
+    ],
+    [
+      "tecnico_aceito",
+      "Requisitos: curso de nível técnico ou graduação em informática e áreas afins."
+    ],
+    [
+      "tecnico_aceito",
+      "Estar matriculado no ensino técnico em TI, computação ou área relacionada."
+    ],
+    [
+      "tecnico_aceito",
+      "Cursando técnico em desenvolvimento de sistemas ou superior na área de computação."
+    ],
+    [
+      "tecnico_aceito",
+      "Formação: graduação ou técnico em informática."
+    ],
+    [
+      "tecnico_aceito",
+      "Aceita estudantes de ensino médio técnico em tecnologia da informação."
+    ],
+    [
+      "tecnico_aceito",
+      "Curso técnico em TI ou formação superior em área correlata."
+    ],
+    [
+      "graduacao_obrigatoria",
+      "Requisitos: ensino superior em andamento em Sistemas de Informação ou área correlata."
+    ],
+    [
+      "graduacao_obrigatoria",
+      "Obrigatório estar matriculado na graduação de informática."
+    ],
+    [
+      "graduacao_obrigatoria",
+      "Escolaridade mínima: graduação em curso na área de tecnologia."
+    ],
+    [
+      "graduacao_obrigatoria",
+      "Formação superior cursando Engenharia de Software."
+    ],
+    [
+      "graduacao_obrigatoria",
+      "Somente universitários, matriculados no bacharelado ou tecnólogo de TI."
+    ],
+    [
+      "tecnico_incompativel",
+      "Escolaridade obrigatória: curso técnico em enfermagem."
+    ],
+    [
+      "tecnico_incompativel",
+      "Requisito: cursando ensino técnico em mecânica industrial."
+    ],
+    [
+      "tecnico_incompativel",
+      "Nível técnico em segurança do trabalho ou química obrigatório."
+    ],
+    [
+      "tecnico_incompativel",
+      "Curso técnico em logística, sem possibilidade de outros cursos."
+    ],
+    [
+      "ambigua",
+      "Requisitos: estudante de engenharia, computação ou áreas afins, a partir do terceiro semestre."
+    ],
+    [
+      "ambigua",
+      "Estar cursando tecnologia, sem indicação de nível de ensino."
+    ],
+    [
+      "ambigua",
+      "Estudante de sistemas de informação, a partir do terceiro período."
+    ],
+    [
+      "ambigua",
+      "Formação em redes, sem informação sobre o tipo de curso."
+    ],
+    [
+      "ambigua",
+      "A partir do 4º semestre em áreas de tecnologia."
+    ],
+    [
+      "sem_escolaridade",
+      "Requisitos: conhecimentos básicos de Linux, planilhas e cabeamento."
+    ],
+    [
+      "sem_escolaridade",
+      "Requisitos: configuração de impressoras, programas de escritório e rede local."
+    ],
+    [
+      "sem_escolaridade",
+      "Desejável: backup, virtualização e controle de versões."
+    ],
+    [
+      "sem_escolaridade",
+      "Diferenciais: domínio de ferramentas de acesso remoto e sistemas operacionais."
+    ],
+    [
+      "sem_escolaridade",
+      "Atividades: montagem, diagnóstico e reparo de estações de trabalho."
+    ],
+    [
+      "sem_escolaridade",
+      "Atividades: atendimento de chamados de suporte técnico e manutenção."
+    ],
+    [
+      "sem_escolaridade",
+      "Disponibilidade para trabalhar presencialmente no turno da tarde."
+    ]
+  ],
+  "papel": [
+    [
+      "obrigatorias",
+      "Requisitos: conhecimentos básicos de Linux, planilhas e cabeamento."
+    ],
+    [
+      "obrigatorias",
+      "Requisitos: configuração de impressoras, programas de escritório e rede local."
+    ],
+    [
+      "obrigatorias",
+      "Requisitos: manutenção de hardware, noções de redes e editor de texto."
+    ],
+    [
+      "obrigatorias",
+      "Conhecimentos exigidos: sistemas operacionais, rede local e ferramentas de escritório."
+    ],
+    [
+      "obrigatorias",
+      "Precisa ter experiência com Git e programação em Java."
+    ],
+    [
+      "obrigatorias",
+      "Obrigatório: informática básica e atendimento ao cliente."
+    ],
+    [
+      "obrigatorias",
+      "Requisitos: conhecimentos de informática, ferramentas de produtividade e redes."
+    ],
+    [
+      "diferenciais",
+      "Desejável: backup, virtualização e controle de versões."
+    ],
+    [
+      "diferenciais",
+      "Desejável: conhecimento de ferramentas de nuvem e metodologias ágeis."
+    ],
+    [
+      "diferenciais",
+      "Diferenciais: domínio de ferramentas de acesso remoto e sistemas operacionais."
+    ],
+    [
+      "diferenciais",
+      "Diferenciais: Linux, rede de computadores, suporte remoto e virtualização."
+    ],
+    [
+      "diferenciais",
+      "Diferenciais (resumo): ITIL, atendimento por chamados e gestão de ativos."
+    ],
+    [
+      "diferenciais",
+      "Será um diferencial conhecer Active Directory, sistemas de chamados e Microsoft Azure."
+    ],
+    [
+      "diferenciais",
+      "Pode ser um diferencial: noções de VPN e monitoramento."
+    ],
+    [
+      "outro",
+      "Atividades: montagem, diagnóstico e reparo de estações de trabalho."
+    ],
+    [
+      "outro",
+      "Atividades: atendimento de chamados de suporte técnico e manutenção."
+    ],
+    [
+      "outro",
+      "Atribuições: instalação de programas e criação de contas."
+    ],
+    [
+      "outro",
+      "Requisitos: ensino superior em andamento em Sistemas de Informação ou área correlata."
+    ],
+    [
+      "outro",
+      "Requisitos: curso de nível técnico ou graduação em informática e áreas afins."
+    ],
+    [
+      "outro",
+      "Requisitos: estudante de engenharia, computação ou áreas afins, a partir do terceiro semestre."
+    ],
+    [
+      "outro",
+      "Requisitos: ensino técnico, boa comunicação e interesse em aprender."
+    ],
+    [
+      "outro",
+      "Requisitos: cursando graduação ou técnico em informática."
+    ],
+    [
+      "outro",
+      "Disponibilidade para trabalhar presencialmente no turno da tarde."
+    ]
+  ],
+  "vocabulario": {
+    "manutenção de computadores": [
+      "manutenção de PCs",
+      "manutenção de hardware"
+    ],
+    "redes": [
+      "redes de computadores",
+      "redes locais"
+    ],
+    "pacote Office": [
+      "Office",
+      "Microsoft Office"
+    ],
+    "Windows": [
+      "sistemas operacionais Windows"
+    ],
+    "infraestrutura de TI": [
+      "infraestrutura"
+    ],
+    "suporte remoto": [
+      "acesso remoto"
+    ],
+    "backup em nuvem": [
+      "backup na nuvem"
+    ],
+    "virtualização de desktops": [
+      "virtualização de estações"
+    ],
+    "Kanban": [],
+    "informática básica": [
+      "conhecimentos básicos de informática"
+    ],
+    "sistemas operacionais": [],
+    "ferramentas de produtividade": [
+      "aplicativos de produtividade"
+    ],
+    "ITIL": [],
+    "service desk": [
+      "central de serviços"
+    ],
+    "gestão de incidentes/requisições/problemas": [
+      "gerenciamento de incidentes, requisições e problemas"
+    ],
+    "Active Directory": [],
+    "Microsoft 365": [],
+    "Linux": [],
+    "Git": [],
+    "VPN": [],
+    "Java": [],
+    "cabeamento": [],
+    "configuração de impressoras": []
+  }
+}

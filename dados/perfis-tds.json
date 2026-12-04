@@ -1,0 +1,14 @@
+[
+  {
+    "id": "tds-uma-lacuna",
+    "habilidades": ["manutenção de computadores", "pacote Office"],
+    "interesses": ["suporte"],
+    "modalidade": "presencial"
+  },
+  {
+    "id": "tds-duas-lacunas",
+    "habilidades": ["pacote Office"],
+    "interesses": ["suporte"],
+    "modalidade": "presencial"
+  }
+]

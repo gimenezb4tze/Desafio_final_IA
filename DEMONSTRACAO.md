@@ -18,7 +18,7 @@ Depois do percurso, pergunte ao estudante por que a vaga apareceu, qual habilida
 
 ## Casos com fontes reais
 
-As páginas abaixo foram consultadas em 04/12/2026. A classificação é a expectativa da revisão manual para comparar com a IA. Antes de cada ensaio, revisar disponibilidade, público e destino na fonte oficial. Se a vaga principal fechar ou a empresa esclarecer que TDS fica fora do recorte, Manuela indica outra oportunidade validada com uma lacuna de habilidade documentada.
+As páginas abaixo foram consultadas em 04/12/2026. A classificação é a expectativa da revisão manual para comparar com a IA. Antes de cada ensaio, revisar disponibilidade, público e destino na fonte oficial. Se a vaga principal fechar ou a empresa esclarecer que TDS fica fora do recorte, Bryan indica outra oportunidade validada com uma lacuna de habilidade documentada.
 
 | Caso | Evidência e expectativa |
 | --- | --- |
@@ -28,7 +28,7 @@ As páginas abaixo foram consultadas em 04/12/2026. A classificação é a expec
 | **Escolaridade ambígua — Estágio em TI, Silveiro Advogados** | A vaga indica áreas de estudo e semestre mínimo. A escolaridade técnica fica a confirmar e o item deve passar por revisão antes de ser recomendado ao TDS. [Anúncio oficial do Silveiro Advogados](https://silveiroadvogados.gupy.io/jobs/12929949) |
 | **Inscrições encerradas — Estagiário(a) de TI, Wyntech** | O anúncio aceita curso técnico em TI ou áreas relacionadas e informa inscrições encerradas. Use para verificar o tratamento do encerramento no n8n e no catálogo ativo. [Anúncio oficial da Wyntech](https://wyntech.gupy.io/job/eyJqb2JJZCI6MTI4MDA1NzAsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0%3D) |
 
-Para conferir duas lacunas, retire manutenção de computadores do perfil fictício e mantenha pacote Office. A recomendação da Proceconta deve explicar as lacunas em manutenção e redes. A mesma capacitação do IFRS também cobre manutenção de hardware e software, conforme a ficha oficial. Compare a saída com o primeiro ensaio e anote se a explicação mudou junto com o perfil.
+Para conferir duas lacunas, retire manutenção de computadores do perfil fictício e mantenha pacote Office. A recomendação da Proceconta deve explicar as lacunas em manutenção e redes. A mesma capacitação do IFRS também cobre manutenção de hardware e software, conforme a ficha oficial. A [validação técnica](analise/validacao.json) registra a saída para os dois perfis e os três controles. No ensaio integrado, confira se a interface exibe a mesma mudança.
 
 ## Ensaio no navegador
 
