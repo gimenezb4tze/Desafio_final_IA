@@ -1,0 +1,612 @@
+{
+  "versao": 1,
+  "modelo": "IFstart TF-IDF + vizinho mais próximo (v1)",
+  "avaliado_em": "2026-12-04",
+  "interpretacoes": {
+    "vaga-pandape-3408589": {
+      "modelo": {
+        "escolaridade": "tecnico_aceito",
+        "evidencias": [
+          "1"
+        ],
+        "classificacao_por_trecho": {
+          "1": {
+            "escolaridade": {
+              "rotulo": "graduacao_obrigatoria",
+              "similaridade": 0.486,
+              "margem": 0.07
+            },
+            "escolaridade_com_regra": "tecnico_aceito",
+            "papel": {
+              "rotulo": "outro",
+              "similaridade": 0.546,
+              "margem": 0.353
+            }
+          },
+          "2": {
+            "escolaridade": {
+              "rotulo": "sem_escolaridade",
+              "similaridade": 0.299,
+              "margem": 0.095
+            },
+            "escolaridade_com_regra": "sem_escolaridade",
+            "papel": {
+              "rotulo": "obrigatorias",
+              "similaridade": 0.44,
+              "margem": 0.122
+            }
+          },
+          "3": {
+            "escolaridade": {
+              "rotulo": "sem_escolaridade",
+              "similaridade": 0.678,
+              "margem": 0.533
+            },
+            "escolaridade_com_regra": "sem_escolaridade",
+            "papel": {
+              "rotulo": "diferenciais",
+              "similaridade": 0.586,
+              "margem": 0.142
+            }
+          }
+        },
+        "obrigatorias": [
+          {
+            "nome": "manutenção de computadores",
+            "trecho": "2"
+          },
+          {
+            "nome": "redes",
+            "trecho": "2"
+          },
+          {
+            "nome": "pacote Office",
+            "trecho": "2"
+          }
+        ],
+        "diferenciais": [
+          {
+            "nome": "redes",
+            "trecho": "3"
+          },
+          {
+            "nome": "Windows",
+            "trecho": "3"
+          },
+          {
+            "nome": "infraestrutura de TI",
+            "trecho": "3"
+          },
+          {
+            "nome": "suporte remoto",
+            "trecho": "3"
+          }
+        ]
+      },
+      "escolaridade": "tecnico_aceito",
+      "evidencias_escolaridade": [
+        {
+          "id": "1",
+          "texto": "Requisitos: cursando Ensino Técnico ou Superior em Informática […] ou áreas correlatas."
+        }
+      ],
+      "obrigatorias": {
+        "manutenção de computadores": {
+          "nome": "manutenção de computadores",
+          "evidencia": {
+            "id": "2",
+            "texto": "Requisitos: manutenção de computadores, redes e pacote Office."
+          }
+        },
+        "redes": {
+          "nome": "redes",
+          "evidencia": {
+            "id": "2",
+            "texto": "Requisitos: manutenção de computadores, redes e pacote Office."
+          }
+        },
+        "pacote Office": {
+          "nome": "pacote Office",
+          "evidencia": {
+            "id": "2",
+            "texto": "Requisitos: manutenção de computadores, redes e pacote Office."
+          }
+        }
+      },
+      "diferenciais": {
+        "Windows": {
+          "nome": "Windows",
+          "evidencia": {
+            "id": "3",
+            "texto": "Diferenciais: sistemas operacionais Windows; redes e infraestrutura de TI; ferramentas de suporte remoto."
+          }
+        },
+        "infraestrutura de TI": {
+          "nome": "infraestrutura de TI",
+          "evidencia": {
+            "id": "3",
+            "texto": "Diferenciais: sistemas operacionais Windows; redes e infraestrutura de TI; ferramentas de suporte remoto."
+          }
+        },
+        "suporte remoto": {
+          "nome": "suporte remoto",
+          "evidencia": {
+            "id": "3",
+            "texto": "Diferenciais: sistemas operacionais Windows; redes e infraestrutura de TI; ferramentas de suporte remoto."
+          }
+        }
+      }
+    },
+    "vaga-pandape-3963377": {
+      "modelo": {
+        "escolaridade": "graduacao_obrigatoria",
+        "evidencias": [
+          "1"
+        ],
+        "classificacao_por_trecho": {
+          "1": {
+            "escolaridade": {
+              "rotulo": "graduacao_obrigatoria",
+              "similaridade": 0.58,
+              "margem": 0.083
+            },
+            "escolaridade_com_regra": "graduacao_obrigatoria",
+            "papel": {
+              "rotulo": "outro",
+              "similaridade": 0.638,
+              "margem": 0.48
+            }
+          },
+          "2": {
+            "escolaridade": {
+              "rotulo": "sem_escolaridade",
+              "similaridade": 0.433,
+              "margem": 0.311
+            },
+            "escolaridade_com_regra": "sem_escolaridade",
+            "papel": {
+              "rotulo": "outro",
+              "similaridade": 0.406,
+              "margem": 0.179
+            }
+          }
+        },
+        "obrigatorias": [],
+        "diferenciais": []
+      },
+      "escolaridade": "graduacao_obrigatoria",
+      "evidencias_escolaridade": [
+        {
+          "id": "1",
+          "texto": "Requisitos: Formação superior em andamento em Análise e Desenvolvimento de Sistemas […]"
+        }
+      ],
+      "obrigatorias": {},
+      "diferenciais": {}
+    },
+    "vaga-gupy-12929949": {
+      "modelo": {
+        "escolaridade": "ambigua",
+        "evidencias": [
+          "1"
+        ],
+        "classificacao_por_trecho": {
+          "1": {
+            "escolaridade": {
+              "rotulo": "ambigua",
+              "similaridade": 0.573,
+              "margem": 0.241
+            },
+            "escolaridade_com_regra": "ambigua",
+            "papel": {
+              "rotulo": "outro",
+              "similaridade": 0.604,
+              "margem": 0.489
+            }
+          },
+          "2": {
+            "escolaridade": {
+              "rotulo": "sem_escolaridade",
+              "similaridade": 0.666,
+              "margem": 0.548
+            },
+            "escolaridade_com_regra": "sem_escolaridade",
+            "papel": {
+              "rotulo": "diferenciais",
+              "similaridade": 0.539,
+              "margem": 0.469
+            }
+          }
+        },
+        "obrigatorias": [],
+        "diferenciais": [
+          {
+            "nome": "backup em nuvem",
+            "trecho": "2"
+          },
+          {
+            "nome": "virtualização de desktops",
+            "trecho": "2"
+          },
+          {
+            "nome": "Kanban",
+            "trecho": "2"
+          }
+        ]
+      },
+      "escolaridade": "ambigua",
+      "evidencias_escolaridade": [
+        {
+          "id": "1",
+          "texto": "Requisitos: Estudante de Tecnologia da Informação, Ciência da Computação e áreas correlatas; A partir do 2º semestre."
+        }
+      ],
+      "obrigatorias": {},
+      "diferenciais": {
+        "backup em nuvem": {
+          "nome": "backup em nuvem",
+          "evidencia": {
+            "id": "2",
+            "texto": "Desejável: backup em nuvem, virtualização de desktops e metodologia ágil Kanban."
+          }
+        },
+        "virtualização de desktops": {
+          "nome": "virtualização de desktops",
+          "evidencia": {
+            "id": "2",
+            "texto": "Desejável: backup em nuvem, virtualização de desktops e metodologia ágil Kanban."
+          }
+        },
+        "Kanban": {
+          "nome": "Kanban",
+          "evidencia": {
+            "id": "2",
+            "texto": "Desejável: backup em nuvem, virtualização de desktops e metodologia ágil Kanban."
+          }
+        }
+      }
+    },
+    "vaga-gupy-12800570": {
+      "modelo": {
+        "escolaridade": "tecnico_aceito",
+        "evidencias": [
+          "1"
+        ],
+        "classificacao_por_trecho": {
+          "1": {
+            "escolaridade": {
+              "rotulo": "tecnico_aceito",
+              "similaridade": 0.404,
+              "margem": 0.162
+            },
+            "escolaridade_com_regra": "tecnico_aceito",
+            "papel": {
+              "rotulo": "outro",
+              "similaridade": 0.715,
+              "margem": 0.627
+            }
+          },
+          "2": {
+            "escolaridade": {
+              "rotulo": "sem_escolaridade",
+              "similaridade": 0.499,
+              "margem": 0.265
+            },
+            "escolaridade_com_regra": "sem_escolaridade",
+            "papel": {
+              "rotulo": "obrigatorias",
+              "similaridade": 0.559,
+              "margem": 0.165
+            }
+          },
+          "3": {
+            "escolaridade": {
+              "rotulo": "sem_escolaridade",
+              "similaridade": 0.447,
+              "margem": 0.312
+            },
+            "escolaridade_com_regra": "sem_escolaridade",
+            "papel": {
+              "rotulo": "diferenciais",
+              "similaridade": 0.425,
+              "margem": 0.175
+            }
+          }
+        },
+        "obrigatorias": [
+          {
+            "nome": "redes",
+            "trecho": "2"
+          },
+          {
+            "nome": "informática básica",
+            "trecho": "2"
+          },
+          {
+            "nome": "sistemas operacionais",
+            "trecho": "2"
+          },
+          {
+            "nome": "ferramentas de produtividade",
+            "trecho": "2"
+          }
+        ],
+        "diferenciais": [
+          {
+            "nome": "redes",
+            "trecho": "3"
+          },
+          {
+            "nome": "ITIL",
+            "trecho": "3"
+          },
+          {
+            "nome": "service desk",
+            "trecho": "3"
+          },
+          {
+            "nome": "gestão de incidentes/requisições/problemas",
+            "trecho": "3"
+          },
+          {
+            "nome": "Active Directory",
+            "trecho": "3"
+          },
+          {
+            "nome": "Microsoft 365",
+            "trecho": "3"
+          }
+        ]
+      },
+      "escolaridade": "tecnico_aceito",
+      "evidencias_escolaridade": [
+        {
+          "id": "1",
+          "texto": "Requisitos: cursando graduação ou curso técnico em TI ou áreas relacionadas."
+        }
+      ],
+      "obrigatorias": {
+        "redes": {
+          "nome": "redes",
+          "evidencia": {
+            "id": "2",
+            "texto": "Requisitos: informática básica; noções de sistemas operacionais, redes e ferramentas de produtividade."
+          }
+        },
+        "informática básica": {
+          "nome": "informática básica",
+          "evidencia": {
+            "id": "2",
+            "texto": "Requisitos: informática básica; noções de sistemas operacionais, redes e ferramentas de produtividade."
+          }
+        },
+        "sistemas operacionais": {
+          "nome": "sistemas operacionais",
+          "evidencia": {
+            "id": "2",
+            "texto": "Requisitos: informática básica; noções de sistemas operacionais, redes e ferramentas de produtividade."
+          }
+        },
+        "ferramentas de produtividade": {
+          "nome": "ferramentas de produtividade",
+          "evidencia": {
+            "id": "2",
+            "texto": "Requisitos: informática básica; noções de sistemas operacionais, redes e ferramentas de produtividade."
+          }
+        }
+      },
+      "diferenciais": {
+        "ITIL": {
+          "nome": "ITIL",
+          "evidencia": {
+            "id": "3",
+            "texto": "Diferenciais (resumo): ITIL, ferramentas de service desk, gestão de incidentes/requisições/problemas, Active Directory, Microsoft 365 e redes."
+          }
+        },
+        "service desk": {
+          "nome": "service desk",
+          "evidencia": {
+            "id": "3",
+            "texto": "Diferenciais (resumo): ITIL, ferramentas de service desk, gestão de incidentes/requisições/problemas, Active Directory, Microsoft 365 e redes."
+          }
+        },
+        "gestão de incidentes/requisições/problemas": {
+          "nome": "gestão de incidentes/requisições/problemas",
+          "evidencia": {
+            "id": "3",
+            "texto": "Diferenciais (resumo): ITIL, ferramentas de service desk, gestão de incidentes/requisições/problemas, Active Directory, Microsoft 365 e redes."
+          }
+        },
+        "Active Directory": {
+          "nome": "Active Directory",
+          "evidencia": {
+            "id": "3",
+            "texto": "Diferenciais (resumo): ITIL, ferramentas de service desk, gestão de incidentes/requisições/problemas, Active Directory, Microsoft 365 e redes."
+          }
+        },
+        "Microsoft 365": {
+          "nome": "Microsoft 365",
+          "evidencia": {
+            "id": "3",
+            "texto": "Diferenciais (resumo): ITIL, ferramentas de service desk, gestão de incidentes/requisições/problemas, Active Directory, Microsoft 365 e redes."
+          }
+        }
+      }
+    }
+  },
+  "resultados": [
+    {
+      "perfil_id": "tds-uma-lacuna",
+      "recomendacoes_ativas": [
+        "vaga-pandape-3408589"
+      ],
+      "decisoes": [
+        {
+          "id": "vaga-pandape-3408589",
+          "titulo": "Estágio em TI",
+          "instituicao": "Proceconta",
+          "url_oficial": "https://proceconta.pandape.infojobs.com.br/Detail/3408589",
+          "prazo": null,
+          "fonte": "Pandapé do recrutador",
+          "consultado_em": "2026-12-04",
+          "modalidade": "presencial",
+          "status_fonte": "aberto",
+          "estado": "recomendada",
+          "explicacao": "O anúncio aceita curso técnico na área. Você declarou manutenção de computadores, pacote Office. Ainda faltam no perfil redes. A vaga combina com seu interesse em suporte. A modalidade presencial coincide com sua preferência. A ementa da capacitação indicada cobre as habilidades listadas na ficha.",
+          "habilidades_atendidas": [
+            "manutenção de computadores",
+            "pacote Office"
+          ],
+          "lacunas": [
+            "redes"
+          ],
+          "capacitacoes": [
+            {
+              "id": "curso-ifrs-10534",
+              "titulo": "Instalador e Reparador de Redes de Computadores - Turma 2026B",
+              "url_oficial": "https://moodle.ifrs.edu.br/course/info.php?id=10534",
+              "habilidades_cobertas": {
+                "redes": "Redes de Computadores; Protocolos e Serviços de Redes"
+              },
+              "prazo": null,
+              "conclusao_ate": "2027-01-31",
+              "modalidade": "online",
+              "acesso": "Ficha pública da turma 2026B acessível. Matrícula requer conta no Moodle. O portal institucional informa inscrição gratuita na oferta EaD 2026, mas não discrimina nesta turma um prazo de matrícula."
+            }
+          ],
+          "lacunas_sem_capacitacao": [],
+          "interesses_coincidentes": [
+            "suporte"
+          ],
+          "modalidade_coincide": true
+        },
+        {
+          "id": "vaga-pandape-3963377",
+          "titulo": "Estágio em TI",
+          "instituicao": "OrthoMundi",
+          "url_oficial": "https://orthomundi.pandape.infojobs.com.br/Detail/3963377",
+          "prazo": null,
+          "fonte": "Pandapé do recrutador",
+          "consultado_em": "2026-12-04",
+          "modalidade": "presencial",
+          "status_fonte": "aberto",
+          "estado": "inelegivel",
+          "explicacao": "O anúncio exige graduação."
+        },
+        {
+          "id": "vaga-gupy-12929949",
+          "titulo": "Estágio em Tecnologia da Informação (TI) | POA",
+          "instituicao": "Silveiro Advogados",
+          "url_oficial": "https://silveiroadvogados.gupy.io/jobs/12929949",
+          "prazo": null,
+          "fonte": "Gupy do recrutador",
+          "consultado_em": "2026-12-04",
+          "modalidade": "presencial",
+          "status_fonte": "aberto",
+          "estado": "revisao",
+          "explicacao": "Confirmar com o recrutador se aceita curso técnico em TDS."
+        },
+        {
+          "id": "vaga-gupy-12800570",
+          "titulo": "Estagiário(a)TI",
+          "instituicao": "Wyntech",
+          "url_oficial": "https://wyntech.gupy.io/job/eyJqb2JJZCI6MTI4MDA1NzAsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+          "prazo": null,
+          "fonte": "Gupy do recrutador",
+          "consultado_em": "2026-12-04",
+          "modalidade": null,
+          "status_fonte": "encerrado",
+          "estado": "encerrada",
+          "explicacao": "Inscrições encerradas na data avaliada."
+        }
+      ]
+    },
+    {
+      "perfil_id": "tds-duas-lacunas",
+      "recomendacoes_ativas": [
+        "vaga-pandape-3408589"
+      ],
+      "decisoes": [
+        {
+          "id": "vaga-pandape-3408589",
+          "titulo": "Estágio em TI",
+          "instituicao": "Proceconta",
+          "url_oficial": "https://proceconta.pandape.infojobs.com.br/Detail/3408589",
+          "prazo": null,
+          "fonte": "Pandapé do recrutador",
+          "consultado_em": "2026-12-04",
+          "modalidade": "presencial",
+          "status_fonte": "aberto",
+          "estado": "recomendada",
+          "explicacao": "O anúncio aceita curso técnico na área. Você declarou pacote Office. Ainda faltam no perfil manutenção de computadores, redes. A vaga combina com seu interesse em suporte. A modalidade presencial coincide com sua preferência. A ementa da capacitação indicada cobre as habilidades listadas na ficha.",
+          "habilidades_atendidas": [
+            "pacote Office"
+          ],
+          "lacunas": [
+            "manutenção de computadores",
+            "redes"
+          ],
+          "capacitacoes": [
+            {
+              "id": "curso-ifrs-10534",
+              "titulo": "Instalador e Reparador de Redes de Computadores - Turma 2026B",
+              "url_oficial": "https://moodle.ifrs.edu.br/course/info.php?id=10534",
+              "habilidades_cobertas": {
+                "manutenção de computadores": "Manutenção de Computadores: hardware, software e evolução",
+                "redes": "Redes de Computadores; Protocolos e Serviços de Redes"
+              },
+              "prazo": null,
+              "conclusao_ate": "2027-01-31",
+              "modalidade": "online",
+              "acesso": "Ficha pública da turma 2026B acessível. Matrícula requer conta no Moodle. O portal institucional informa inscrição gratuita na oferta EaD 2026, mas não discrimina nesta turma um prazo de matrícula."
+            }
+          ],
+          "lacunas_sem_capacitacao": [],
+          "interesses_coincidentes": [
+            "suporte"
+          ],
+          "modalidade_coincide": true
+        },
+        {
+          "id": "vaga-pandape-3963377",
+          "titulo": "Estágio em TI",
+          "instituicao": "OrthoMundi",
+          "url_oficial": "https://orthomundi.pandape.infojobs.com.br/Detail/3963377",
+          "prazo": null,
+          "fonte": "Pandapé do recrutador",
+          "consultado_em": "2026-12-04",
+          "modalidade": "presencial",
+          "status_fonte": "aberto",
+          "estado": "inelegivel",
+          "explicacao": "O anúncio exige graduação."
+        },
+        {
+          "id": "vaga-gupy-12929949",
+          "titulo": "Estágio em Tecnologia da Informação (TI) | POA",
+          "instituicao": "Silveiro Advogados",
+          "url_oficial": "https://silveiroadvogados.gupy.io/jobs/12929949",
+          "prazo": null,
+          "fonte": "Gupy do recrutador",
+          "consultado_em": "2026-12-04",
+          "modalidade": "presencial",
+          "status_fonte": "aberto",
+          "estado": "revisao",
+          "explicacao": "Confirmar com o recrutador se aceita curso técnico em TDS."
+        },
+        {
+          "id": "vaga-gupy-12800570",
+          "titulo": "Estagiário(a)TI",
+          "instituicao": "Wyntech",
+          "url_oficial": "https://wyntech.gupy.io/job/eyJqb2JJZCI6MTI4MDA1NzAsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+          "prazo": null,
+          "fonte": "Gupy do recrutador",
+          "consultado_em": "2026-12-04",
+          "modalidade": null,
+          "status_fonte": "encerrado",
+          "estado": "encerrada",
+          "explicacao": "Inscrições encerradas na data avaliada."
+        }
+      ]
+    }
+  ]
+}

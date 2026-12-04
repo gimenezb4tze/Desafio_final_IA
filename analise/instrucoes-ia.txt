@@ -1,0 +1,12 @@
+Modelo local supervisionado, versão 1
+
+O interpretador recebe trechos numerados do anúncio e usa exemplos rotulados em treino-ia.json. Os exemplos são sintéticos e separados da amostra real. A entrada contém só os trechos e seus rótulos de seção. O modelo não recebe a revisão humana, a situação da oferta ou o perfil.
+
+Cada trecho vira um vetor TF-IDF de palavras, pares de palavras e n-gramas de caracteres de tamanho 3 a 5. O modelo compara a similaridade de cosseno com exemplos de escolaridade e de papel textual. Uma similaridade abaixo de 0,20 ou vantagem abaixo de 0,025 sobre a segunda classe devolve a classe padrão. Os escores são similaridades, sem interpretação de probabilidade.
+
+Para rotular novos exemplos:
+- Escolaridade: técnico aceito em TI ou área correlata, técnico restrito a outra área, graduação obrigatória, escolaridade ambígua ou trecho sem escolaridade. Uma alternativa técnica explícita prevalece sobre graduação apresentada na mesma condição.
+- Papel textual: habilidades obrigatórias, diferenciais ou outros trechos. Em outros ficam as atribuições do estágio, a escolaridade isolada, as condições de horário e as habilidades comportamentais.
+- Em um trecho classificado como obrigatórias ou diferenciais, o vocabulário identifica habilidades técnicas mencionadas literalmente e guarda o ID do trecho. A decisão para TDS exige sinal explícito de nível técnico e menção a uma área identificada de TI. Uma frase que apresenta explicitamente técnico ou graduação é tratada como alternativa, mesmo que o classificador aproxime o trecho de uma exigência de graduação. Escolaridade conflitante ou sem evidência vai para revisão. O mesmo nome em dois grupos conta como requisito para calcular a lacuna.
+
+O vocabulário cobre o piloto de suporte. Adicione termos, aliases e exemplos sintéticos ao ampliar o domínio, e compare a nova versão com revisão humana de anúncios inéditos. Se um trecho mistura papéis, a coleta deve dividi-lo por item de requisito ou diferencial para preservar a interpretação.
