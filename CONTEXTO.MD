@@ -13,8 +13,19 @@ O IFstart é a plataforma web do Desafio Final de IA e Dados para estudantes do 
 
 - **Oportunidades.** Reunir vagas, cursos, programas e projetos relevantes. Workalove, o site do IFSul e o SUAP são referências de funcionalidade ou possíveis fontes. Confirmar a origem e a forma de acesso antes de definir integrações. Um catálogo atualizado manualmente com links para as fontes é uma opção inicial.
 - **Horas complementares.** Criar uma aba com tipos de atividade, carga aproveitável, limites e referência oficial do curso. Um cálculo de estimativa poderá ser adicionado conforme a equipe confirmar as regras aplicáveis.
-- **Engajamento.** Notificações ou sequência de dias de uso são ideias opcionais. A equipe ainda precisa definir o papel do Mundi na entrega.
-- **IA e dados.** Confirmar com o enunciado quais resultados são exigidos pelo Desafio. O código atual ainda não demonstra um recurso de IA ou um fluxo de atualização de dados.
+- **Perfil e recomendações.** O aluno informa habilidades técnicas, áreas de interesse e modalidade de trabalho preferida. A IA interpreta a escolaridade e as habilidades exigidas ou desejáveis no anúncio. Uma vaga que exige graduação pertence ao público de ensino superior. Para um aluno elegível com uma ou duas habilidades ainda ausentes do perfil, mostrar a oportunidade, explicar a correspondência e indicar um curso ou projeto de ensino relacionado. A participação de ADS já na primeira entrega segue aberta.
+- **IA e dados.** A entrega técnica exige IA aplicada, tratamento de dados reais, análise exploratória e automação. O grupo priorizou um fluxo no n8n que processe oportunidades e alimente a recomendação. As fontes e o modo de acesso estão em pesquisa.
+- **Horas.** A matriz curricular do TDS de Sapucaia do Sul a partir de 2026/1 registra 210 horas complementares. Conferir a versão do regulamento aplicável à turma antes de exibir os tipos, limites e comprovantes. [Regulamento do curso](https://intranet.ifsul.edu.br/catalogo/download/documento/2594)
+- **Engajamento.** O streak é candidato à primeira versão. Falta definir qual ação conta para o dia. Pontuar certificados e horas complementares fica para depois da definição de validação e tratamento de duplicatas. Destacar visualmente habilidades reforçadas por atividades, como Docker após cursos e projetos, também é uma evolução futura.
+
+## Como validar a ideia com estudantes
+
+Roteiro proposto para o primeiro teste com oportunidades reais:
+
+1. Usar a mesma vaga com dois perfis de escolaridade diferentes. Conferir a elegibilidade no anúncio original. Se a escolaridade for ambígua, registrar a dúvida para revisão.
+2. Apresentar a um estudante elegível uma vaga com uma habilidade ausente do perfil. Pedir que explique por que recebeu a indicação, identifique a habilidade e encontre uma capacitação relacionada sem ajuda.
+3. Pedir ao aluno que abra a oportunidade na fonte, salve-a e encontre a regra de horas aplicável a uma atividade. Registrar onde teve dificuldade.
+4. Comparar a interpretação da IA com a revisão humana da amostra. Registrar erros de elegibilidade, habilidades atribuídas sem evidência e indicações de capacitação irrelevantes. Usar os resultados para revisar o backlog antes do pitch.
 
 ## Estrutura do repositório
 

@@ -1,7 +1,14 @@
 # Desafio_final_IA
 Repositório de desenvolvimento do desafio final de ia &amp; dados
 
-Como rodar
+## Documentação da equipe
+
+- [Proposta, decisões e roteiro de validação](CONTEXTO.MD)
+- [Backlog e cinco frentes de trabalho](BACKLOG.md)
+- [Instruções de desenvolvimento](AGENTS.md)
+- [Skills do projeto](SKILLS.MD)
+
+## Como rodar
 
 Precisa ter o Node.js instalado.
 
