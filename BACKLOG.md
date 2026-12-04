@@ -53,7 +53,7 @@ A calculadora pode entrar após a validação das regras. O streak é candidato 
 | Mohamad | IF-14 e IF-06 em andamento. Está validando as fontes candidatas e montando o fluxo no n8n. | Registrar uma resposta real de cada fonte testada, os campos disponíveis e a cobertura para TDS. Em paralelo, usar a amostra da IF-02 para testar o fluxo. Reexecutar a mesma entrada e conferir IDs únicos e retirada de encerrados. |
 | Samuel | Está construindo o fluxo do usuário no frontend. IF-09 a IF-12 compõem o percurso. | Demonstrar com a [saída da IF-05](analise/resultado-recomendacoes.json) como o estudante preenche o perfil, entende a lacuna, abre a capacitação e a fonte, salva a vaga e a reencontra após recarregar. Na consulta de horas, mostrar a matriz, a regra e a fonte. |
 | Nick | IF-03 atribuída. A amostra está disponível e a saída limpa ainda é aguardada. | Entregar o catálogo com IDs estáveis e trechos de origem. Registrar as contagens antes e depois da limpeza e repassar o arquivo a Bryan e o esquema a Mohamad e Samuel. |
-| Bryan | IF-04 executada e IF-05 validada na amostra. IF-02 e IF-07 têm pendências externas. | Compartilhar a planilha de projetos com Mohamad e encaminhar a pergunta à coordenação. Com a IF-03, repetir análise e recomendação. Confirmar a entrega com o professor (IF-01), organizar a reprodução por outra pessoa (IF-08) e ensaiar o percurso com Samuel (IF-13). |
+| Bryan | IF-04 e IF-05 reproduzidas na amostra. Curadoria compartilhada com Mohamad e consulta de horas enviada à coordenação. | Registrar o teste de leitura de Mohamad e o retorno da coordenação. No ensaio integrado, repetir análise e recomendação com a saída da IF-03, organizar a reprodução por outra pessoa (IF-08) e ensaiar o percurso com Samuel (IF-13). Confirmar a entrega com o professor (IF-01). |
 | Manuela | IF-02, IF-04 e IF-07 foram transferidas para Bryan. | A equipe ainda precisa definir uma nova atribuição, caso Manuela assuma outra frente. |
 
 ### Integração dos resultados
@@ -75,7 +75,25 @@ Bryan assumiu IF-02, IF-04 e IF-07 de Manuela e IF-05 de Nick. A carga registra 
 
 | ID | Estado | Evidência e pendência |
 | --- | --- | --- |
-| IF-02 | Aberta | [Amostra e CSV disponíveis](ENTREGA-DADOS.md#if-02--amostra-e-curadoria). Registrar a planilha compartilhada e confirmar o acesso de Mohamad. |
-| IF-04 | Executada na amostra | [Análise executada sobre a amostra](ENTREGA-DADOS.md#if-04--análise-exploratória-preliminar). A repetição com um novo catálogo é uma verificação de integração. |
-| IF-05 | Validada na amostra | [Saída e comparação reproduzíveis](ENTREGA-DADOS.md#if-05--recomendação-executável). Repetir com o catálogo da IF-03; o consumo no n8n e no frontend segue nas IF-06 e IF-09. |
-| IF-07 | Aberta | [Versões, 37 regras e pergunta para a coordenação](HORAS-COMPLEMENTARES.md). Registrar resposta sobre matriz 254, transição e casos omissos. |
+| IF-02 | Aberta, aguarda confirmação de leitura | [Aba de curadoria](https://docs.google.com/spreadsheets/d/17ihSCTsxcyty-q7vZ8G1C1tD9e09vDETVj8Ep3dpitA/edit#gid=0) conferida com o [CSV versionado](dados/projetos-ensino.csv). Em 04/12/2026, Mohamad solicitou acesso e recebeu permissão de leitor. A notificação pediu a confirmação da abertura da aba e da leitura pelo n8n. |
+| IF-04 | Reproduzida na amostra | Em 04/12/2026, rodou localmente com Python 3.14.7. Os 8 registros únicos, sem duplicatas, geraram a mesma [saída exploratória](analise/resultado-exploratorio.json) byte a byte. A repetição com o catálogo da IF-03 segue no ensaio de integração. |
+| IF-05 | Reproduzida na amostra | Em 04/12/2026, a [recomendação](analise/resultado-recomendacoes.json) e a [validação](analise/validacao.json) rodaram localmente com Python 3.14.7 e coincidiram byte a byte com as saídas versionadas. Foram 12 verificações, sem divergências na saída final. O repasse para integração segue nas IF-06 e IF-09. |
+| IF-07 | Aberta, aguarda resposta | Consulta enviada em 04/12/2026 à [coordenação de TDS de Sapucaia do Sul](https://www.sapucaia.ifsul.edu.br/cursos-em-sapucaia). Registrar a resposta sobre matriz 254, transição e casos omissos nas [regras por matriz](HORAS-COMPLEMENTARES.md). |
+| IF-08 | Reprodução independente validada, integração em aberto | O retorno da execução em Python 3.14.6 confirmou os resultados da amostra. As evidências de execução do n8n seguem pendentes conforme a [entrega técnica](ENTREGA-TECNICA.md#evidências-da-integração-no-n8n). |
+
+### Registro de reprodução da IF-08
+
+Pré-teste de Bryan em 04/12/2026, com Python 3.14.7 no Windows e checkout limpo do [commit bcf1a47](https://github.com/gimenezb4tze/Desafio_final_IA/commit/bcf1a473d68d04c5901b5285fdc9e05b50f4a92f). Os três comandos foram executados na raiz, conforme as [instruções da entrega de dados](ENTREGA-DADOS.md).
+
+```powershell
+python -B analise/explorar.py --saida analise/resultado-exploratorio.json
+python -B analise/recomendar.py --data 2026-12-04 --saida analise/resultado-recomendacoes.json
+python -B analise/validar.py --saida analise/validacao.json
+git diff -- analise/resultado-exploratorio.json analise/resultado-recomendacoes.json analise/validacao.json
+```
+
+Os três JSONs coincidiram byte a byte com os arquivos no commit. A análise contou 8 registros únicos. Os perfis `tds-uma-lacuna` e `tds-duas-lacunas` receberam a vaga da Proceconta (`vaga-pandape-3408589`). A validação executou 12 verificações com zero divergências. No Windows, o Git avisou sobre conversão de LF para CRLF e o comando `git diff` confirmou o conteúdo.
+
+Bryan encaminhou o retorno do teste independente solicitado a Nick. A execução usou Python 3.14.6 no [commit 7bb822f da main](https://github.com/gimenezb4tze/Desafio_final_IA/commit/7bb822f2e0d176809c07563b32c4b6dc79c24f61). Os diretórios `analise/` e `dados/` têm conteúdo idêntico ao do commit do roteiro. O `git diff` dos arquivos de saída veio vazio, segundo o retorno. O roteiro enviado usou os comandos acima. Ajuda durante a execução ficou sem registro.
+
+Os quatro JSONs recebidos coincidiram byte a byte com os arquivos versionados no commit informado. A análise encontrou 8 registros únicos. Os dois perfis emitiram a recomendação da Proceconta e o relatório registrou 12 verificações com zero divergências. O quarto arquivo, `treino-ia.json`, é a entrada de treino versionada. Seguem pendentes os testes integrados do n8n.

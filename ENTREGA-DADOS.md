@@ -15,7 +15,7 @@ A [amostra bruta](dados/amostra-bruta.json) preserva os IDs, URLs, datas, prazos
 
 A [planilha importável de curadoria](dados/projetos-ensino.csv) contém exclusivamente projetos de ensino do IFSul. `status_aprovacao` é decisão de curadoria de Bryan, com valores `em_revisao`, `aprovado` ou `recusado`. `status` é a situação da oferta. Os dois registros começam em revisão, com status histórico e evidência oficial. Só incluir no n8n linhas aprovadas com publicação e disponibilidade conferidas.
 
-O serviço proposto é o [Google Planilhas](https://sheets.google.com/), usando a modalidade gratuita de uma conta Google. Bryan pode importar o CSV em UTF-8 com separador vírgula, nomear a aba `projetos_ensino` e compartilhar a edição com a equipe. Falta um destino editável da equipe ou uma conta conectada com permissão para criar/importar a planilha e os usuários ou grupo autorizados para recebê-la. O aceite fecha quando Bryan registra o link compartilhado e Mohamad consegue ler a aba pela integração. As credenciais do n8n ficam no ambiente da equipe.
+A [planilha de curadoria](https://docs.google.com/spreadsheets/d/17ihSCTsxcyty-q7vZ8G1C1tD9e09vDETVj8Ep3dpitA/edit#gid=0) está no Google Planilhas. Em 04/12/2026, as 13 colunas e os dois registros da aba `projetos_ensino` foram conferidos com o CSV. Bryan enviou o link a Mohamad, liberou a leitura para a conta que solicitou acesso e pediu que ele confirme a abertura da aba e a leitura pelo n8n. O compartilhamento é restrito. O aceite fecha após a confirmação de leitura por Mohamad. As credenciais do n8n ficam no ambiente da equipe.
 
 ## IF-04 · Análise exploratória preliminar
 
