@@ -1,6 +1,9 @@
-import { useState } from 'react'
+import { createContext, useContext, useEffect, useRef, useState } from 'react'
 import { vagas, programas, cursos, todos } from './data'
 import './App.css'
+import Horas from './Horas'
+import Perfil from './Perfil'
+import { lerRegistro, registrarAbertura } from './atividade'
 import logoIfsul from './assets/ifsul.png'
 import codigoImg from './assets/codigo.png'
 
@@ -11,6 +14,8 @@ const ICONS = {
   cursos: 'M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4z M20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z',
   mundi: 'M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18z M3 12h18 M12 3c3 3 3 15 0 18 M12 3c-3 3-3 15 0 18',
   salvos: 'M6 3h12v18l-6-4-6 4z',
+  horas: 'M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18z M12 7v5l3 2',
+  perfil: 'M12 4a4 4 0 1 0 0 8a4 4 0 1 0 0-8 M4 21a8 8 0 0 1 16 0',
   busca: 'M11 4a7 7 0 1 0 0 14a7 7 0 0 0 0-14z M20 20l-4-4',
   recolher: 'M15 6l-6 6 6 6',
 }
@@ -30,24 +35,31 @@ const NAV = [
   ['cursos', 'Cursos'],
   ['mundi', 'Mundi'],
   ['salvos', 'Salvos'],
+  ['horas', 'Horas complementares'],
+  ['perfil', 'Perfil'],
 ]
 
 const bate = (item, q) =>
   (item.titulo + ' ' + item.org).toLowerCase().includes(q.toLowerCase())
 
+const Favoritos = createContext(new Set())
+
 function Linha({ item, meta, onVer }) {
+  const salvo = useContext(Favoritos).has(item.id)
   return (
     <li className="linha">
       <div className="linha-texto">
         <strong>{item.titulo}</strong>
         <span>{item.org}</span>
+        {salvo && <span>Salvo</span>}
+        {!item.fonte && <span>Exemplo de demonstração</span>}
       </div>
       <div className="linha-meta">
         {meta.map((m, i) => (
           <span key={i}>{m}</span>
         ))}
       </div>
-      <button className="btn-ver" onClick={() => onVer(item)}>
+      <button className="btn-ver" data-item={item.id} aria-label={'Abrir ' + item.titulo + ' · ' + item.org} onClick={() => onVer(item)}>
         Abrir
       </button>
     </li>
@@ -55,6 +67,7 @@ function Linha({ item, meta, onVer }) {
 }
 
 function Cartao({ item, destaque, onVer }) {
+  const salvo = useContext(Favoritos).has(item.id)
   return (
     <li className={'cartao' + (destaque ? ' destaque' : '')}>
       <span className="faixa" />
@@ -62,10 +75,11 @@ function Cartao({ item, destaque, onVer }) {
         <span className="tipo">{item.kind}</span>
         <strong>{item.titulo}</strong>
         <span className="org">{item.org}</span>
+        {salvo && <span>Salvo</span>}
         {destaque && <p className="resumo-card">{item.resumo}</p>}
         <div className="cartao-rodape">
-          <span>Publicado em {item.data}</span>
-          <button className="btn-ver" onClick={() => onVer(item)}>
+          <span>{item.fonte ? 'Consultado em' : 'Exemplo de demonstração ·'} {item.data}</span>
+          <button className="btn-ver" data-item={item.id} aria-label={'Abrir ' + item.titulo + ' · ' + item.org} onClick={() => onVer(item)}>
             Ver
           </button>
         </div>
@@ -78,7 +92,7 @@ function Filtro({ label, valor, opcoes, onChange }) {
   return (
     <label className="filtro">
       {label}
-      <select value={valor} onChange={(e) => onChange(e.target.value)}>
+      <select aria-label={label} value={valor} onChange={(e) => onChange(e.target.value)}>
         <option value="">Todos</option>
         {opcoes.map((o) => (
           <option key={o}>{o}</option>
@@ -120,7 +134,7 @@ function Inicio({ q, onVer, irPara }) {
           </div>
         </div>
       </section>
-      <h2>Novas hoje</h2>
+      <h2>Oportunidades do catálogo</h2>
       {novas.length === 0 ? (
         <Vazio texto="Nada encontrado. Tente outra palavra." />
       ) : (
@@ -184,7 +198,7 @@ function Programas({ q, onVer }) {
             key={p.id}
             item={p}
             meta={[
-              <>Inscrições até <b className={p.status === 'Aberto' ? 'alerta' : ''}>{p.prazo}</b></>,
+              p.prazo ? <>Inscrições até <b className={p.status === 'Aberto' ? 'alerta' : ''}>{p.prazo}</b></> : 'Sem prazo publicado',
               <span className={'status ' + p.status.replace(' ', '')}>{p.status}</span>,
             ]}
             onVer={onVer}
@@ -258,8 +272,7 @@ function Salvos({ saved, onVer }) {
   )
 }
 
-function Detalhe({ item, salvo, onSalvar, onVoltar }) {
-  const encerrado = item.status === 'Encerrado'
+function Detalhe({ item, salvo, onSalvar, onVoltar, onAtividade }) {
   return (
     <>
       <button className="link voltar" onClick={onVoltar}>
@@ -267,6 +280,7 @@ function Detalhe({ item, salvo, onSalvar, onVoltar }) {
       </button>
       <h1>{item.titulo}</h1>
       <p className="sub">{item.org}</p>
+      <p>{item.fonte ? 'Fonte: ' + item.fonte + ' · Consulta: ' + item.data : 'Exemplo de demonstração'}</p>
       <p className="resumo">{item.resumo}</p>
       <h2>Requisitos</h2>
       <ul className="requisitos">
@@ -276,10 +290,16 @@ function Detalhe({ item, salvo, onSalvar, onVoltar }) {
       </ul>
       {item.prazo && <p className="prazo">Inscrições até <b className="alerta">{item.prazo}</b></p>}
       <div className="acoes">
-        <button className="btn-cta" disabled={encerrado}>
-          {item.kind === 'Curso' ? 'Acessar curso' : 'Candidatar-se'}
-        </button>
-        <button className="btn-sec" onClick={() => onSalvar(item.id)}>
+        {item.url && item.status === 'Aberto' ? (
+          <a className="btn-cta" href={item.url} target="_blank" rel="noreferrer" onClick={onAtividade}>
+            {item.kind === 'Curso' ? 'Acessar curso' : 'Candidatar-se'}
+          </a>
+        ) : (
+          <p>{item.status === 'Encerrado' ? 'Inscrições encerradas.' : item.status === 'Histórico' ? 'Registro histórico. Oferta atual sem confirmação.' : 'Destino oficial indisponível.'}
+            {item.url && <> <a href={item.url} target="_blank" rel="noreferrer" onClick={onAtividade}>Consultar fonte oficial</a></>}
+          </p>
+        )}
+        <button className="btn-sec" aria-pressed={salvo} aria-label="Salvar oportunidade" onClick={() => onSalvar(item.id)}>
           {salvo ? 'Salvo' : 'Salvar'}
         </button>
       </div>
@@ -287,22 +307,74 @@ function Detalhe({ item, salvo, onSalvar, onVoltar }) {
   )
 }
 
-function App() {
-  const [pagina, setPagina] = useState('inicio')
-  const [aberto, setAberto] = useState(null)
-  const [q, setQ] = useState('')
-  const [saved, setSaved] = useState(new Set())
-
-  const irPara = (p) => {
-    setPagina(p)
-    setAberto(null)
+function lerDestino() {
+  const [aba, id] = window.location.hash.slice(1).split('/')
+  return {
+    pagina: NAV.some(([chave]) => chave === aba) ? aba : 'inicio',
+    aberto: todos.find((item) => item.id === id) ?? null,
   }
-  const alternar = (id) =>
-    setSaved((s) => {
-      const n = new Set(s)
-      n.has(id) ? n.delete(id) : n.add(id)
-      return n
-    })
+}
+
+function lerSalvos() {
+  try {
+    const ids = JSON.parse(localStorage.getItem('ifstart.salvos'))
+    return new Set(Array.isArray(ids) ? ids : [])
+  } catch {
+    return new Set()
+  }
+}
+
+function App() {
+  const [{ pagina, aberto }, setDestino] = useState(lerDestino)
+  const destinoAnterior = useRef({ pagina, aberto })
+  const principal = useRef(null)
+  useEffect(() => {
+    const anterior = destinoAnterior.current
+    if (anterior.pagina === pagina && anterior.aberto === aberto) return
+    destinoAnterior.current = { pagina, aberto }
+    const origem = !aberto && anterior.pagina === pagina && anterior.aberto
+      ? principal.current.querySelector('[data-item="' + CSS.escape(anterior.aberto.id) + '"]')
+      : null
+    ;(origem || principal.current).focus()
+  }, [pagina, aberto])
+  const [q, setQ] = useState('')
+  const [saved, setSaved] = useState(lerSalvos)
+  const [aviso, setAviso] = useState('')
+  const [atividade, setAtividade] = useState(() => lerRegistro('ifstart.atividade', null))
+  const abrirOficial = () => {
+    try { setAtividade(registrarAbertura()) }
+    catch { setAviso('O navegador não permitiu registrar a atividade.') }
+  }
+
+  useEffect(() => {
+    const navegar = () => setDestino(lerDestino())
+    const sincronizar = (event) => {
+      if (!event.key || event.key === 'ifstart.salvos') setSaved(lerSalvos())
+    }
+    window.addEventListener('hashchange', navegar)
+    window.addEventListener('storage', sincronizar)
+    return () => {
+      window.removeEventListener('hashchange', navegar)
+      window.removeEventListener('storage', sincronizar)
+    }
+  }, [])
+
+  const irPara = (aba) => { window.location.hash = aba }
+  const setAberto = (item) => {
+    window.location.hash = item ? pagina + '/' + item.id : pagina
+  }
+  const alternar = (id) => {
+    const novos = new Set(saved)
+    if (novos.has(id)) novos.delete(id)
+    else novos.add(id)
+    try {
+      localStorage.setItem('ifstart.salvos', JSON.stringify([...novos]))
+      setSaved(novos)
+      setAviso('')
+    } catch {
+      setAviso('O navegador não permitiu atualizar seus favoritos.')
+    }
+  }
 
   const paginas = {
     inicio: <Inicio q={q} onVer={setAberto} irPara={irPara} />,
@@ -311,9 +383,12 @@ function App() {
     cursos: <Cursos q={q} onVer={setAberto} />,
     mundi: <Mundi />,
     salvos: <Salvos saved={saved} onVer={setAberto} />,
+    horas: <Horas />,
+    perfil: <Perfil atividade={atividade} onVer={setAberto} />,
   }
 
   return (
+    <Favoritos.Provider value={saved}>
     <div className="app">
       <aside className="sidebar">
         <div className="sidebar-topo">
@@ -327,6 +402,7 @@ function App() {
               className={'nav-item' + (pagina === id ? ' ativo' : '')}
               onClick={() => irPara(id)}
               title={nome}
+              aria-current={pagina === id ? 'page' : undefined}
             >
               <Icon name={id} />
               <span>{nome}</span>
@@ -341,18 +417,21 @@ function App() {
             <Icon name="busca" />
             <input
               placeholder="Buscar vagas, programas e cursos"
+              aria-label="Buscar vagas, programas e cursos"
               value={q}
               onChange={(e) => setQ(e.target.value)}
             />
           </label>
-          <span className="avatar" aria-label="Seu perfil">A</span>
+          <button className="avatar" aria-label="Abrir perfil" onClick={() => irPara('perfil')}>A</button>
         </header>
-        <main className="pagina">
+        <main className="pagina" ref={principal} tabIndex={-1}>
+          {aviso && <p role="alert">{aviso}</p>}
           {aberto ? (
             <Detalhe
               item={aberto}
               salvo={saved.has(aberto.id)}
               onSalvar={alternar}
+              onAtividade={abrirOficial}
               onVoltar={() => setAberto(null)}
             />
           ) : (
@@ -361,6 +440,7 @@ function App() {
         </main>
       </div>
     </div>
+    </Favoritos.Provider>
   )
 }
 
