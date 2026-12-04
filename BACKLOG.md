@@ -46,6 +46,18 @@ A calculadora pode entrar após a validação das regras. O streak é candidato 
 
 ## Ordem e trabalho em paralelo
 
+### Situação em 04/12/2026 e próximo repasse
+
+| Pessoa | Estado atual | Próximo resultado verificável |
+| --- | --- | --- |
+| Mohamad | IF-14 e IF-06 em andamento. Está validando as fontes candidatas e montando o fluxo no n8n. | Registrar uma resposta real de cada fonte testada, os campos disponíveis e a cobertura para TDS. Em paralelo, usar a amostra da IF-02 para testar o fluxo. Reexecutar a mesma entrada e conferir IDs únicos e retirada de encerrados. |
+| Samuel | Está construindo o fluxo do usuário no frontend. IF-09 a IF-12 compõem o percurso. | Demonstrar com a [saída da IF-05](analise/resultado-recomendacoes.json) como o estudante preenche o perfil, entende a lacuna, abre a capacitação e a fonte, salva a vaga e a reencontra após recarregar. Na consulta de horas, mostrar a matriz, a regra e a fonte. |
+| Nick | IF-03 atribuída. A amostra está disponível e a saída limpa ainda é aguardada. | Entregar o catálogo com IDs estáveis e trechos de origem. Registrar as contagens antes e depois da limpeza e repassar o arquivo a Bryan e o esquema a Mohamad e Samuel. |
+| Bryan | IF-04 preliminar e IF-05 validada na amostra. IF-02 e IF-07 têm pendências externas. | Compartilhar a planilha de projetos com Mohamad e encaminhar a pergunta à coordenação. Com a IF-03, repetir análise e recomendação. Confirmar a entrega com o professor (IF-01), organizar a reprodução por outra pessoa (IF-08) e ensaiar o percurso com Samuel (IF-13). |
+| Manuela | IF-02, IF-04 e IF-07 foram transferidas para Bryan. | A equipe ainda precisa definir uma nova atribuição, caso Manuela assuma outra frente. |
+
+### Dependências entre as entregas
+
 - **Início.** Bryan fecha IF-01 e toca a curadoria da IF-02 e a consulta documental da IF-07 em paralelo. Mohamad testa as fontes (IF-14) e Samuel prepara IF-09 com exemplos identificados.
 - **Entrega técnica.** Bryan repassa a amostra da IF-02 a Nick para a IF-03. Bryan já pode analisar a amostra preliminar e testar a IF-05. Com a saída de Nick, Bryan repete IF-04 e revalida a entrada da IF-05. Mohamad recebe a planilha e o JSON da IA para IF-06. Samuel recebe a saída da IF-05 e a tabela da IF-07 para IF-09 e IF-11.
 - **Demonstração web.** Samuel integra o catálogo e as recomendações e finaliza os links, favoritos e horas (IF-09 a IF-12). Bryan conduz o ensaio (IF-13). A equipe acrescenta o streak (IF-15) depois de validar o percurso principal.
