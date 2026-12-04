@@ -79,7 +79,7 @@ Bryan assumiu IF-02, IF-04 e IF-07 de Manuela e IF-05 de Nick. A carga registra 
 | IF-04 | Reproduzida na amostra | Em 04/12/2026, rodou localmente com Python 3.14.7. Os 8 registros únicos, sem duplicatas, geraram a mesma [saída exploratória](analise/resultado-exploratorio.json) byte a byte. A repetição com o catálogo da IF-03 segue no ensaio de integração. |
 | IF-05 | Reproduzida na amostra | Em 04/12/2026, a [recomendação](analise/resultado-recomendacoes.json) e a [validação](analise/validacao.json) rodaram localmente com Python 3.14.7 e coincidiram byte a byte com as saídas versionadas. Foram 12 verificações, sem divergências na saída final. O repasse para integração segue nas IF-06 e IF-09. |
 | IF-07 | Aberta, aguarda resposta | Consulta enviada em 04/12/2026 à [coordenação de TDS de Sapucaia do Sul](https://www.sapucaia.ifsul.edu.br/cursos-em-sapucaia). Registrar a resposta sobre matriz 254, transição e casos omissos nas [regras por matriz](HORAS-COMPLEMENTARES.md). |
-| IF-08 | Aberta, validação independente solicitada | Pré-teste de Bryan em clone limpo concluído. Pedido entregue a Nick em 04/12/2026. Aguardam-se a execução de Nick e as evidências do teste integrado descritas na [entrega técnica](ENTREGA-TECNICA.md#evidências-da-integração-no-n8n). |
+| IF-08 | Reprodução independente validada, integração em aberto | O retorno da execução em Python 3.14.6 confirmou os resultados da amostra. As evidências de execução do n8n seguem pendentes conforme a [entrega técnica](ENTREGA-TECNICA.md#evidências-da-integração-no-n8n). |
 
 ### Registro de reprodução da IF-08
 
@@ -94,4 +94,6 @@ git diff -- analise/resultado-exploratorio.json analise/resultado-recomendacoes.
 
 Os três JSONs coincidiram byte a byte com os arquivos no commit. A análise contou 8 registros únicos. Os perfis `tds-uma-lacuna` e `tds-duas-lacunas` receberam a vaga da Proceconta (`vaga-pandape-3408589`). A validação executou 12 verificações com zero divergências. No Windows, o Git avisou sobre conversão de LF para CRLF e o comando `git diff` confirmou o conteúdo.
 
-Nick recebeu o roteiro para o mesmo commit e o pedido de retorno com a versão do Python, os resultados, eventuais erros e os passos em que precisou de ajuda. O registro da execução dele fica pendente até o retorno.
+Bryan encaminhou o retorno do teste independente solicitado a Nick. A execução usou Python 3.14.6 no [commit 7bb822f da main](https://github.com/gimenezb4tze/Desafio_final_IA/commit/7bb822f2e0d176809c07563b32c4b6dc79c24f61). Os diretórios `analise/` e `dados/` têm conteúdo idêntico ao do commit do roteiro. O `git diff` dos arquivos de saída veio vazio, segundo o retorno. O roteiro enviado usou os comandos acima. Ajuda durante a execução ficou sem registro.
+
+Os quatro JSONs recebidos coincidiram byte a byte com os arquivos versionados no commit informado. A análise encontrou 8 registros únicos. Os dois perfis emitiram a recomendação da Proceconta e o relatório registrou 12 verificações com zero divergências. O quarto arquivo, `treino-ia.json`, é a entrada de treino versionada. Seguem pendentes os testes integrados do n8n.

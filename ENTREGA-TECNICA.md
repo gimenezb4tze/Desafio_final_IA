@@ -30,7 +30,7 @@ Fonte consultada em 04/12/2026: *CBL-DESAFIO-FINAL*, pp. 2–15 para as etapas e
 | Limpeza e tratamento de dados reais (p. 16) | Amostra com fonte, data de consulta e URL original. Comparação antes/depois para nulos, duplicatas, formatos e padronização. | [Amostra da IF-02 conferida](dados/amostra-bruta.json). Aguardando a saída da IF-03. |
 | Análise exploratória antes do uso (p. 16) | Relatório gerado sobre a amostra limpa, com volume por fonte, dados ausentes, escolaridade, habilidades e limites da amostra. | [Análise preliminar executada](analise/resultado-exploratorio.json). Falta repetir sobre a saída da IF-03. |
 | Automação de um processo (p. 16) | Exportação e instruções do workflow n8n. Execução agendada com fontes validadas, projetos aprovados, saída da IA, repetição sem duplicatas e retirada de itens encerrados. | Aguardando validação das fontes na IF-14 e execução da IF-06. |
-| Parte técnica funcional com dados reais, viável e entregue antes do pitch (p. 17) | Uma segunda pessoa da equipe executa o pacote e confere a saída com dados reais antes da apresentação. | Aguardando as evidências acima e o teste da IF-08. |
+| Parte técnica funcional com dados reais, viável e entregue antes do pitch (p. 17) | Uma segunda pessoa da equipe executa o pacote e confere a saída com dados reais antes da apresentação. | Reprodução independente da amostra validada na IF-08. A execução integrada do n8n segue pendente. |
 | Documentação das perguntas, respostas e origem dos dados (p. 17) | Perguntas priorizadas, respostas com fontes, data da consulta e registro das fontes efetivamente usadas no pacote. | Fontes, data e limites da amostra em [Dados e recomendações](ENTREGA-DADOS.md). Atualizar após a IF-06. |
 | Pitch final (p. 17) | Roteiro e ensaio com registro dos testes e resultados. | [Pitch e ensaio inicial](DEMONSTRACAO.md) preparados. IF-13 segue aberta até o ensaio integrado. |
 
@@ -56,7 +56,7 @@ Fonte consultada em 04/12/2026: *CBL-DESAFIO-FINAL*, pp. 2–15 para as etapas e
 4. **IA e recomendação.** Reproduzir o [modelo local e a validação da IF-05](ENTREGA-DADOS.md#if-05--recomendação-executável) para conferir escolaridade, habilidades e preferências do perfil.
 5. **Interface ensaiada com exemplos.** Rodar os [comandos do repositório](AGENTS.md#comandos-do-projeto). Seguir as ações e comparar os resultados descritos no [ensaio no navegador](DEMONSTRACAO.md#ensaio-no-navegador). Repetir com dados reais após IF-09 e IF-10.
 
-O [registro de reprodução da IF-08](BACKLOG.md#registro-de-reprodução-da-if-08) reúne os comandos e a evidência do pré-teste em clone limpo. O aceite da reprodução segue aberto até o retorno da segunda pessoa da equipe.
+O [registro de reprodução da IF-08](BACKLOG.md#registro-de-reprodução-da-if-08) reúne os comandos, o pré-teste e o retorno independente em Python 3.14.6, com 8 registros únicos, a mesma recomendação para os dois perfis e 12 verificações sem divergências.
 
 ### Evidências da integração no n8n
 
