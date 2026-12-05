@@ -4,7 +4,7 @@ import './App.css'
 import Horas from './Horas'
 import Perfil from './Perfil'
 import { lerRegistro, registrarAbertura } from './atividade'
-import logoIfsul from './assets/ifsul.png'
+import logoIfsul from './assets/logo-circuito.svg'
 import Landing from './Landing'
 
 const PORTAL_EDITAIS_CAMPUS = 'https://www.sapucaia.ifsul.edu.br/editaisedocumentos'

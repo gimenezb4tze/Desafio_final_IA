@@ -100,7 +100,6 @@ function rolar(e, id) {
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
 }
 
-/* Página Início: topo e lista vêm do App (busca/avatar em `topo`, oportunidades em `children`) */
 export default function Landing({ topo, totais, children }) {
     const canvasRef = useRef(null)
     useHalftone(canvasRef)
@@ -140,7 +139,7 @@ export default function Landing({ topo, totais, children }) {
             <section id="catalogo-lp" className="lp-secao lp-numeros">
                 <img className="lp-fundo" src={codigoImg} alt="" />
                 <div className="lp-etiqueta"><em>//</em> O que você encontra</div>
-                <h2 className="lp-h2">Vagas, programas e cursos num só catálogo.</h2>
+                <h2 className="lp-h2">Vagas, programas e cursos.</h2>
                 <div className="lp-cartoes">
                     {CARTOES.map((c) => (
                         <a key={c.chave} className="lp-cartao" href={'#' + c.chave}>
