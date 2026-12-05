@@ -70,9 +70,8 @@ function Cartao({ item, destaque, onVer }) {
   const salvo = useContext(Favoritos).has(item.id)
   return (
     <li className={'cartao' + (destaque ? ' destaque' : '')}>
-      <span className="faixa" />
+      <span className="tipo">{item.kind}</span>
       <div className="cartao-corpo">
-        <span className="tipo">{item.kind}</span>
         <strong>{item.titulo}</strong>
         <span className="org">{item.org}</span>
         {salvo && <span>Salvo</span>}
@@ -111,13 +110,31 @@ function Inicio({ q, onVer, irPara }) {
   return (
     <>
       <section className="banner">
-        <img src={codigoImg} alt="" />
         <div className="banner-texto">
           <h1 id="inicio">Oi, Aluno</h1>
           <p>
-            O IFstart reúne vagas, programas de entrada e cursos gratuitos para
-            alunos do curso técnico em Desenvolvimento de Sistemas. 
+
+            Aqui você encontra vagas, programas de entrada e cursos gratuitos para
+            alunos do curso técnico em Desenvolvimento de Sistemas.
+
           </p>
+        </div>
+        <img src={codigoImg} alt="" />
+      </section>
+      <div className="inicio-grade">
+        <section>
+          <h2>Oportunidades do catálogo</h2>
+          {novas.length === 0 ? (
+            <Vazio texto="Nada encontrado. Tente outra palavra." />
+          ) : (
+            <ul className="cartoes">
+              {novas.map((i, n) => (
+                <Cartao key={i.id} item={i} destaque={n === 0} onVer={onVer} />
+              ))}
+            </ul>
+          )}
+        </section>
+        <div className="lateral">
           <div className="atalhos">
             <button className="stat" onClick={() => irPara('vagas')}>
               <b>{vagas.length}</b>
@@ -132,31 +149,19 @@ function Inicio({ q, onVer, irPara }) {
               <span>cursos gratuitos</span>
             </button>
           </div>
+          <aside className="mundi-bloco">
+            <span>Ficou com dúvida? Pergunte no Mundi.</span>
+            <a
+              className="link"
+              href="https://mundi.ifsul.edu.br/portal/sobre.php"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Conhecer o Mundi
+            </a>
+          </aside>
         </div>
-      </section>
-      <h2>Oportunidades do catálogo</h2>
-      {novas.length === 0 ? (
-        <Vazio texto="Nada encontrado. Tente outra palavra." />
-      ) : (
-        <ul className="cartoes">
-          {novas.map((i, n) => (
-            <Cartao key={i.id} item={i} destaque={n === 0} onVer={onVer} />
-          ))}
-        </ul>
-      )}
-      <aside className="mundi-bloco">
-        <span>Ficou com dúvida? Pergunte no Mundi.</span>
-        <a
-          className="link"
-          href="https://mundi.ifsul.edu.br/portal/sobre.php"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Conhecer o Mundi
-        </a>
-
-
-      </aside>
+      </div>
     </>
   )
 }
@@ -237,18 +242,14 @@ function Mundi() {
         <h2>Como usar</h2>
         <p>Entre, escolha um assunto e faça sua pergunta. Quem já passou por isso responde.</p>
         
-        <button>
         <a
-          className="link"
+          className="btn-cta"
           href="https://mundi.ifsul.edu.br/portal/sobre.php"
           target="_blank"
           rel="noopener noreferrer"
         >
-
           Mundi
         </a>
-        </button>
-
       </div>
     </>
   )
@@ -392,8 +393,8 @@ function App() {
     <div className="app">
       <aside className="sidebar">
         <div className="sidebar-topo">
-          <img className="marca" src={logoIfsul} alt="IFSul" />
-          <span className="logo">IFstart<span>&lt;/&gt;</span></span>
+          <img className="marca" src={logoIfsul} alt="IFSul" /> 
+          <span className="logo">NomeÉpico</span>
         </div>
         <nav>
           {NAV.map(([id, nome]) => (
