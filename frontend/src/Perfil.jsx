@@ -1,20 +1,44 @@
 import { useState } from 'react'
 import amostra from '../../dados/amostra-bruta.json'
 import resultado from '../../analise/resultado-recomendacoes.json'
-import { contarSequencia, lerRegistro } from './atividade'
-import { todos } from './data'
+import { contarSequencia } from './atividade'
+import { cursos, todos } from './data'
 
-const vazio = { habilidades: '', interesses: '', modalidade: '' }
-const normalizar = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLowerCase()
+const normalizar = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLowerCase().replace(/\s+/g, ' ')
+
+function lerHabilidades(texto) {
+  const entradas = texto.split(/[,;\n]+/).map(normalizar)
+  // Reconhece uma lista escrita com “e” e também mantém o nome completo de uma habilidade composta.
+  return new Set(entradas.flatMap((entrada) => [entrada, ...entrada.split(/\s+e\s+/)]))
+}
+
+function Capacitacoes({ lacunas, onVer }) {
+  if (!lacunas.length) return null
+  const sugestoes = cursos
+    .filter((curso) => curso.status === 'Aberto' && curso.url && curso.ementa)
+    .map((curso) => ({ curso, cobre: lacunas.filter((habilidade) => curso.ementa[habilidade]) }))
+    .filter(({ cobre }) => cobre.length > 0)
+  const semCurso = lacunas.filter((habilidade) => !sugestoes.some(({ cobre }) => cobre.includes(habilidade)))
+
+  return <>
+    {sugestoes.map(({ curso, cobre }) => (
+      <p key={curso.id}>
+        Para desenvolver {cobre.join(', ')}{' '}
+        <button onClick={() => onVer(curso)}>{curso.titulo}</button>
+      </p>
+    ))}
+    {semCurso.length > 0 && <p>Ainda não temos capacitação verificada para {semCurso.join(', ')}.</p>}
+  </>
+}
 
 function Recomendacoes({ perfil, onVer }) {
-  const habilidades = perfil.habilidades.split(',').map(normalizar)
+  const habilidades = lerHabilidades(perfil.habilidades)
   const interesses = perfil.interesses.split(',').map(normalizar)
   const recomendadas = amostra.registros.flatMap((vaga) => {
     const leitura = resultado.interpretacoes[vaga.id]
     if (vaga.status !== 'aberto' || leitura?.escolaridade !== 'tecnico_aceito') return []
     const obrigatorias = Object.values(leitura.obrigatorias).map((h) => h.nome)
-    const faltam = obrigatorias.filter((h) => !habilidades.includes(normalizar(h)))
+    const faltam = obrigatorias.filter((h) => !habilidades.has(normalizar(h)))
     if (faltam.length > 2) return []
     return [{ vaga, faltam, atendidas: obrigatorias.filter((h) => !faltam.includes(h)) }]
   })
@@ -25,25 +49,24 @@ function Recomendacoes({ perfil, onVer }) {
       <p>Aceita curso técnico. Habilidades atendidas: {atendidas.join(', ') || 'nenhuma'}. Habilidades a desenvolver: {faltam.join(', ') || 'nenhuma'}.</p>
       <p>Interesses em comum: {vaga.interesses.filter((i) => interesses.includes(normalizar(i))).join(', ') || 'nenhum informado'}. Modalidade da vaga: {vaga.modalidade}{vaga.modalidade === perfil.modalidade && ' (sua preferência)'}.</p>
       <button onClick={() => onVer(todos.find((item) => item.id === vaga.id))}>Ver vaga</button>
-      {amostra.registros.filter((r) => r.gratuito && r.status === 'aberto' && faltam.some((h) => r.ementa_por_habilidade?.[h])).map((r) =>
-        <p key={r.id}>Para desenvolver {faltam.filter((h) => r.ementa_por_habilidade[h]).join(', ')}: <button onClick={() => onVer(todos.find((item) => item.id === r.id))}>{r.titulo}</button></p>)}
+      <Capacitacoes lacunas={faltam} onVer={onVer} />
     </article>)}
   </section>
 }
 
-export default function Perfil({ atividade, onVer }) {
-  const [perfil, setPerfil] = useState(() => lerRegistro('ifstart.perfil', vazio))
-  const [rascunho, setRascunho] = useState(perfil)
+export default function Perfil({ atividade, perfil, onEditar, onVer }) {
   const [aviso, setAviso] = useState('')
   const campo = (nome) => ({
-    value: rascunho[nome],
-    onChange: (e) => { setRascunho({ ...rascunho, [nome]: e.target.value }); setAviso('') },
+    value: perfil[nome],
+    onChange: (e) => {
+      onEditar({ ...perfil, [nome]: e.target.value })
+      setAviso('')
+    },
   })
   const salvar = (e) => {
     e.preventDefault()
     try {
-      localStorage.setItem('ifstart.perfil', JSON.stringify(rascunho))
-      setPerfil(rascunho)
+      localStorage.setItem('ifstart.perfil', JSON.stringify(perfil))
       setAviso('Perfil salvo neste navegador.')
     } catch { setAviso('O navegador não permitiu salvar o perfil.') }
   }
@@ -51,7 +74,7 @@ export default function Perfil({ atividade, onVer }) {
   return <><h1>Perfil</h1>
     <p className="sequencia"><strong>{dias} {dias === 1 ? 'dia' : 'dias'} em sequência</strong><br/>A primeira abertura de um link oficial de oportunidade por dia conta no horário de Brasília.</p>
     <form className="perfil-form" onSubmit={salvar}>
-      <label>Habilidades técnicas (separe por vírgulas)<input {...campo('habilidades')} placeholder="Ex.: redes, pacote Office" /></label>
+      <label>Habilidades técnicas<input {...campo('habilidades')} placeholder="Ex.: redes e manutenção de computadores" /></label>
       <label>Interesses (separe por vírgulas)<input {...campo('interesses')} placeholder="Ex.: suporte, infraestrutura" /></label>
       <label>Modalidade preferida<select {...campo('modalidade')}>
         <option value="">Sem preferência</option><option value="presencial">Presencial</option><option value="híbrido">Híbrido</option><option value="remoto">Remoto</option>
