@@ -1,0 +1,241 @@
+{
+  "versao": "if03-v1",
+  "consulta_em": "2026-12-04",
+  "registros": [
+    {
+      "id": "vaga-pandape-3408589",
+      "tipo": "vaga",
+      "titulo": "Estágio em TI",
+      "instituicao": "Proceconta",
+      "fonte": "Pandapé do recrutador",
+      "url_oficial": "https://proceconta.pandape.infojobs.com.br/Detail/3408589",
+      "consultado_em": "2026-12-04",
+      "prazo": null,
+      "status": "aberto",
+      "evidencia_status": "Página oferece candidatura. Sem data final publicada.",
+      "cidade": "Porto Alegre/RS",
+      "modalidade": "presencial",
+      "interesses": [
+        "suporte",
+        "infraestrutura"
+      ],
+      "publico": "Estudantes de curso técnico ou superior em TI ou área correlata.",
+      "trechos": {
+        "1": "Requisitos: cursando Ensino Técnico ou Superior em Informática […] ou áreas correlatas.",
+        "2": "Requisitos: manutenção de computadores, redes e pacote Office.",
+        "3": "Diferenciais: sistemas operacionais Windows; redes e infraestrutura de TI; ferramentas de suporte remoto."
+      },
+      "revisao_humana": {
+        "escolaridade": "tecnico_aceito",
+        "evidencia_escolaridade": [
+          "1"
+        ],
+        "obrigatorias": {
+          "manutenção de computadores": "2",
+          "redes": "2",
+          "pacote Office": "2"
+        },
+        "diferenciais": {
+          "Windows": "3",
+          "infraestrutura de TI": "3",
+          "suporte remoto": "3"
+        },
+        "observacao": "O básico de redes é requisito. Redes e infraestrutura também são citadas como diferencial. A análise agrupa redes uma vez, no nível obrigatório. O anúncio também pede comunicação, organização, facilidade para aprender e trabalho em equipe."
+      }
+    },
+    {
+      "id": "vaga-pandape-3963377",
+      "tipo": "vaga",
+      "titulo": "Estágio em TI",
+      "instituicao": "OrthoMundi",
+      "fonte": "Pandapé do recrutador",
+      "url_oficial": "https://orthomundi.pandape.infojobs.com.br/Detail/3963377",
+      "consultado_em": "2026-12-04",
+      "prazo": null,
+      "status": "aberto",
+      "evidencia_status": "Página oferece candidatura. Sem data final publicada.",
+      "cidade": "Porto Alegre/RS",
+      "modalidade": "presencial",
+      "interesses": [
+        "suporte",
+        "infraestrutura"
+      ],
+      "publico": "Estudantes de graduação em ADS, Sistemas de Informação ou área correlata.",
+      "trechos": {
+        "1": "Requisitos: Formação superior em andamento em Análise e Desenvolvimento de Sistemas […]",
+        "2": "Atividades: montagem, formatação, higienização e manutenção de desktops […]"
+      },
+      "revisao_humana": {
+        "escolaridade": "graduacao_obrigatoria",
+        "evidencia_escolaridade": [
+          "1"
+        ],
+        "obrigatorias": {},
+        "diferenciais": {},
+        "observacao": "Manutenção e atendimento aparecem como atribuições do estágio. A fonte não explicita habilidades técnicas obrigatórias ou desejáveis."
+      }
+    },
+    {
+      "id": "vaga-gupy-12929949",
+      "tipo": "vaga",
+      "titulo": "Estágio em Tecnologia da Informação (TI) | POA",
+      "instituicao": "Silveiro Advogados",
+      "fonte": "Gupy do recrutador",
+      "url_oficial": "https://silveiroadvogados.gupy.io/jobs/12929949",
+      "consultado_em": "2026-12-04",
+      "prazo": null,
+      "status": "aberto",
+      "evidencia_status": "Página oferece candidatura. Sem data final publicada.",
+      "cidade": "Porto Alegre/RS",
+      "modalidade": "presencial",
+      "interesses": [
+        "suporte",
+        "infraestrutura",
+        "segurança da informação"
+      ],
+      "publico": "Estudantes de TI, Computação ou área correlata, a partir do segundo semestre. Nível de ensino a confirmar.",
+      "trechos": {
+        "1": "Requisitos: Estudante de Tecnologia da Informação, Ciência da Computação e áreas correlatas; A partir do 2º semestre.",
+        "2": "Desejável: backup em nuvem, virtualização de desktops e metodologia ágil Kanban."
+      },
+      "revisao_humana": {
+        "escolaridade": "ambigua",
+        "evidencia_escolaridade": [
+          "1"
+        ],
+        "obrigatorias": {},
+        "diferenciais": {
+          "backup em nuvem": "2",
+          "virtualização de desktops": "2",
+          "Kanban": "2"
+        },
+        "observacao": "Semestre e áreas não definem o nível. Requer disponibilidade presencial em um dos turnos informados. As tecnologias listadas nas atribuições não entram como requisitos."
+      }
+    },
+    {
+      "id": "vaga-gupy-12800570",
+      "tipo": "vaga",
+      "titulo": "Estagiário(a)TI",
+      "instituicao": "Wyntech",
+      "fonte": "Gupy do recrutador",
+      "url_oficial": "https://wyntech.gupy.io/job/eyJqb2JJZCI6MTI4MDA1NzAsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=",
+      "consultado_em": "2026-12-04",
+      "prazo": null,
+      "status": "encerrado",
+      "evidencia_status": "A página informa explicitamente que as inscrições estão encerradas.",
+      "cidade": null,
+      "modalidade": null,
+      "interesses": [
+        "suporte"
+      ],
+      "publico": "Estudantes de graduação ou curso técnico em TI ou áreas relacionadas.",
+      "trechos": {
+        "1": "Requisitos: cursando graduação ou curso técnico em TI ou áreas relacionadas.",
+        "2": "Requisitos: informática básica; noções de sistemas operacionais, redes e ferramentas de produtividade.",
+        "3": "Diferenciais (resumo): ITIL, ferramentas de service desk, gestão de incidentes/requisições/problemas, Active Directory, Microsoft 365 e redes."
+      },
+      "revisao_humana": {
+        "escolaridade": "tecnico_aceito",
+        "evidencia_escolaridade": [
+          "1"
+        ],
+        "obrigatorias": {
+          "informática básica": "2",
+          "sistemas operacionais": "2",
+          "redes": "2",
+          "ferramentas de produtividade": "2"
+        },
+        "diferenciais": {
+          "ITIL": "3",
+          "service desk": "3",
+          "gestão de incidentes/requisições/problemas": "3",
+          "Active Directory": "3",
+          "Microsoft 365": "3"
+        },
+        "observacao": "Redes consta como requisito e diferencial. A análise agrupa a habilidade como obrigatória. Comunicação, organização, análise de problemas e trabalho em equipe ficam fora da contagem técnica."
+      }
+    },
+    {
+      "id": "curso-ifrs-10534",
+      "tipo": "curso",
+      "titulo": "Instalador e Reparador de Redes de Computadores - Turma 2026B",
+      "instituicao": "IFRS",
+      "fonte": "Moodle IFRS",
+      "url_oficial": "https://moodle.ifrs.edu.br/course/info.php?id=10534",
+      "consultado_em": "2026-12-04",
+      "prazo": null,
+      "status": "aberto",
+      "evidencia_status": "Ficha pública da turma 2026B acessível. Matrícula requer conta no Moodle. O portal institucional informa inscrição gratuita na oferta EaD 2026, mas não discrimina nesta turma um prazo de matrícula.",
+      "fonte_gratuidade": "https://estude.ifrs.edu.br/inscricoes-abertas/cursos-ead-2025-plataforma-moodle/",
+      "modalidade": "online",
+      "publico": "Estudantes e profissionais de TI, com português básico e acesso a computador com áudio e vídeo.",
+      "gratuito": true,
+      "conclusao_ate": "2027-01-31",
+      "dias_minimos_certificado": 28,
+      "carga_horaria": 200,
+      "ementa_por_habilidade": {
+        "redes": "Redes de Computadores; Protocolos e Serviços de Redes",
+        "manutenção de computadores": "Manutenção de Computadores: hardware, software e evolução",
+        "sistemas operacionais": "Sistemas Operacionais"
+      }
+    },
+    {
+      "id": "curso-ifrs-10079",
+      "tipo": "curso",
+      "titulo": "Instalador e Reparador de Redes de Computadores - Turma 2026A",
+      "instituicao": "IFRS",
+      "fonte": "Moodle IFRS",
+      "url_oficial": "https://moodle.ifrs.edu.br/course/info.php?id=10079",
+      "consultado_em": "2026-12-04",
+      "prazo": null,
+      "status": "encerrado",
+      "evidencia_status": "Data de conclusão da turma já passou. Prazo específico de inscrição não consta na ficha.",
+      "fonte_gratuidade": "https://estude.ifrs.edu.br/inscricoes-abertas/cursos-ead-2025-plataforma-moodle/",
+      "modalidade": "online",
+      "publico": "Estudantes e profissionais de TI, com português básico e acesso a computador com áudio e vídeo.",
+      "gratuito": true,
+      "conclusao_ate": "2026-07-31",
+      "dias_minimos_certificado": 28,
+      "carga_horaria": 200,
+      "ementa_por_habilidade": {
+        "redes": "Redes de Computadores; Protocolos e Serviços de Redes",
+        "manutenção de computadores": "Manutenção de Computadores: hardware, software e evolução",
+        "sistemas operacionais": "Sistemas Operacionais"
+      }
+    },
+    {
+      "id": "projeto-ifsul-pje2022057",
+      "tipo": "projeto_ensino",
+      "titulo": "Ambiente virtual do Curso Técnico em Desenvolvimento de Sistemas, do IFSul - câmpus Sapucaia do Sul",
+      "instituicao": "IFSul",
+      "fonte": "Relação de projetos de ensino do IFSul (2022)",
+      "url_oficial": "https://ava.ifsul.edu.br/reitoria/mod/resource/view.php?id=5240#page=2",
+      "localizador_fonte": "PJE2022057 · Processo 23164.000391.2022-17",
+      "consultado_em": "2026-12-04",
+      "prazo": null,
+      "status": "historico",
+      "evidencia_status": "Registro institucional de 13/06/2022 com situação encaminhada para demais trâmites. Oferta atual não localizada.",
+      "cidade": "Sapucaia do Sul/RS",
+      "publico": "Comunidade acadêmica do TDS de Sapucaia do Sul, incluindo estudantes e servidores.",
+      "descricao": "Ambiente virtual de apoio à comunidade do curso.",
+      "status_aprovacao": "em_revisao"
+    },
+    {
+      "id": "projeto-ifsul-pje2022172",
+      "tipo": "projeto_ensino",
+      "titulo": "Arte Contemporânea para Cursos Técnicos Integrados",
+      "instituicao": "IFSul",
+      "fonte": "Relação de projetos de ensino do IFSul (2022)",
+      "url_oficial": "https://ava.ifsul.edu.br/reitoria/mod/resource/view.php?id=5240#page=5",
+      "localizador_fonte": "PJE2022172 · Processo 23164.002686.2022-10",
+      "consultado_em": "2026-12-04",
+      "prazo": null,
+      "status": "historico",
+      "evidencia_status": "Registro institucional de 21/12/2022 com situação encaminhada para demais trâmites. Oferta atual não localizada.",
+      "cidade": "Sapucaia do Sul/RS",
+      "publico": "Estudantes dos cursos técnicos integrados de Sapucaia do Sul interessados no tema. O TDS integra esse público.",
+      "descricao": "Discussão de arte contemporânea para estudantes dos cursos técnicos integrados.",
+      "status_aprovacao": "em_revisao"
+    }
+  ]
+}
