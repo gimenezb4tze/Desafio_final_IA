@@ -1,0 +1,365 @@
+{
+  "versao": "if03-v1",
+  "n_entrada": 12,
+  "n_saida": 8,
+  "descartados": [
+    {
+      "id": "sem-url",
+      "motivo": "url_oficial ausente ou inválido"
+    },
+    {
+      "id": "tipo-estranho",
+      "motivo": "tipo ausente ou inválido"
+    }
+  ],
+  "duplicatas_removidas": [
+    {
+      "mantido": "vaga-pandape-3408589",
+      "removido": "vaga-bef3b4e919",
+      "criterio": "publicacao_oficial",
+      "campos_preenchidos": []
+    },
+    {
+      "mantido": "vaga-pandape-3963377",
+      "removido": "vaga-pandape-3963377",
+      "criterio": "id",
+      "campos_preenchidos": []
+    }
+  ],
+  "possiveis_duplicatas_para_revisao": [],
+  "pendencias": [
+    {
+      "id": "tipo-estranho",
+      "campo": "tipo",
+      "valor": "palestra",
+      "problema": "valor_desconhecido"
+    }
+  ],
+  "alteracoes_por_campo": {
+    "carga_horaria": 1,
+    "cidade": 4,
+    "conclusao_ate": 1,
+    "consultado_em": 3,
+    "dias_minimos_certificado": 1,
+    "fonte": 3,
+    "gratuito": 1,
+    "id": 1,
+    "interesses": 2,
+    "modalidade": 3,
+    "prazo": 1,
+    "status": 2,
+    "status_aprovacao": 1,
+    "tipo": 1,
+    "titulo": 2,
+    "url_oficial": 2
+  },
+  "alteracoes": [
+    {
+      "id": "vaga-pandape-3408589",
+      "campo": "titulo",
+      "de": "  Estágio   em TI ",
+      "para": "Estágio em TI"
+    },
+    {
+      "id": "vaga-pandape-3408589",
+      "campo": "fonte",
+      "de": "PANDAPE",
+      "para": "Pandapé do recrutador"
+    },
+    {
+      "id": "vaga-pandape-3408589",
+      "campo": "interesses",
+      "de": [
+        "Suporte Técnico",
+        "Infra"
+      ],
+      "para": [
+        "suporte",
+        "infraestrutura"
+      ]
+    },
+    {
+      "id": "vaga-pandape-3963377",
+      "campo": "consultado_em",
+      "de": "04/12/2026",
+      "para": "2026-12-04"
+    },
+    {
+      "id": "vaga-pandape-3963377",
+      "campo": "cidade",
+      "de": "porto alegre - rs",
+      "para": "Porto Alegre/RS"
+    },
+    {
+      "id": "vaga-pandape-3963377",
+      "campo": "modalidade",
+      "de": "PRESENCIAL ",
+      "para": "presencial"
+    },
+    {
+      "id": "vaga-gupy-12929949",
+      "campo": "tipo",
+      "de": "Estágio",
+      "para": "vaga"
+    },
+    {
+      "id": "vaga-gupy-12929949",
+      "campo": "fonte",
+      "de": "Gupy",
+      "para": "Gupy do recrutador"
+    },
+    {
+      "id": "vaga-gupy-12929949",
+      "campo": "status",
+      "de": "Aberta",
+      "para": "aberto"
+    },
+    {
+      "id": "vaga-gupy-12929949",
+      "campo": "cidade",
+      "de": "POA/RS",
+      "para": "Porto Alegre/RS"
+    },
+    {
+      "id": "vaga-gupy-12800570",
+      "campo": "consultado_em",
+      "de": "04-12-26",
+      "para": "2026-12-04"
+    },
+    {
+      "id": "vaga-gupy-12800570",
+      "campo": "cidade",
+      "de": "",
+      "para": null
+    },
+    {
+      "id": "curso-ifrs-10534",
+      "campo": "modalidade",
+      "de": "EAD",
+      "para": "online"
+    },
+    {
+      "id": "curso-ifrs-10534",
+      "campo": "gratuito",
+      "de": "sim",
+      "para": true
+    },
+    {
+      "id": "curso-ifrs-10534",
+      "campo": "conclusao_ate",
+      "de": "31/01/2027",
+      "para": "2027-01-31"
+    },
+    {
+      "id": "curso-ifrs-10534",
+      "campo": "dias_minimos_certificado",
+      "de": "28 dias",
+      "para": 28
+    },
+    {
+      "id": "curso-ifrs-10534",
+      "campo": "carga_horaria",
+      "de": "200 h",
+      "para": 200
+    },
+    {
+      "id": "curso-ifrs-10079",
+      "campo": "status",
+      "de": "Inscrições encerradas",
+      "para": "encerrado"
+    },
+    {
+      "id": "projeto-ifsul-pje2022057",
+      "campo": "prazo",
+      "de": "",
+      "para": null
+    },
+    {
+      "id": "projeto-ifsul-pje2022172",
+      "campo": "status_aprovacao",
+      "de": "Em revisão",
+      "para": "em_revisao"
+    },
+    {
+      "id": "linha-9",
+      "campo": "titulo",
+      "de": "  Estágio   em TI ",
+      "para": "Estágio em TI"
+    },
+    {
+      "id": "linha-9",
+      "campo": "fonte",
+      "de": "PANDAPE",
+      "para": "Pandapé do recrutador"
+    },
+    {
+      "id": "linha-9",
+      "campo": "url_oficial",
+      "de": "HTTPS://Proceconta.pandape.infojobs.com.br/Detail/3408589/?utm_source=x&fbclid=y",
+      "para": "https://proceconta.pandape.infojobs.com.br/Detail/3408589"
+    },
+    {
+      "id": "linha-9",
+      "campo": "interesses",
+      "de": [
+        "Suporte Técnico",
+        "Infra"
+      ],
+      "para": [
+        "suporte",
+        "infraestrutura"
+      ]
+    },
+    {
+      "id": "linha-9",
+      "campo": "id",
+      "de": null,
+      "para": "vaga-bef3b4e919"
+    },
+    {
+      "id": "vaga-pandape-3963377",
+      "campo": "consultado_em",
+      "de": "04/12/2026",
+      "para": "2026-12-04"
+    },
+    {
+      "id": "vaga-pandape-3963377",
+      "campo": "cidade",
+      "de": "porto alegre - rs",
+      "para": "Porto Alegre/RS"
+    },
+    {
+      "id": "vaga-pandape-3963377",
+      "campo": "modalidade",
+      "de": "PRESENCIAL ",
+      "para": "presencial"
+    },
+    {
+      "id": "sem-url",
+      "campo": "url_oficial",
+      "de": "",
+      "para": null
+    }
+  ],
+  "antes": {
+    "n_registros": 12,
+    "duplicatas_pelo_criterio_do_explorar": 1,
+    "por_tipo": {
+      "Estágio": 1,
+      "curso": 2,
+      "palestra": 1,
+      "projeto_ensino": 2,
+      "vaga": 6
+    },
+    "valores_distintos": {
+      "tipo": [
+        "Estágio",
+        "curso",
+        "palestra",
+        "projeto_ensino",
+        "vaga"
+      ],
+      "status": [
+        "Aberta",
+        "Inscrições encerradas",
+        "None",
+        "aberto",
+        "encerrado",
+        "historico"
+      ],
+      "modalidade": [
+        "EAD",
+        "None",
+        "PRESENCIAL ",
+        "online",
+        "presencial"
+      ],
+      "cidade": [
+        "",
+        "None",
+        "POA/RS",
+        "Porto Alegre/RS",
+        "Sapucaia do Sul/RS",
+        "porto alegre - rs"
+      ],
+      "fonte": [
+        "Gupy",
+        "Gupy do recrutador",
+        "Moodle IFRS",
+        "None",
+        "PANDAPE",
+        "Pandapé do recrutador",
+        "Relação de projetos de ensino do IFSul (2022)"
+      ]
+    },
+    "datas_fora_do_padrao_iso": 4,
+    "campos_ausentes": {
+      "id": 1,
+      "tipo": 0,
+      "titulo": 0,
+      "instituicao": 2,
+      "fonte": 2,
+      "url_oficial": 1,
+      "consultado_em": 2,
+      "prazo": 12,
+      "status": 2,
+      "cidade": 5,
+      "modalidade": 5,
+      "publico": 2
+    }
+  },
+  "depois": {
+    "n_registros": 8,
+    "duplicatas_pelo_criterio_do_explorar": 0,
+    "por_tipo": {
+      "curso": 2,
+      "projeto_ensino": 2,
+      "vaga": 4
+    },
+    "valores_distintos": {
+      "tipo": [
+        "curso",
+        "projeto_ensino",
+        "vaga"
+      ],
+      "status": [
+        "aberto",
+        "encerrado",
+        "historico"
+      ],
+      "modalidade": [
+        "None",
+        "online",
+        "presencial"
+      ],
+      "cidade": [
+        "None",
+        "Porto Alegre/RS",
+        "Sapucaia do Sul/RS"
+      ],
+      "fonte": [
+        "Gupy do recrutador",
+        "Moodle IFRS",
+        "Pandapé do recrutador",
+        "Relação de projetos de ensino do IFSul (2022)"
+      ]
+    },
+    "datas_fora_do_padrao_iso": 0,
+    "campos_ausentes": {
+      "id": 0,
+      "tipo": 0,
+      "titulo": 0,
+      "instituicao": 0,
+      "fonte": 0,
+      "url_oficial": 0,
+      "consultado_em": 0,
+      "prazo": 8,
+      "status": 0,
+      "cidade": 3,
+      "modalidade": 3,
+      "publico": 0
+    }
+  },
+  "entrada": "amostra-suja-teste.json",
+  "saida": "cat-suja.json"
+}
