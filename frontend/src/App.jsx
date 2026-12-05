@@ -7,6 +7,8 @@ import { lerRegistro, registrarAbertura } from './atividade'
 import logoIfsul from './assets/ifsul.png'
 import codigoImg from './assets/codigo.png'
 
+const PORTAL_EDITAIS_CAMPUS = 'https://www.sapucaia.ifsul.edu.br/editaisedocumentos'
+
 const ICONS = {
   inicio: 'M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z',
   vagas: 'M3 7h18v13H3z M9 7V4h6v3 M3 13h18',
@@ -221,11 +223,11 @@ function Cursos({ q, onVer }) {
     <>
       <h1 id="cursos">Cursos gratuitos</h1>
       <div className="filtros">
-        <Filtro label="Tema" valor={tema} onChange={setTema} opcoes={['Programação', 'Web', 'Dados', 'Ferramentas']} />
+        <Filtro label="Tema" valor={tema} onChange={setTema} opcoes={['Programação', 'Web', 'Dados', 'Ferramentas', 'Redes']} />
       </div>
       <ul className="lista">
         {lista.map((c) => (
-          <Linha key={c.id} item={{ ...c, org: c.plataforma }} meta={[c.horas, c.nivel]} onVer={() => onVer(c)} />
+          <Linha key={c.id} item={c} meta={[c.horas, c.nivel].filter(Boolean)} onVer={onVer} />
         ))}
       </ul>
     </>
@@ -274,6 +276,11 @@ function Salvos({ saved, onVer }) {
 }
 
 function Detalhe({ item, salvo, onSalvar, onVoltar, onAtividade }) {
+  const mensagem = {
+    Encerrado: 'Inscrições encerradas.',
+    Histórico: 'Registro histórico. Oferta atual sem confirmação.',
+    'A confirmar': 'Inscrições a confirmar com a instituição.',
+  }[item.status]
   return (
     <>
       <button className="link voltar" onClick={onVoltar}>
@@ -283,6 +290,16 @@ function Detalhe({ item, salvo, onSalvar, onVoltar, onAtividade }) {
       <p className="sub">{item.org}</p>
       <p>{item.fonte ? 'Fonte: ' + item.fonte + ' · Consulta: ' + item.data : 'Exemplo de demonstração'}</p>
       <p className="resumo">{item.resumo}</p>
+      {item.referencia && (
+        <>
+          <p>{item.referencia}</p>
+          <p>
+            Se o AVA exibir erro de certificado, consulte os{' '}
+            <a href={PORTAL_EDITAIS_CAMPUS} target="_blank" rel="noreferrer">editais do câmpus Sapucaia do Sul</a>{' '}
+            para outras oportunidades.
+          </p>
+        </>
+      )}
       <h2>Requisitos</h2>
       <ul className="requisitos">
         {item.requisitos.map((r) => (
@@ -293,11 +310,13 @@ function Detalhe({ item, salvo, onSalvar, onVoltar, onAtividade }) {
       <div className="acoes">
         {item.url && item.status === 'Aberto' ? (
           <a className="btn-cta" href={item.url} target="_blank" rel="noreferrer" onClick={onAtividade}>
-            {item.kind === 'Curso' ? 'Acessar curso' : 'Candidatar-se'}
+            {item.kind === 'Curso' ? 'Acessar curso' : item.kind === 'Vaga' ? 'Candidatar-se' : 'Acessar inscrição'}
           </a>
         ) : (
-          <p>{item.status === 'Encerrado' ? 'Inscrições encerradas.' : item.status === 'Histórico' ? 'Registro histórico. Oferta atual sem confirmação.' : 'Destino oficial indisponível.'}
-            {item.url && <> <a href={item.url} target="_blank" rel="noreferrer" onClick={onAtividade}>Consultar fonte oficial</a></>}
+          <p>{mensagem ?? 'Destino oficial indisponível.'}
+            {item.url && <> <a href={item.url} target="_blank" rel="noreferrer" onClick={onAtividade}>
+              {item.referencia ? 'Consultar registro no AVA' : 'Consultar fonte oficial'}
+            </a></>}
           </p>
         )}
         <button className="btn-sec" aria-pressed={salvo} aria-label="Salvar oportunidade" onClick={() => onSalvar(item.id)}>
@@ -339,6 +358,9 @@ function App() {
     ;(origem || principal.current).focus()
   }, [pagina, aberto])
   const [q, setQ] = useState('')
+  const [perfil, setPerfil] = useState(() => ({
+    habilidades: '', interesses: '', modalidade: '', ...lerRegistro('ifstart.perfil', {}),
+  }))
   const [saved, setSaved] = useState(lerSalvos)
   const [aviso, setAviso] = useState('')
   const [atividade, setAtividade] = useState(() => lerRegistro('ifstart.atividade', null))
@@ -385,7 +407,7 @@ function App() {
     mundi: <Mundi />,
     salvos: <Salvos saved={saved} onVer={setAberto} />,
     horas: <Horas />,
-    perfil: <Perfil atividade={atividade} onVer={setAberto} />,
+    perfil: <Perfil atividade={atividade} perfil={perfil} onEditar={setPerfil} onVer={setAberto} />,
   }
 
   return (
