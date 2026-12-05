@@ -5,7 +5,7 @@ import Horas from './Horas'
 import Perfil from './Perfil'
 import { lerRegistro, registrarAbertura } from './atividade'
 import logoIfsul from './assets/ifsul.png'
-import codigoImg from './assets/codigo.png'
+import Landing from './Landing'
 
 const PORTAL_EDITAIS_CAMPUS = 'https://www.sapucaia.ifsul.edu.br/editaisedocumentos'
 
@@ -107,64 +107,23 @@ function Vazio({ texto }) {
   return <p className="vazio">{texto}</p>
 }
 
-function Inicio({ q, onVer, irPara }) {
+function Inicio({ q, onVer, topo }) {
   const novas = todos.filter((i) => bate(i, q)).slice(0, 5)
   return (
-    <>
-      <section className="banner">
-        <div className="banner-texto">
-          <h1 id="inicio">Oi, Aluno</h1>
-          <p>
-
-            Aqui você encontra vagas, programas de entrada e cursos gratuitos para
-            alunos do curso técnico em Desenvolvimento de Sistemas.
-
-          </p>
-        </div>
-        <img src={codigoImg} alt="" />
-      </section>
-      <div className="inicio-grade">
-        <section>
-          <h2>Oportunidades do catálogo</h2>
-          {novas.length === 0 ? (
-            <Vazio texto="Nada encontrado. Tente outra palavra." />
-          ) : (
-            <ul className="cartoes">
-              {novas.map((i, n) => (
-                <Cartao key={i.id} item={i} destaque={n === 0} onVer={onVer} />
-              ))}
-            </ul>
-          )}
-        </section>
-        <div className="lateral">
-          <div className="atalhos">
-            <button className="stat" onClick={() => irPara('vagas')}>
-              <b>{vagas.length}</b>
-              <span>vagas</span>
-            </button>
-            <button className="stat" onClick={() => irPara('programas')}>
-              <b>{programas.length}</b>
-              <span>programas</span>
-            </button>
-            <button className="stat" onClick={() => irPara('cursos')}>
-              <b>{cursos.length}</b>
-              <span>cursos gratuitos</span>
-            </button>
-          </div>
-          <aside className="mundi-bloco">
-            <span>Ficou com dúvida? Pergunte no Mundi.</span>
-            <a
-              className="link"
-              href="https://mundi.ifsul.edu.br/portal/sobre.php"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Conhecer o Mundi
-            </a>
-          </aside>
-        </div>
-      </div>
-    </>
+    <Landing
+      topo={topo}
+      totais={{ vagas: vagas.length, programas: programas.length, cursos: cursos.length }}
+    >
+      {novas.length === 0 ? (
+        <Vazio texto="Nada encontrado. Tente outra palavra." />
+      ) : (
+        <ul className="cartoes">
+          {novas.map((i, n) => (
+            <Cartao key={i.id} item={i} destaque={n === 0} onVer={onVer} />
+          ))}
+        </ul>
+      )}
+    </Landing>
   )
 }
 
@@ -399,8 +358,25 @@ function App() {
     }
   }
 
+  // Barra de busca + avatar: no Início ela fica dentro do banner azul
+  const naHome = pagina === 'inicio' && !aberto
+  const cabecalho = (
+    <header className="topo">
+      <label className="busca">
+        <Icon name="busca" />
+        <input
+          placeholder="Buscar vagas, programas e cursos"
+          aria-label="Buscar vagas, programas e cursos"
+          value={q}
+          onChange={(e) => setQ(e.target.value)}
+        />
+      </label>
+      <button className="avatar" aria-label="Abrir perfil" onClick={() => irPara('perfil')}>A</button>
+    </header>
+  )
+
   const paginas = {
-    inicio: <Inicio q={q} onVer={setAberto} irPara={irPara} />,
+    inicio: <Inicio q={q} onVer={setAberto} topo={cabecalho} />,
     vagas: <Vagas q={q} onVer={setAberto} />,
     programas: <Programas q={q} onVer={setAberto} />,
     cursos: <Cursos q={q} onVer={setAberto} />,
@@ -435,19 +411,8 @@ function App() {
       </aside>
 
       <div className="conteudo">
-        <header className="topo">
-          <label className="busca">
-            <Icon name="busca" />
-            <input
-              placeholder="Buscar vagas, programas e cursos"
-              aria-label="Buscar vagas, programas e cursos"
-              value={q}
-              onChange={(e) => setQ(e.target.value)}
-            />
-          </label>
-          <button className="avatar" aria-label="Abrir perfil" onClick={() => irPara('perfil')}>A</button>
-        </header>
-        <main className="pagina" ref={principal} tabIndex={-1}>
+        {!naHome && cabecalho}
+        <main className={'pagina' + (naHome ? ' pagina-inicio' : '')} ref={principal} tabIndex={-1}>
           {aviso && <p role="alert">{aviso}</p>}
           {aberto ? (
             <Detalhe

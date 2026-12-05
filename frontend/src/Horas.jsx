@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import tabela from '../../dados/horas-complementares.csv?raw'
 
-// O levantamento tem uma linha por atividade e aceita campos entre aspas com vírgulas.
 function campos(linha) {
   return [...(linha + ',').matchAll(/(?:"((?:[^"]|"")*)"|([^,]*)),/g)]
     .map(([, citado, simples]) => citado === undefined ? simples : citado.replaceAll('""', '"'))
