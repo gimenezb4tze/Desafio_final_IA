@@ -4,8 +4,11 @@ import './App.css'
 import Horas from './Horas'
 import Perfil from './Perfil'
 import { lerRegistro, registrarAbertura } from './atividade'
-import logoIfsul from './assets/ifsul.png'
-import codigoImg from './assets/codigo.png'
+import logoIfsul from './assets/logo-circuito.svg'
+import Landing from './Landing'
+import Login from './Login'
+import { aoMudarSessao, sessaoAtual, sair } from './services/auth'
+import { buscarPerfil } from './services/perfil'
 
 const PORTAL_EDITAIS_CAMPUS = 'https://www.sapucaia.ifsul.edu.br/editaisedocumentos'
 
@@ -72,9 +75,8 @@ function Cartao({ item, destaque, onVer }) {
   const salvo = useContext(Favoritos).has(item.id)
   return (
     <li className={'cartao' + (destaque ? ' destaque' : '')}>
-      <span className="faixa" />
+      <span className="tipo">{item.kind}</span>
       <div className="cartao-corpo">
-        <span className="tipo">{item.kind}</span>
         <strong>{item.titulo}</strong>
         <span className="org">{item.org}</span>
         {salvo && <span>Salvo</span>}
@@ -108,35 +110,13 @@ function Vazio({ texto }) {
   return <p className="vazio">{texto}</p>
 }
 
-function Inicio({ q, onVer, irPara }) {
+function Inicio({ q, onVer, topo }) {
   const novas = todos.filter((i) => bate(i, q)).slice(0, 5)
   return (
-    <>
-      <section className="banner">
-        <img src={codigoImg} alt="" />
-        <div className="banner-texto">
-          <h1 id="inicio">Oi, Aluno</h1>
-          <p>
-            O IFstart reúne vagas, programas de entrada e cursos gratuitos para
-            alunos do curso técnico em Desenvolvimento de Sistemas. 
-          </p>
-          <div className="atalhos">
-            <button className="stat" onClick={() => irPara('vagas')}>
-              <b>{vagas.length}</b>
-              <span>vagas</span>
-            </button>
-            <button className="stat" onClick={() => irPara('programas')}>
-              <b>{programas.length}</b>
-              <span>programas</span>
-            </button>
-            <button className="stat" onClick={() => irPara('cursos')}>
-              <b>{cursos.length}</b>
-              <span>cursos gratuitos</span>
-            </button>
-          </div>
-        </div>
-      </section>
-      <h2>Oportunidades do catálogo</h2>
+    <Landing
+      topo={topo}
+      totais={{ vagas: vagas.length, programas: programas.length, cursos: cursos.length }}
+    >
       {novas.length === 0 ? (
         <Vazio texto="Nada encontrado. Tente outra palavra." />
       ) : (
@@ -146,20 +126,7 @@ function Inicio({ q, onVer, irPara }) {
           ))}
         </ul>
       )}
-      <aside className="mundi-bloco">
-        <span>Ficou com dúvida? Pergunte no Mundi.</span>
-        <a
-          className="link"
-          href="https://mundi.ifsul.edu.br/portal/sobre.php"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Conhecer o Mundi
-        </a>
-
-
-      </aside>
-    </>
+    </Landing>
   )
 }
 
@@ -238,19 +205,15 @@ function Mundi() {
         <p>Um espaço para tirar dúvidas e trocar ideias com outros alunos sobre vagas, cursos e carreira.</p>
         <h2>Como usar</h2>
         <p>Entre, escolha um assunto e faça sua pergunta. Quem já passou por isso responde.</p>
-        
-        <button>
+
         <a
-          className="link"
+          className="btn-cta"
           href="https://mundi.ifsul.edu.br/portal/sobre.php"
           target="_blank"
           rel="noopener noreferrer"
         >
-
           Mundi
         </a>
-        </button>
-
       </div>
     </>
   )
@@ -354,7 +317,7 @@ function App() {
     const origem = !aberto && anterior.pagina === pagina && anterior.aberto
       ? principal.current.querySelector('[data-item="' + CSS.escape(anterior.aberto.id) + '"]')
       : null
-    ;(origem || principal.current).focus()
+      ; (origem || principal.current).focus()
   }, [pagina, aberto])
   const [q, setQ] = useState('')
   const [perfil, setPerfil] = useState(() => ({
@@ -363,6 +326,8 @@ function App() {
   const [saved, setSaved] = useState(lerSalvos)
   const [aviso, setAviso] = useState('')
   const [atividade, setAtividade] = useState(() => lerRegistro('ifstart.atividade', null))
+  const [usuario, setUsuario] = useState(null)
+  const [verificando, setVerificando] = useState(true)
   const abrirOficial = () => {
     try { setAtividade(registrarAbertura()) }
     catch { setAviso('O navegador não permitiu registrar a atividade.') }
@@ -381,6 +346,18 @@ function App() {
     }
   }, [])
 
+  useEffect(() => {
+    sessaoAtual().then((u) => { setUsuario(u); setVerificando(false) })
+    return aoMudarSessao(setUsuario)
+  }, [])
+
+  useEffect(() => {
+    if (!usuario) return
+    buscarPerfil()
+      .then((dados) => { if (dados) setPerfil((atual) => ({ ...atual, ...dados })) })
+      .catch(() => { })
+  }, [usuario])
+
   const irPara = (aba) => { window.location.hash = aba }
   const setAberto = (item) => {
     window.location.hash = item ? pagina + '/' + item.id : pagina
@@ -398,8 +375,24 @@ function App() {
     }
   }
 
+  const naHome = pagina === 'inicio' && !aberto
+  const cabecalho = (
+    <header className="topo">
+      <label className="busca">
+        <Icon name="busca" />
+        <input
+          placeholder="Buscar vagas, programas e cursos"
+          aria-label="Buscar vagas, programas e cursos"
+          value={q}
+          onChange={(e) => setQ(e.target.value)}
+        />
+      </label>
+      <button className="avatar" aria-label="Abrir perfil" onClick={() => irPara('perfil')}>A</button>
+    </header>
+  )
+
   const paginas = {
-    inicio: <Inicio q={q} onVer={setAberto} irPara={irPara} />,
+    inicio: <Inicio q={q} onVer={setAberto} topo={cabecalho} />,
     vagas: <Vagas q={q} onVer={setAberto} />,
     programas: <Programas q={q} onVer={setAberto} />,
     cursos: <Cursos q={q} onVer={setAberto} />,
@@ -409,60 +402,57 @@ function App() {
     perfil: <Perfil atividade={atividade} perfil={perfil} onEditar={setPerfil} onVer={setAberto} />,
   }
 
+  if (verificando) return null
+  if (!usuario) return <Login />
+
   return (
     <Favoritos.Provider value={saved}>
-    <div className="app">
-      <aside className="sidebar">
-        <div className="sidebar-topo">
-          <img className="marca" src={logoIfsul} alt="IFSul" />
-          <span className="logo">IFstart<span>&lt;/&gt;</span></span>
-        </div>
-        <nav>
-          {NAV.map(([id, nome]) => (
-            <button
-              key={id}
-              className={'nav-item' + (pagina === id ? ' ativo' : '')}
-              onClick={() => irPara(id)}
-              title={nome}
-              aria-current={pagina === id ? 'page' : undefined}
-            >
-              <Icon name={id} />
-              <span>{nome}</span>
-            </button>
-          ))}
-        </nav>
-      </aside>
+      <div className="app">
+        <aside className="sidebar">
+          <div className="sidebar-topo">
+            <img className="marca" src={logoIfsul} alt="IFSul" />
+            <span className="logo-texto"><span style={{ color: '#fff' }}>Im</span><span style={{ color: 'rgb(240, 134, 12)' }}>Pulsa</span></span>
+          </div>
+          <nav></nav>
+          <nav>
+            {NAV.map(([id, nome]) => (
+              <button
+                key={id}
+                className={'nav-item' + (pagina === id ? ' ativo' : '')}
+                onClick={() => irPara(id)}
+                title={nome}
+                aria-current={pagina === id ? 'page' : undefined}
+              >
+                <Icon name={id} />
+                <span>{nome}</span>
+              </button>
+            ))}
+          </nav>
 
-      <div className="conteudo">
-        <header className="topo">
-          <label className="busca">
-            <Icon name="busca" />
-            <input
-              placeholder="Buscar vagas, programas e cursos"
-              aria-label="Buscar vagas, programas e cursos"
-              value={q}
-              onChange={(e) => setQ(e.target.value)}
-            />
-          </label>
-          <button className="avatar" aria-label="Abrir perfil" onClick={() => irPara('perfil')}>A</button>
-        </header>
-        <main className="pagina" ref={principal} tabIndex={-1}>
-          {aviso && <p role="alert">{aviso}</p>}
-          {aberto ? (
-            <Detalhe
-              item={aberto}
-              salvo={saved.has(aberto.id)}
-              onSalvar={alternar}
-              onAtividade={abrirOficial}
-              onVoltar={() => setAberto(null)}
-            />
-          ) : (
-            paginas[pagina]
-          )}
-        </main>
-      </div>
-    </div>
-    </Favoritos.Provider>
+          <button className="nav-item sair" onClick={sair} title="Sair">
+            <span>Sair</span>
+          </button>
+        </aside>
+
+        <div className="conteudo">
+          {!naHome && cabecalho}
+          <main className={'pagina' + (naHome ? ' pagina-inicio' : '')} ref={principal} tabIndex={-1}>
+            {aviso && <p role="alert">{aviso}</p>}
+            {aberto ? (
+              <Detalhe
+                item={aberto}
+                salvo={saved.has(aberto.id)}
+                onSalvar={alternar}
+                onAtividade={abrirOficial}
+                onVoltar={() => setAberto(null)}
+              />
+            ) : (
+              paginas[pagina]
+            )}
+          </main>
+        </div>
+      </div >
+    </Favoritos.Provider >
   )
 }
 
