@@ -1,0 +1,5 @@
+# Os scripts Python gravam os artefatos gerados com LF em todas as plataformas.
+/analise/limpeza-relatorio*.json text eol=lf
+/analise/resultado-*.json text eol=lf
+/analise/validacao.json text eol=lf
+/dados/catalogo-if03.json text eol=lf
