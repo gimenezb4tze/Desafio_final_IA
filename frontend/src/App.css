@@ -1,8 +1,10 @@
 @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap');
 
 
 :root {
   --mono: 'JetBrains Mono', 'Fira Code', ui-monospace, 'Cascadia Code', Consolas, monospace;
+  --mono: 'Inter Tight', system-ui, sans-serif;
 }
 
 :root {
@@ -1010,7 +1012,7 @@ select,
 }
 
 .logo {
-  font-family: var(--mono);
+  font-family: 'Inter Tight', system-ui, sans-serif;
 }
 
 .inicio-grade h2::before,
@@ -1250,7 +1252,7 @@ h2 {
 .sidebar {
   overflow-x: hidden;
   scrollbar-width: none;
-  
+
 }
 
 .sidebar::-webkit-scrollbar {
@@ -1323,4 +1325,147 @@ h2 {
   font-size: 22px;
   font-weight: 700;
   margin-bottom: 24px;
+}
+
+.sidebar a,
+.sidebar button {
+  position: relative;
+  overflow: hidden;
+  z-index: 0;
+  background: transparent;
+  border-left: 3px solid transparent;
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.sidebar a::before,
+.sidebar button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, rgba(255, 132, 0, 0.35), rgba(255, 132, 0, 0) 100%);
+  transform: translateX(-101%);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.logo,
+.logo1 {
+  display: block;
+  margin-right: 8px;
+}
+
+.sidebar a:hover::before,
+.sidebar button:hover::before,
+.sidebar a.active::before,
+.sidebar a[aria-current='page']::before {
+  transform: translateX(0);
+}
+
+.sidebar a:hover,
+.sidebar button:hover,
+.sidebar a.active,
+.sidebar a[aria-current='page'] {
+  color: #fff;
+  border-left-color: #ff8400;
+}
+
+.pagina:has(.perfil-form) {
+  max-width: none;
+  width: 100%;
+  margin: 0;
+  padding-left: 40px;
+  padding-right: 40px;
+}
+
+.perfil-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px 24px;
+  max-width: none;
+  width: 100%;
+  align-items: end;
+}
+
+.perfil-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.perfil-form input,
+.perfil-form select {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.perfil-form .btn-sec {
+  justify-self: start;
+}
+
+.perfil-form .retorno-perfil {
+  grid-column: 1 / -1;
+}
+
+/* recomendações em grade de cartões */
+.pagina:has(.perfil-form) section {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 16px;
+  max-width: none;
+}
+
+.pagina:has(.perfil-form) section>h2,
+.pagina:has(.perfil-form) section>p {
+  grid-column: 1 / -1;
+}
+
+.pagina:has(.perfil-form) section>article {
+  padding: 18px 20px;
+  background: #272941;
+  border: 1px solid #3a3d5c;
+  border-left: 3px solid #8fa0d8;
+}
+
+.logo-texto,
+.logo-texto .logo,
+.logo-texto .logo1 {
+  font-family: 'Inter Tight', system-ui, sans-serif !important;
+  font-weight: 700;
+  font-size: 1.25rem;
+}
+
+.nav-item {
+  position: relative;
+  overflow: hidden;
+  z-index: 0;
+  transition: color 0.3s ease;
+}
+
+.nav-item::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #ff8400, #ffa23d);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-item:hover::before,
+.nav-item.ativo::before {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.nav-item:hover,
+.nav-item.ativo {
+  color: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-item::before {
+    transition: none;
+  }
 }

@@ -8,7 +8,6 @@ const normalizar = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').tri
 
 function lerHabilidades(texto) {
   const entradas = texto.split(/[,;\n]+/).map(normalizar)
-  // Reconhece uma lista escrita com “e” e também mantém o nome completo de uma habilidade composta.
   return new Set(entradas.flatMap((entrada) => [entrada, ...entrada.split(/\s+e\s+/)]))
 }
 

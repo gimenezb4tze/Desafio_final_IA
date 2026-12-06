@@ -202,7 +202,7 @@ function Mundi() {
         <p>Um espaço para tirar dúvidas e trocar ideias com outros alunos sobre vagas, cursos e carreira.</p>
         <h2>Como usar</h2>
         <p>Entre, escolha um assunto e faça sua pergunta. Quem já passou por isso responde.</p>
-        
+
         <a
           className="btn-cta"
           href="https://mundi.ifsul.edu.br/portal/sobre.php"
@@ -314,7 +314,7 @@ function App() {
     const origem = !aberto && anterior.pagina === pagina && anterior.aberto
       ? principal.current.querySelector('[data-item="' + CSS.escape(anterior.aberto.id) + '"]')
       : null
-    ;(origem || principal.current).focus()
+      ; (origem || principal.current).focus()
   }, [pagina, aberto])
   const [q, setQ] = useState('')
   const [perfil, setPerfil] = useState(() => ({
@@ -358,7 +358,6 @@ function App() {
     }
   }
 
-  // Barra de busca + avatar: no Início ela fica dentro do banner azul
   const naHome = pagina === 'inicio' && !aberto
   const cabecalho = (
     <header className="topo">
@@ -388,47 +387,48 @@ function App() {
 
   return (
     <Favoritos.Provider value={saved}>
-    <div className="app">
-      <aside className="sidebar">
-        <div className="sidebar-topo">
-          <img className="marca" src={logoIfsul} alt="IFSul" /> 
-          <span className="logo">NomeÉpico</span>
-        </div>
-        <nav>
-          {NAV.map(([id, nome]) => (
-            <button
-              key={id}
-              className={'nav-item' + (pagina === id ? ' ativo' : '')}
-              onClick={() => irPara(id)}
-              title={nome}
-              aria-current={pagina === id ? 'page' : undefined}
-            >
-              <Icon name={id} />
-              <span>{nome}</span>
-            </button>
-          ))}
-        </nav>
-      </aside>
+      <div className="app">
+        <aside className="sidebar">
+          <div className="sidebar-topo">
+            <img className="marca" src={logoIfsul} alt="IFSul" />
+            <span className="logo-texto"><span style={{ color: '#fff' }}>Im</span><span style={{ color: 'rgb(240, 134, 12)' }}>Pulsa</span></span>
+          </div>
+          <nav></nav>
+          <nav>
+            {NAV.map(([id, nome]) => (
+              <button
+                key={id}
+                className={'nav-item' + (pagina === id ? ' ativo' : '')}
+                onClick={() => irPara(id)}
+                title={nome}
+                aria-current={pagina === id ? 'page' : undefined}
+              >
+                <Icon name={id} />
+                <span>{nome}</span>
+              </button>
+            ))}
+          </nav>
+        </aside>
 
-      <div className="conteudo">
-        {!naHome && cabecalho}
-        <main className={'pagina' + (naHome ? ' pagina-inicio' : '')} ref={principal} tabIndex={-1}>
-          {aviso && <p role="alert">{aviso}</p>}
-          {aberto ? (
-            <Detalhe
-              item={aberto}
-              salvo={saved.has(aberto.id)}
-              onSalvar={alternar}
-              onAtividade={abrirOficial}
-              onVoltar={() => setAberto(null)}
-            />
-          ) : (
-            paginas[pagina]
-          )}
-        </main>
-      </div>
-    </div>
-    </Favoritos.Provider>
+        <div className="conteudo">
+          {!naHome && cabecalho}
+          <main className={'pagina' + (naHome ? ' pagina-inicio' : '')} ref={principal} tabIndex={-1}>
+            {aviso && <p role="alert">{aviso}</p>}
+            {aberto ? (
+              <Detalhe
+                item={aberto}
+                salvo={saved.has(aberto.id)}
+                onSalvar={alternar}
+                onAtividade={abrirOficial}
+                onVoltar={() => setAberto(null)}
+              />
+            ) : (
+              paginas[pagina]
+            )}
+          </main>
+        </div>
+      </div >
+    </Favoritos.Provider >
   )
 }
 
