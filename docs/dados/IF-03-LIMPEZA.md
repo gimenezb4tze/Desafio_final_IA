@@ -4,12 +4,12 @@
 
 | Artefato | Função |
 | --- | --- |
-| [`analise/limpar.py`](analise/limpar.py) | Lê a amostra bruta, padroniza, remove duplicatas e grava o catálogo e o relatório. |
-| [`dados/catalogo-if03.json`](dados/catalogo-if03.json) | Catálogo limpo, no mesmo esquema da amostra (`registros[]`). |
-| [`analise/limpeza-relatorio.json`](analise/limpeza-relatorio.json) | Antes/depois, alterações, duplicatas removidas, descartes e pendências da amostra real. |
-| [`analise/testar_limpeza.py`](analise/testar_limpeza.py) | 8 testes com defeitos injetados nos próprios registros reais. |
-| [`dados/amostra-suja-teste.json`](dados/amostra-suja-teste.json) | Entrada **sintética de teste**: os 8 registros reais com defeitos e 4 linhas extras. |
-| [`analise/limpeza-relatorio-teste.json`](analise/limpeza-relatorio-teste.json) | Antes/depois da amostra suja. |
+| [`analise/limpar.py`](../../analise/limpar.py) | Lê a amostra bruta, padroniza, remove duplicatas e grava o catálogo e o relatório. |
+| [`dados/catalogo-if03.json`](../../dados/catalogo-if03.json) | Catálogo limpo, no mesmo esquema da amostra (`registros[]`). |
+| [`analise/limpeza-relatorio.json`](../../analise/limpeza-relatorio.json) | Antes/depois, alterações, duplicatas removidas, descartes e pendências da amostra real. |
+| [`analise/testar_limpeza.py`](../../analise/testar_limpeza.py) | 8 testes com defeitos injetados nos próprios registros reais. |
+| [`dados/amostra-suja-teste.json`](../../dados/amostra-suja-teste.json) | Entrada **sintética de teste**: os 8 registros reais com defeitos e 4 linhas extras. |
+| [`analise/limpeza-relatorio-teste.json`](../../analise/limpeza-relatorio-teste.json) | Antes/depois da amostra suja. |
 
 ## Esquema do catálogo
 
@@ -81,7 +81,7 @@ Verificado em 05/12/2026: a análise exploratória do catálogo coincide com a d
 
 - **Bryan (IF-04, IF-05):** `explorar.py --catalogo-if03` e `recomendar.py --catalogo` já funcionam com o arquivo.
 - **Mohamad (IF-06):** a saída do n8n deve ter o esquema acima. Passar a coleta por `limpar.py` (ou replicar as regras num nó de código) antes da IA. Fontes novas podem trazer termos que as tabelas ainda não conhecem; eles aparecem em `pendencias` como `valor_desconhecido`.
-- **Samuel (IF-09):** consumir `dados/catalogo-if03.json` no lugar de `amostra-bruta.json` em `frontend/src/data.js`.
+- **Samuel (IF-09):** o frontend consome `dados/catalogo-if03.json` em `frontend/src/data.js` e preserva os IDs dos itens em Salvos.
 
 ## Limitações
 

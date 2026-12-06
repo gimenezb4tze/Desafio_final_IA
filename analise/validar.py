@@ -106,11 +106,12 @@ def validar(amostra, perfis, saida):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--catalogo", type=Path, default=RAIZ / "dados/catalogo-if03.json")
     parser.add_argument("--resultado", type=Path, default=RAIZ / "analise/resultado-recomendacoes.json")
     parser.add_argument("--saida", type=Path)
     args = parser.parse_args()
     relatorio = validar(
-        ler_json(RAIZ / "dados/amostra-bruta.json"),
+        ler_json(args.catalogo),
         ler_json(RAIZ / "dados/perfis-tds.json"),
         ler_json(args.resultado),
     )

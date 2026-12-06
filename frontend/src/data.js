@@ -1,19 +1,39 @@
 
-import amostra from '../../dados/amostra-bruta.json'
+import catalogoLimpo from '../../dados/catalogo-if03.json'
+import { diaBrasilia } from './atividade'
 
-const catalogo = amostra.registros.map((r) => ({
+const diaISO = (dia) => new Date(dia * 86400000).toISOString().slice(0, 10)
+const rotulosStatus = { aberto: 'Aberto', encerrado: 'Encerrado', historico: 'Histórico' }
+
+export function situacaoDaOferta(item, hoje = diaBrasilia()) {
+  if (item.status !== 'Aberto') return item.status
+  if (item.prazo && item.prazo < diaISO(hoje)) return 'Encerrado'
+  if (item.conclusaoAte && item.conclusaoAte < diaISO(hoje + item.diasMinimosCertificado)) {
+    return 'Encerrado'
+  }
+  return item.status
+}
+
+const catalogo = catalogoLimpo.registros.map((r) => ({
   id: r.id, titulo: r.titulo, org: r.instituicao,
   kind: { vaga: 'Vaga', projeto_ensino: 'Projeto', curso: 'Curso' }[r.tipo],
-  local: r.cidade, modalidade: r.modalidade === 'presencial' ? 'Presencial' : r.modalidade,
+  local: r.cidade, modalidade: r.modalidade,
+  modalidadeRotulo: { presencial: 'Presencial', híbrido: 'Híbrido', remoto: 'Remoto', online: 'Online' }[r.modalidade],
+  interesses: r.interesses ?? [],
+  escolaridade: r.revisao_humana?.escolaridade,
   nivel: r.titulo.startsWith('Estágio') ? 'Estágio' : undefined,
   data: r.consultado_em, prazo: r.prazo, url: r.url_oficial, fonte: r.fonte,
-  status: { aberto: 'Aberto', encerrado: 'Encerrado', historico: 'Histórico' }[r.status],
+  status: rotulosStatus[r.status] ?? 'A confirmar',
+  conclusaoAte: r.conclusao_ate,
+  diasMinimosCertificado: r.dias_minimos_certificado ?? 0,
   resumo: r.descricao || r.evidencia_status,
+  evidenciaStatus: r.descricao && r.evidencia_status,
   referencia: r.localizador_fonte,
-  requisitos: [r.publico, ...Object.keys(r.revisao_humana?.obrigatorias ?? {})],
+  requisitos: [r.publico, ...Object.keys(r.revisao_humana?.obrigatorias ?? {})].filter(Boolean),
   horas: r.carga_horaria && r.carga_horaria + ' h',
-  tema: r.tipo === 'curso' ? 'Redes' : undefined,
-  ementa: r.gratuito ? r.ementa_por_habilidade : undefined,
+  tema: r.tema ?? (r.ementa_por_habilidade?.redes ? 'Redes' : undefined),
+  ementa: r.gratuito && (r.tipo !== 'projeto_ensino' || r.status_aprovacao === 'aprovado')
+    ? r.ementa_por_habilidade : undefined,
 }))
 
 export const vagas = [...catalogo.filter((item) => item.kind === 'Vaga'),
@@ -63,9 +83,9 @@ const cursosVerificados = [
     resumo: 'Controle de versões e publicação de projetos.',
   },
   {
-    id: 'c4', titulo: 'Discover · Introdução ao JavaScript', org: 'Rocketseat',
+    id: 'c4', titulo: 'Discover · Introdução à programação', org: 'Rocketseat',
     tema: 'Web', horas: '6 h', url: 'https://www.rocketseat.com.br/discover',
-    resumo: 'Trilha para iniciantes com HTML, CSS e JavaScript.',
+    resumo: 'Trilha para iniciantes com HTML, CSS, JavaScript e introdução à programação assistida por IA.',
   },
   {
     id: 'c5', titulo: 'MySQL', org: 'Curso em Vídeo',

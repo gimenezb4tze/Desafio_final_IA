@@ -1,6 +1,6 @@
 {
   "modelo": "IFstart TF-IDF + vizinho mais próximo (v1)",
-  "avaliado_em": "2026-12-04",
+  "avaliado_em": "2026-12-06",
   "verificacoes": 12,
   "divergencias_na_saida": 0,
   "ajustes_do_rotulo_aprendido": [

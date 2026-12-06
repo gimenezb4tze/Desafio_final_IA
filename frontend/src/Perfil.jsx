@@ -1,8 +1,7 @@
 import { useState } from 'react'
-import amostra from '../../dados/amostra-bruta.json'
 import resultado from '../../analise/resultado-recomendacoes.json'
 import { contarSequencia } from './atividade'
-import { cursos, todos } from './data'
+import { situacaoDaOferta, todos, vagas } from './data'
 import { salvarPerfil } from './services/perfil'
 
 const normalizar = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLowerCase().replace(/\s+/g, ' ')
@@ -14,9 +13,9 @@ function lerHabilidades(texto) {
 
 function Capacitacoes({ lacunas, onVer }) {
   if (!lacunas.length) return null
-  const sugestoes = cursos
-    .filter((curso) => curso.status === 'Aberto' && curso.url && curso.ementa)
-    .map((curso) => ({ curso, cobre: lacunas.filter((habilidade) => curso.ementa[habilidade]) }))
+  const sugestoes = todos
+    .filter((curso) => situacaoDaOferta(curso) === 'Aberto' && curso.url && curso.ementa)
+    .map((curso) => ({ curso, cobre: lacunas.filter((habilidade) => Object.hasOwn(curso.ementa, habilidade)) }))
     .filter(({ cobre }) => cobre.length > 0)
   const semCurso = lacunas.filter((habilidade) => !sugestoes.some(({ cobre }) => cobre.includes(habilidade)))
 
@@ -24,7 +23,7 @@ function Capacitacoes({ lacunas, onVer }) {
     {sugestoes.map(({ curso, cobre }) => (
       <p key={curso.id}>
         Para desenvolver {cobre.join(', ')}{' '}
-        <button onClick={() => onVer(curso)}>{curso.titulo}</button>
+        <button data-item={curso.id} onClick={() => onVer(curso)}>{curso.titulo}</button>
       </p>
     ))}
     {semCurso.length > 0 && <p>Ainda não temos capacitação verificada para {semCurso.join(', ')}.</p>}
@@ -34,21 +33,27 @@ function Capacitacoes({ lacunas, onVer }) {
 function Recomendacoes({ perfil, onVer }) {
   const habilidades = lerHabilidades(perfil.habilidades)
   const interesses = perfil.interesses.split(',').map(normalizar)
-  const recomendadas = amostra.registros.flatMap((vaga) => {
+  const recomendadas = vagas.flatMap((vaga) => {
     const leitura = resultado.interpretacoes[vaga.id]
-    if (vaga.status !== 'aberto' || leitura?.escolaridade !== 'tecnico_aceito') return []
+    if (situacaoDaOferta(vaga) !== 'Aberto' || leitura?.escolaridade !== 'tecnico_aceito') return []
     const obrigatorias = Object.values(leitura.obrigatorias).map((h) => h.nome)
     const faltam = obrigatorias.filter((h) => !habilidades.has(normalizar(h)))
     if (faltam.length > 2) return []
-    return [{ vaga, faltam, atendidas: obrigatorias.filter((h) => !faltam.includes(h)) }]
-  })
+    return [{
+      vaga, faltam, atendidas: obrigatorias.filter((h) => !faltam.includes(h)),
+      emComum: vaga.interesses.filter((interesse) => interesses.includes(normalizar(interesse))),
+      modalidadeCoincide: vaga.modalidade === perfil.modalidade,
+    }]
+  }).sort((a, b) => Number(b.modalidadeCoincide) - Number(a.modalidadeCoincide)
+    || b.emComum.length - a.emComum.length || a.faltam.length - b.faltam.length
+    || a.vaga.id.localeCompare(b.vaga.id))
   return <section><h2>Recomendações para seu perfil</h2>
-    {recomendadas.length === 0 && <p>Nenhuma vaga da amostra combina com as habilidades informadas.</p>}
-    {recomendadas.map(({ vaga, faltam, atendidas }) => <article key={vaga.id}>
-      <h3>{vaga.titulo} · {vaga.instituicao}</h3>
+    {recomendadas.length === 0 && <p>Nenhuma vaga do catálogo combina com as habilidades informadas.</p>}
+    {recomendadas.map(({ vaga, faltam, atendidas, emComum, modalidadeCoincide }) => <article key={vaga.id}>
+      <h3>{vaga.titulo} · {vaga.org}</h3>
       <p>Aceita curso técnico. Habilidades atendidas: {atendidas.join(', ') || 'nenhuma'}. Habilidades a desenvolver: {faltam.join(', ') || 'nenhuma'}.</p>
-      <p>Interesses em comum: {vaga.interesses.filter((i) => interesses.includes(normalizar(i))).join(', ') || 'nenhum informado'}. Modalidade da vaga: {vaga.modalidade}{vaga.modalidade === perfil.modalidade && ' (sua preferência)'}.</p>
-      <button onClick={() => onVer(todos.find((item) => item.id === vaga.id))}>Ver vaga</button>
+      <p>Interesses em comum: {emComum.join(', ') || 'nenhum informado'}. Modalidade da vaga: {vaga.modalidadeRotulo || 'a confirmar'}{modalidadeCoincide && ' (sua preferência)'}.</p>
+      <button data-item={vaga.id} onClick={() => onVer(vaga)}>Ver vaga</button>
       <Capacitacoes lacunas={faltam} onVer={onVer} />
     </article>)}
   </section>

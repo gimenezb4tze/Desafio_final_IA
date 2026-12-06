@@ -1,7 +1,7 @@
 {
   "versao": 1,
   "modelo": "IFstart TF-IDF + vizinho mais próximo (v1)",
-  "avaliado_em": "2026-12-04",
+  "avaliado_em": "2026-12-06",
   "interpretacoes": {
     "vaga-pandape-3408589": {
       "modelo": {
