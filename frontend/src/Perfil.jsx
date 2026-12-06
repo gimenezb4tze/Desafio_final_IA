@@ -3,6 +3,7 @@ import amostra from '../../dados/amostra-bruta.json'
 import resultado from '../../analise/resultado-recomendacoes.json'
 import { contarSequencia } from './atividade'
 import { cursos, todos } from './data'
+import { salvarPerfil } from './services/perfil'
 
 const normalizar = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLowerCase().replace(/\s+/g, ' ')
 
@@ -53,23 +54,40 @@ function Recomendacoes({ perfil, onVer }) {
   </section>
 }
 
-export default function Perfil({ atividade, perfil, onEditar, onVer }) {
+export default function Perfil({ atividade, perfil, estado, usuarioId, onEditar, onVer, onRecarregar }) {
   const [aviso, setAviso] = useState('')
+  const [erro, setErro] = useState('')
+  const [salvando, setSalvando] = useState(false)
   const campo = (nome) => ({
     value: perfil[nome],
+    disabled: salvando,
     onChange: (e) => {
       onEditar({ ...perfil, [nome]: e.target.value })
       setAviso('')
+      setErro('')
     },
   })
-  const salvar = (e) => {
+  const salvar = async (e) => {
     e.preventDefault()
+    setSalvando(true)
+    setAviso('')
+    setErro('')
     try {
-      localStorage.setItem('ifstart.perfil', JSON.stringify(perfil))
-      setAviso('Perfil salvo neste navegador.')
-    } catch { setAviso('O navegador não permitiu salvar o perfil.') }
+      await salvarPerfil(usuarioId, perfil)
+      setAviso('Perfil salvo.')
+    } catch {
+      setErro('Não foi possível salvar o perfil. Tente novamente.')
+    } finally {
+      setSalvando(false)
+    }
   }
   const dias = contarSequencia(atividade)
+  if (estado === 'carregando') return <><h1>Perfil</h1><p role="status">Carregando perfil…</p></>
+  if (estado === 'erro') return <>
+    <h1>Perfil</h1>
+    <p role="alert">Não foi possível carregar o perfil.</p>
+    <button type="button" className="btn-sec" onClick={onRecarregar}>Tentar novamente</button>
+  </>
   return <><h1>Perfil</h1>
     <p className="sequencia"><strong>{dias} {dias === 1 ? 'dia' : 'dias'} em sequência</strong><br/>A primeira abertura de um link oficial de oportunidade por dia conta no horário de Brasília.</p>
     <form className="perfil-form" onSubmit={salvar}>
@@ -78,8 +96,9 @@ export default function Perfil({ atividade, perfil, onEditar, onVer }) {
       <label>Modalidade preferida<select {...campo('modalidade')}>
         <option value="">Sem preferência</option><option value="presencial">Presencial</option><option value="híbrido">Híbrido</option><option value="remoto">Remoto</option>
       </select></label>
-      <button className="btn-sec">Salvar perfil</button>
+      <button className="btn-sec" disabled={salvando}>{salvando ? 'Salvando…' : 'Salvar perfil'}</button>
       <span role="status" className="retorno-perfil">{aviso}</span>
+      {erro && <p role="alert">{erro}</p>}
     </form>
     <Recomendacoes perfil={perfil} onVer={onVer}/>
   </>

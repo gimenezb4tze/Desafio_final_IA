@@ -12,7 +12,7 @@ function traduzir(erro) {
   return 'Não foi possível continuar. Tente novamente.'
 }
 
-export default function Login() {
+export default function Login({ avisoSessao }) {
   const [modo, setModo] = useState('entrar') 
   const [email, setEmail] = useState('')
   const [senha, setSenha] = useState('')
@@ -67,7 +67,7 @@ export default function Login() {
             autoComplete={cadastro ? 'new-password' : 'current-password'} required />
         </label>
 
-        <p role="alert" className="login-erro">{erro}</p>
+        <p role="alert" className="login-erro">{erro || avisoSessao}</p>
         <p role="status" className="login-info">{info}</p>
 
         <button className="login-botao" disabled={carregando}>

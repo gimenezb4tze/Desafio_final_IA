@@ -1,10 +1,10 @@
-# Skills e recursos do IFstart
+# Skills e recursos do ImPulsa
 
 O Codex encontra as skills versionadas em `.agents/skills/` ao trabalhar neste repositório. Você pode chamá-las pelo nome, como `$planejar-ifstart` ou `$unslop`. O perfil de revisão fica em `.codex/agents/`.
 
 ## Frontend e qualidade
 
-Para animar o indicador de sequência de dias, use [`$rossark-motion-skill`](.agents/skills/rossark-motion-skill/SKILL.md). No React web do IFstart, aplique os princípios de movimento com CSS ou SVG e respeite a preferência por movimento reduzido. Os templates incluídos são para React Native e SwiftUI. [Origem e licença MIT](https://github.com/rossark0/rossark-motion-skill/tree/9b20964e32f07f8ac7e2948cd175746fa4a7712f)
+Para animar o indicador de sequência de dias, use [`$rossark-motion-skill`](.agents/skills/rossark-motion-skill/SKILL.md). No React web do ImPulsa, aplique os princípios de movimento com CSS ou SVG e respeite a preferência por movimento reduzido. Os templates incluídos são para React Native e SwiftUI. [Origem e licença MIT](https://github.com/rossark0/rossark-motion-skill/tree/9b20964e32f07f8ac7e2948cd175746fa4a7712f)
 
 | Recurso | Quando usar | Origem |
 | --- | --- | --- |
@@ -25,7 +25,7 @@ As cópias e adaptações do ECC usam a [licença MIT do projeto de origem](.age
 
 ## Playwright CLI
 
-Com `npm run dev` ativo em `frontend/`, execute na raiz do repositório:
+Depois de [configurar o Supabase](README.md#rodar-no-windows) e iniciar o Vite em `frontend/`, execute os comandos abaixo na raiz do repositório. Substitua a URL pela que o Vite exibir.
 
 ```sh
 npm exec --yes --package=@playwright/cli@0.1.25 -- playwright-cli open http://localhost:5173

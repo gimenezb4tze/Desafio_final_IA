@@ -11,7 +11,8 @@ export async function cadastrar(email, senha) {
 }
 
 export async function sair() {
-  await supabase.auth.signOut()
+  const { error } = await supabase.auth.signOut()
+  if (error) throw error
 }
 
 export function aoMudarSessao(callback) {
@@ -22,6 +23,6 @@ export function aoMudarSessao(callback) {
 }
 
 export async function sessaoAtual() {
-  const { data } = await supabase.auth.getSession()
-  return data.session?.user ?? null
+  const { error } = await supabase.auth.getSession()
+  if (error) throw error
 }
