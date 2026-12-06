@@ -69,7 +69,6 @@ export default function Login({ avisoSessao }) {
       <LightRays />
       <div className="acesso-marca"><span className="acesso-simbolo" aria-hidden="true" />ImPulsa</div>
       <div className="acesso-chamada">
-        <p>IFSul · Desenvolvimento de Sistemas</p>
         <div>Seu primeiro<br />passo na <em>TI.</em></div>
       </div>
     </div>
@@ -90,8 +89,16 @@ export default function Login({ avisoSessao }) {
                 onChange={(evento) => setSenha(evento.target.value)} required minLength={6}
                 aria-describedby={cadastro ? 'acesso-dica' : undefined}
                 autoComplete={cadastro ? 'new-password' : 'current-password'} />
-              <button type="button" onClick={() => setMostrarSenha(!mostrarSenha)}>
-                {mostrarSenha ? 'Ocultar' : 'Mostrar'}<span className="sr-acesso"> senha</span>
+              <button type="button" aria-label={mostrarSenha ? 'Ocultar senha' : 'Mostrar senha'}
+                onClick={() => setMostrarSenha(!mostrarSenha)}>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  {mostrarSenha ? <>
+                    <path d="M10.6 10.6a2 2 0 0 0 2.8 2.8M9.5 5.4A11 11 0 0 1 22 12a11 11 0 0 1-3.2 4M6.4 6.4A12 12 0 0 0 2 12s3.6 7 10 7a10 10 0 0 0 4-.8M3 3l18 18" />
+                  </> : <>
+                    <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" />
+                    <circle cx="12" cy="12" r="3" />
+                  </>}
+                </svg>
               </button>
             </div>
             {cadastro && <small id="acesso-dica">Use pelo menos 6 caracteres.</small>}

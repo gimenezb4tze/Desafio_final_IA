@@ -1,12 +1,18 @@
 import { useState } from 'react'
 import resultado from '../../analise/resultado-recomendacoes.json'
-import { contarSequencia } from './atividade'
+import { contarSequencia, diaBrasilia } from './atividade'
 import { situacaoDaOferta, todos, vagas } from './data'
 import { salvarPerfil } from './services/perfil'
 import Personagem from './Personagem'
-import { Espera } from './Interface'
+import { Espera, FlyingDropdown } from './Interface'
 
 const normalizar = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLowerCase().replace(/\s+/g, ' ')
+const modalidades = [
+  { id: '', nome: 'Sem preferência' },
+  { id: 'presencial', nome: 'Presencial' },
+  { id: 'híbrido', nome: 'Híbrido' },
+  { id: 'remoto', nome: 'Remoto' },
+]
 
 function lerHabilidades(texto) {
   const entradas = texto.split(/[,;\n]+/).map(normalizar)
@@ -61,19 +67,19 @@ function Recomendacoes({ perfil, onVer }) {
   </section>
 }
 
-export default function Perfil({ atividade, perfil, estado, usuarioId, onEditar, onVer, onRecarregar, onSalvarPersonagem }) {
+export default function Perfil({ atividade, animarSequencia, onFimSequencia, perfil, estado, usuarioId, onEditar, onVer, onRecarregar, onSalvarPersonagem }) {
   const [aviso, setAviso] = useState('')
   const [erro, setErro] = useState('')
   const [salvando, setSalvando] = useState(false)
+  const editar = (nome, valor) => {
+    onEditar((anterior) => ({ ...anterior, [nome]: valor }))
+    setAviso('')
+    setErro('')
+  }
   const campo = (nome) => ({
     value: perfil[nome],
     disabled: salvando,
-    onChange: (e) => {
-      const valor = e.target.value
-      onEditar((anterior) => ({ ...anterior, [nome]: valor }))
-      setAviso('')
-      setErro('')
-    },
+    onChange: (e) => editar(nome, e.target.value),
   })
   const salvar = async (e) => {
     e.preventDefault()
@@ -89,7 +95,8 @@ export default function Perfil({ atividade, perfil, estado, usuarioId, onEditar,
       setSalvando(false)
     }
   }
-  const dias = contarSequencia(atividade)
+  const hoje = diaBrasilia()
+  const dias = contarSequencia(atividade, hoje)
   if (estado === 'carregando') return <><h1>Perfil</h1><p><Espera ativa texto="Carregando perfil…" /></p></>
   if (estado === 'erro') return <>
     <h1>Perfil</h1>
@@ -98,13 +105,21 @@ export default function Perfil({ atividade, perfil, estado, usuarioId, onEditar,
   </>
   return <><h1>Perfil</h1>
     <Personagem usuarioId={usuarioId} personalizacao={perfil.personalizacao} onSalvar={onSalvarPersonagem} />
-    <p className="sequencia"><strong>{dias} {dias === 1 ? 'dia' : 'dias'} em sequência</strong><br/>A primeira abertura de um link oficial de oportunidade por dia conta no horário de Brasília.</p>
+    <div className="sequencia-perfil">
+      <svg className="sequencia-icone" viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M17 3c1 7-5 9-5 14-2-1-3-3-3-5a10 10 0 1 0 14 0c-1 2-1 3-3 4 2-5 0-10-3-13Z" />
+      </svg>
+      <div className="sequencia-contagem" data-animar={animarSequencia && dias > 0}
+        onAnimationEnd={onFimSequencia}>
+        <strong>{dias}</strong> {dias === 1 ? 'dia seguido' : 'dias seguidos'}
+      </div>
+      <p>{atividade?.dia === hoje ? 'Atividade registrada hoje' : 'Abra um link oficial para contar hoje.'}</p>
+    </div>
     <form className="perfil-form" onSubmit={salvar}>
       <label>Habilidades técnicas<input {...campo('habilidades')} placeholder="Ex.: redes e manutenção de computadores" /></label>
       <label>Interesses (separe por vírgulas)<input {...campo('interesses')} placeholder="Ex.: suporte, infraestrutura" /></label>
-      <label>Modalidade preferida<select {...campo('modalidade')}>
-        <option value="">Sem preferência</option><option value="presencial">Presencial</option><option value="híbrido">Híbrido</option><option value="remoto">Remoto</option>
-      </select></label>
+      <FlyingDropdown rotulo="Modalidade preferida" valor={perfil.modalidade} opcoes={modalidades}
+        disabled={salvando} onChange={(valor) => editar('modalidade', valor)} />
       <button className="btn-sec" disabled={salvando}>{salvando ? <Espera ativa texto="Salvando perfil…" /> : 'Salvar perfil'}</button>
       <span role="status" className="retorno-perfil">{aviso}</span>
       {erro && <p role="alert">{erro}</p>}

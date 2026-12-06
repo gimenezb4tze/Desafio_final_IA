@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import './Landing.css'
 import codigoImg from './assets/codigo.png'
 
@@ -95,21 +95,12 @@ function useHalftone(ref) {
     }, [ref])
 }
 
-function Marquee({ totais }) {
-    const [pausado, setPausado] = useState(false)
-    const faixa = (
-        <ul>
-            <li>{totais.vagas} vagas no catálogo</li>
-            <li>{totais.programas} programas e projetos</li>
-            <li>{totais.cursos} cursos gratuitos</li>
-        </ul>
-    )
-    return <div className="lp-marquee" data-pausado={pausado}>
-        <div className="lp-marquee-janela">
-            <div className="lp-marquee-faixa">{faixa}<div aria-hidden="true">{faixa}</div></div>
-        </div>
-        <button type="button" onClick={() => setPausado(!pausado)}>{pausado ? 'Retomar faixa' : 'Pausar faixa'}</button>
-    </div>
+function FaixaCatalogo({ totais }) {
+    return <ul className="lp-faixa" aria-label="Totais no catálogo">
+        <li><b>{totais.vagas}</b> vagas</li>
+        <li><b>{totais.programas}</b> programas e projetos</li>
+        <li><b>{totais.cursos}</b> cursos gratuitos</li>
+    </ul>
 }
 
 function rolar(e, id) {
@@ -153,7 +144,7 @@ export default function Landing({ topo, totais, children }) {
                 </div>
             </section>
 
-            <Marquee totais={totais} />
+            <FaixaCatalogo totais={totais} />
 
             <section id="catalogo-lp" className="lp-secao lp-numeros">
                 <img className="lp-fundo" src={codigoImg} alt="" />
@@ -172,19 +163,17 @@ export default function Landing({ topo, totais, children }) {
             </section>
 
             <section className="lp-secao lp-oport">
-                <div className="lp-etiqueta"><em>//</em> Atualizadas por último</div>
                 <h2 className="lp-h2">Oportunidades do catálogo</h2>
                 {children}
             </section>
 
             <section className="lp-final lp-animated-gradient">
                 <div className="lp-final-texto">
-                    <div className="lp-etiqueta"><em>//</em> Ficou com dúvida?<em className="lp-cursor">_</em></div>
-                    <h2 className="lp-h2 lp-branco">Pergunte no Mundi ou comece pelas vagas.</h2>
+                    <h2 className="lp-h2 lp-branco">Encontre uma vaga ou aprenda algo novo.</h2>
                 </div>
                 <div className="lp-botoes">
                     <a className="lp-btn lp-laranja lp-grande" href="#vagas">Explorar as vagas →</a>
-                    <a className="lp-btn lp-contorno lp-grande" href="https://mundi.ifsul.edu.br/portal/sobre.php" target="_blank" rel="noopener noreferrer">Conhecer o Mundi</a>
+                    <a className="lp-btn lp-contorno lp-grande" href="#mundi">Conhecer a Mundi</a>
                 </div>
             </section>
         </div>

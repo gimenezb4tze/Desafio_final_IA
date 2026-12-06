@@ -92,6 +92,7 @@
   text-align: left;
   min-height: 44px;
 }
+.flying-seta { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; }
 .flying-opcoes {
   position: absolute;
   z-index: 5;

@@ -56,7 +56,7 @@ export function FlyingDropdown({ rotulo, valor, opcoes, onChange, disabled }) {
   const menu = useRef(null)
   const [aberto, setAberto] = useState(false)
   const [saidas, setSaidas] = useState(0)
-  const atual = opcoes.find((opcao) => opcao.id === valor)
+  const atual = opcoes.find((opcao) => opcao.id === valor) ?? opcoes[0]
   const expandido = aberto && !disabled
 
   function fechar(restaurar = false) {
@@ -67,7 +67,8 @@ export function FlyingDropdown({ rotulo, valor, opcoes, onChange, disabled }) {
 
   useEffect(() => {
     if (!expandido) return
-    menu.current.querySelector('[aria-checked="true"]')?.focus()
+    const alvo = menu.current.querySelector('[aria-checked="true"]') ?? menu.current.querySelector('button')
+    alvo?.focus()
     function fora(evento) {
       if (!controle.current.contains(evento.target) && !menu.current.contains(evento.target)) {
         setAberto(false)
@@ -78,6 +79,7 @@ export function FlyingDropdown({ rotulo, valor, opcoes, onChange, disabled }) {
   }, [expandido])
 
   function aoTeclar(evento) {
+    if (disabled) return
     if (evento.key === 'Escape' && expandido) {
       evento.stopPropagation()
       fechar(true)
@@ -102,11 +104,11 @@ export function FlyingDropdown({ rotulo, valor, opcoes, onChange, disabled }) {
       aria-labelledby={id + '-rotulo ' + id + '-botao'} aria-expanded={expandido}
       aria-controls={id + '-opcoes'} disabled={disabled}
       onClick={() => expandido ? fechar() : setAberto(true)}>
-      {atual.nome}<span aria-hidden="true">⌄</span>
+      {atual.nome}<svg className="flying-seta" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" /></svg>
     </button>
     <div ref={menu} id={id + '-opcoes'} role="radiogroup" aria-labelledby={id + '-rotulo'}
       className="flying-opcoes" hidden={!expandido}>
-      {opcoes.map((opcao) => <button key={opcao.id} type="button" role="radio"
+      {opcoes.map((opcao) => <button key={opcao.id} type="button" role="radio" tabIndex={-1}
         aria-checked={valor === opcao.id} onClick={() => { onChange(opcao.id); fechar(true) }}>
         {opcao.nome}{valor === opcao.id && <span aria-hidden="true">✓</span>}
       </button>)}

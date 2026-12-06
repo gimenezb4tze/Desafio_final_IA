@@ -458,58 +458,21 @@ lp-hero {
 }
 
 
-.lp-marquee {
+.lp-faixa {
     background: #18162b;
     border-block: 1px solid #514763;
     color: #f6e6db;
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 14px;
-    padding: 5px clamp(12px, 3vw, 42px);
-}
-.lp-marquee-janela {
-    container-type: inline-size;
-    flex: 1;
-    min-width: 0;
-    overflow: hidden;
-}
-.lp-marquee-faixa {
-    display: flex;
-    width: max-content;
-    animation: faixa-catalogo 31s linear infinite;
-}
-.lp-marquee-faixa ul {
-    display: flex;
-    min-width: 100cqw;
-    justify-content: space-around;
-    align-items: center;
+    justify-content: space-between;
+    gap: 6px 18px;
     list-style: none;
     margin: 0;
-    padding: 10px 0;
-}
-.lp-marquee-faixa li {
-    white-space: nowrap;
+    padding: 12px clamp(14px, 4vw, 48px);
     font-size: .86rem;
-    padding: 0 22px;
 }
-.lp-marquee-faixa li::before {
-    content: '✦' / '';
-    color: #ffb279;
-    margin-right: 12px;
-}
-.lp-marquee button {
-    min-height: 44px;
-    max-width: 10em;
-    background: #2d2940;
-    border: 1px solid #736989;
-    color: #fff1e8;
-    border-radius: 999px;
-    padding: 5px 12px;
-    font-size: .75rem;
-}
-.lp-marquee[data-pausado="true"] .lp-marquee-faixa,
-.lp-marquee-janela:hover .lp-marquee-faixa { animation-play-state: paused; }
-@keyframes faixa-catalogo { to { transform: translateX(-50%); } }
+.lp-faixa b { color: #ffb279; font-variant-numeric: tabular-nums; }
 .lp-highlight {
     color: #ffe6d8;
     background: linear-gradient(transparent 71%, #ad5a475c 71%, #ea947f78 91%, transparent 91%);
@@ -525,8 +488,5 @@ lp-hero {
 }
 @keyframes gradiente-catalogo { to { background-position: 100% 0; } }
 @media (prefers-reduced-motion: reduce) {
-    .lp .lp-animated-gradient, .lp-highlight, .lp-marquee-faixa { animation: none; }
-    .lp-marquee-faixa { width: auto; }
-    .lp-marquee-faixa ul { flex-wrap: wrap; row-gap: 5px; }
-    .lp-marquee-faixa > div, .lp-marquee > button { display: none; }
+    .lp .lp-animated-gradient, .lp-highlight { animation: none; }
 }

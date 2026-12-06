@@ -1,0 +1,311 @@
+.catalogo-filtros {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  gap: 12px;
+  max-width: 530px;
+  margin-block: 20px 26px;
+}
+
+.oferta-lista,
+.oport-grade {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.oferta-lista {
+  display: grid;
+  gap: 10px;
+}
+
+.oferta-linha {
+  display: grid;
+  grid-template-columns: minmax(0, 1.13fr) minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 16px 24px;
+  padding: 18px 20px;
+  background: #23243e;
+  border: 1px solid #3f4162;
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
+
+.oferta-linha:focus-within {
+  border-color: #8fa0d8;
+}
+
+.oferta-identidade h2,
+.oport-cartao h3 {
+  margin: 0;
+  color: #fcf4ee;
+  font-size: 1.12rem;
+  font-weight: 680;
+  line-height: 1.3;
+  letter-spacing: -.018em;
+}
+
+.oferta-identidade p,
+.oport-cartao p {
+  margin: 5px 0 0;
+  color: #c2c4de;
+  line-height: 1.45;
+}
+
+.oferta-tipo {
+  display: block;
+  width: fit-content;
+  margin-block-end: 7px;
+  color: #ffbc91;
+  font-size: .8rem;
+  font-weight: 660;
+}
+
+.oferta-situacao {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 5px;
+  background: #343650;
+  color: #eeebf9;
+  font-size: .76rem;
+  line-height: 1.35;
+}
+
+.oferta-situacao[data-aberta="true"] {
+  color: #bff3dd;
+  background: #233f42;
+}
+
+.oferta-meta {
+  display: flex;
+  gap: 8px 18px;
+  flex-wrap: wrap;
+  margin: 8px 0 0;
+  font-size: .82rem;
+  line-height: 1.4;
+}
+
+.oferta-meta dt,
+.horas-regra dt {
+  color: #b9bcda;
+  font-size: .76rem;
+}
+
+.oferta-meta dd,
+.horas-regra dd {
+  margin: 2px 0 0;
+  color: #f5f1ff;
+}
+
+.oferta-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.oferta-abrir,
+.oferta-favorito {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 7px 11px;
+  border: 1px solid #64678e;
+  border-radius: 7px;
+  background: #2e3050;
+  color: #fff4ed;
+  font: inherit;
+  font-size: .8rem;
+  line-height: 1.25;
+  font-weight: 650;
+}
+
+.oferta-favorito { background: transparent; }
+.oferta-favorito .icon { width: 16px; height: 16px; }
+.oferta-abrir:hover,
+.oferta-favorito:hover { background: #45466e; }
+.oferta-favorito[aria-pressed="true"] { color: #ffbd93; }
+.oferta-favorito[aria-pressed="true"] .icon { fill: currentColor; }
+
+.oport-grade {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-block-start: 18px;
+}
+
+.oport-cartao {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  padding: 16px 18px;
+  border: 1px solid #3f4162;
+  border-radius: 12px;
+  background: #23243e;
+  overflow-wrap: anywhere;
+}
+
+.oport-cartao[data-destaque="true"] {
+  grid-column: 1 / -1;
+  background: #302b48;
+  border-color: #5a4d70;
+  padding: clamp(18px, 3vw, 32px);
+}
+
+.oport-cartao[data-destaque="true"] h3 { font-size: clamp(1.35rem, 2.7vw, 2rem); }
+.oport-cartao .oport-resumo { max-width: 65ch; margin-block: 10px 0; }
+.oport-cartao p:last-of-type { margin-block-end: 14px; }
+.oport-cartao .oferta-abrir { margin-block-start: auto; }
+
+.salvos-vazio {
+  padding: clamp(18px, 4vw, 36px);
+  border: 1px solid #3f4162;
+  border-radius: 12px;
+  background: #23243e;
+}
+.salvos-vazio .icon { width: 28px; height: 28px; color: #ffbc91; }
+.salvos-vazio h2,
+.mundi-apresentacao h2,
+.mundi-guia h2,
+.horas-grupo h2 {
+  color: #fcf4ee;
+  font-weight: 650;
+}
+.salvos-vazio h2 { margin-block: 10px 6px; }
+.salvos-vazio p { margin: 0 0 18px; color: #c2c4de; }
+
+.mundi { max-width: 1050px; }
+.mundi-apresentacao {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 24px;
+  align-items: center;
+  padding: clamp(18px, 4vw, 42px);
+  border: 1px solid #55496a;
+  border-radius: 14px;
+  background: #302b48;
+}
+.mundi-apresentacao > :not(svg) { grid-column: 1; }
+.mundi-apresentacao h1 { font-size: clamp(2.1rem, 6vw, 4.1rem); margin-block: 0 14px; }
+.mundi-apresentacao h2 { margin-block: 0 5px; }
+.mundi-apresentacao p,
+.mundi-guia p { margin: 0; max-width: 59ch; color: #dfd8ea; }
+.mundi-apresentacao .icon {
+  grid-area: 1 / 2 / 4;
+  width: clamp(46px, 11vw, 120px);
+  height: auto;
+  color: #ffb584;
+  stroke-width: 1.1;
+}
+.mundi-guia { margin-block: 28px; }
+.mundi-guia h2,
+.horas-grupo h2 { font-size: 1.35rem; }
+.mundi-guia ol {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-block: 12px 20px;
+  list-style-position: inside;
+  padding: 0;
+}
+.mundi-guia li { padding: 14px 16px 16px; border-top: 1px solid #666687; background: #22233a; }
+.mundi-guia li::marker { color: #ffbc91; font-weight: 700; }
+.mundi-guia h3 { display: inline; font-size: 1rem; color: #fcf4ee; }
+.mundi-guia li p { margin-block-start: 8px; line-height: 1.48; }
+
+.horas-resumo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 28px;
+  padding: 18px 20px;
+  background: #2d2a46;
+  border: 1px solid #54506f;
+  border-radius: 12px;
+}
+.horas-resumo > div { display: grid; gap: 4px; }
+.horas-resumo strong { color: #ffbc91; font-size: 1.6rem; font-variant-numeric: tabular-nums; }
+.horas-resumo span,
+.horas-orientacoes { color: #cdcae3; }
+.horas-resumo a { margin-inline-start: auto; }
+.horas-orientacoes { margin-block: 16px 24px; max-width: 66ch; }
+.horas-orientacoes p + p { margin-block-start: 8px; }
+.horas-grupo { margin-block: 24px; max-width: 850px; }
+.horas-grupo h2 { margin-block: 0 8px; }
+.horas-regra {
+  background: #23243e;
+  border: 1px solid #3f4162;
+  border-radius: 8px;
+  margin-block: 6px;
+}
+.horas-regra summary { cursor: pointer; padding: 10px 14px; min-height: 44px; color: #f5f1ff; }
+.horas-regra summary::marker { color: #ffbc91; }
+.horas-regra[open] summary { border-bottom: 1px solid #3f4162; }
+.horas-regra > div { padding: 12px 14px 16px; }
+.horas-regra dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+  gap: 10px 16px;
+  margin: 0;
+}
+
+.sequencia-perfil {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 3px 14px;
+  width: fit-content;
+  max-width: 100%;
+  margin-block: 18px;
+  padding: 12px 16px;
+  background: #31283f;
+  border: 1px solid #614665;
+  border-radius: 10px;
+}
+.sequencia-icone {
+  grid-row: 1 / 3;
+  width: 32px;
+  height: 32px;
+  fill: #ffab76;
+}
+.sequencia-contagem { color: #fff2e7; transform-origin: left bottom; }
+.sequencia-contagem strong { color: #ffbc91; font-size: 1.55rem; font-variant-numeric: tabular-nums; }
+.sequencia-perfil p { margin: 0; color: #d7c5de; font-size: .79rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .sequencia-contagem[data-animar="true"] { animation: sequencia-sobe .48s cubic-bezier(.22,1,.36,1) both; }
+}
+@keyframes sequencia-sobe {
+  0% { transform: translateY(3px) scale(.96); }
+  48% { transform: translateY(-3px) scale(1.06); }
+  100% { transform: none; }
+}
+
+.perfil-form .flying-dropdown { min-width: 0; }
+.perfil-form .flying-dropdown button { margin: 0; }
+.perfil-form .flying-dropdown .flying-controle { border: 1px solid #6a6386; background: #1a1930; }
+.perfil-form .flying-dropdown .flying-opcoes button { background: #1a1930; }
+.perfil-form .flying-dropdown .flying-opcoes button:is(:hover,:focus-visible,[aria-checked="true"]) { background: #413952; }
+.flying-dropdown .flying-controle:disabled { cursor: default; opacity: .65; }
+.flying-opcoes { max-height: min(50vh, 320px); overflow-y: auto; }
+.catalogo-filtros :is(button, [role="radio"]):focus-visible,
+.oferta-acoes button:focus-visible,
+.oport-cartao button:focus-visible,
+.horas-regra summary:focus-visible {
+  outline: 2px solid #ffc79f;
+  outline-offset: 2px;
+}
+
+@media (max-width: 1050px) {
+  .oferta-linha { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .oferta-acoes { grid-column: 1 / -1; }
+}
+
+@media (max-width: 640px) {
+  .oferta-linha,
+  .oport-grade,
+  .mundi-guia ol { grid-template-columns: minmax(0, 1fr); }
+  .oferta-linha { gap: 12px; padding: 14px; }
+  .horas-resumo a { margin-inline-start: 0; }
+}
