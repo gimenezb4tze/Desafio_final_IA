@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import './Landing.css'
 import codigoImg from './assets/codigo.png'
 
@@ -95,9 +95,26 @@ function useHalftone(ref) {
     }, [ref])
 }
 
+function Marquee({ totais }) {
+    const [pausado, setPausado] = useState(false)
+    const faixa = (
+        <ul>
+            <li>{totais.vagas} vagas no catálogo</li>
+            <li>{totais.programas} programas e projetos</li>
+            <li>{totais.cursos} cursos gratuitos</li>
+        </ul>
+    )
+    return <div className="lp-marquee" data-pausado={pausado}>
+        <div className="lp-marquee-janela">
+            <div className="lp-marquee-faixa">{faixa}<div aria-hidden="true">{faixa}</div></div>
+        </div>
+        <button type="button" onClick={() => setPausado(!pausado)}>{pausado ? 'Retomar faixa' : 'Pausar faixa'}</button>
+    </div>
+}
+
 function rolar(e, id) {
     e.preventDefault()
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
+    document.getElementById(id)?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
 }
 
 export default function Landing({ topo, totais, children }) {
@@ -122,19 +139,21 @@ export default function Landing({ topo, totais, children }) {
                         </div>
                         <h1 className="lp-h1">
                             <span className="lp-linha" ><span style={{ animationDelay: '.15s' }}>Seu primeiro</span></span>
-                            <span className="lp-linha"><span style={{ animationDelay: '.3s' }}>passo na TI</span></span>
+                            <span className="lp-linha"><span style={{ animationDelay: '.3s' }}>passo na <mark className="lp-highlight">TI</mark></span></span>
                             <span className="lp-linha"><span style={{ animationDelay: '.45s' }}>começa aqui</span><em className="lp-cursor">_</em></span>
                         </h1>
                     </div>
                     <div className="lp-lado lp-surge" style={{ animationDelay: '.9s' }}>
                         <p>Vagas, programas de entrada e cursos gratuitos para alunos do curso técnico em Desenvolvimento de Sistemas, reunidos em um só lugar.</p>
                         <div className="lp-botoes">
-                            <a className="lp-btn lp-laranja" href="#vagas">Ver as vagas →</a>
+                            <a className="lp-btn lp-laranja flow-button" href="#vagas">Ver as vagas →</a>
                             <a className="lp-btn lp-contorno" href="#catalogo-lp" onClick={(e) => rolar(e, 'catalogo-lp')}>Como funciona</a>
                         </div>
                     </div>
                 </div>
             </section>
+
+            <Marquee totais={totais} />
 
             <section id="catalogo-lp" className="lp-secao lp-numeros">
                 <img className="lp-fundo" src={codigoImg} alt="" />
@@ -158,7 +177,7 @@ export default function Landing({ topo, totais, children }) {
                 {children}
             </section>
 
-            <section className="lp-final">
+            <section className="lp-final lp-animated-gradient">
                 <div className="lp-final-texto">
                     <div className="lp-etiqueta"><em>//</em> Ficou com dúvida?<em className="lp-cursor">_</em></div>
                     <h2 className="lp-h2 lp-branco">Pergunte no Mundi ou comece pelas vagas.</h2>

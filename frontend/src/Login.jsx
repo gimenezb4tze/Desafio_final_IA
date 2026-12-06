@@ -1,11 +1,13 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { entrar, cadastrar } from './services/auth'
+import { Espera, LightRays } from './Interface'
+import './Acesso.css'
 
 function traduzir(erro) {
   const m = erro?.message || ''
   if (m.includes('Invalid login credentials')) return 'E-mail ou senha incorretos.'
-  if (m.includes('Email not confirmed')) return 'Confirme seu e-mail antes de entrar (veja a caixa de entrada).'
-  if (m.includes('already registered')) return 'Este e-mail já tem conta. Use "Entrar".'
+  if (m.includes('Email not confirmed')) return 'Confirme seu e-mail antes de entrar.'
+  if (m.includes('already registered')) return 'Este e-mail já tem conta. Use “Entrar”.'
   if (m.includes('at least 6')) return 'A senha precisa ter 6 caracteres ou mais.'
   if (m.includes('valid email') || m.includes('invalid format')) return 'Digite um e-mail válido.'
   if (m.includes('rate limit')) return 'Muitas tentativas. Espere um pouco e tente de novo.'
@@ -13,72 +15,100 @@ function traduzir(erro) {
 }
 
 export default function Login({ avisoSessao }) {
-  const [modo, setModo] = useState('entrar') 
+  const [cadastro, setCadastro] = useState(false)
   const [email, setEmail] = useState('')
   const [senha, setSenha] = useState('')
+  const [mostrarSenha, setMostrarSenha] = useState(false)
   const [erro, setErro] = useState('')
   const [info, setInfo] = useState('')
   const [carregando, setCarregando] = useState(false)
+  const envio = useRef(false)
+  const titulo = useRef(null)
+  const mudouModo = useRef(false)
 
-  const cadastro = modo === 'cadastrar'
+  useEffect(() => {
+    if (mudouModo.current) titulo.current.focus()
+  }, [cadastro])
 
-  const enviar = async (e) => {
-    e.preventDefault()
+  function trocarModo(novoModo) {
+    mudouModo.current = true
+    setCadastro(novoModo)
+    setSenha('')
+    setMostrarSenha(false)
+    setErro('')
+    setInfo('')
+  }
+
+  async function enviar(evento) {
+    evento.preventDefault()
+    if (envio.current) return
+    envio.current = true
     setErro('')
     setInfo('')
     setCarregando(true)
     try {
       if (cadastro) {
-        await cadastrar(email.trim(), senha)
-        try {
-          await entrar(email.trim(), senha)
-        } catch {
-          setInfo('Conta criada! Confirme o e-mail que enviamos e depois entre.')
-          setModo('entrar')
+        const sessao = await cadastrar(email.trim(), senha)
+        if (!sessao) {
+          trocarModo(false)
+          setInfo('Conta criada. Confirme seu e-mail para entrar.')
         }
       } else {
         await entrar(email.trim(), senha)
       }
-      
-    } catch (err) {
-      setErro(traduzir(err))
+    } catch (falha) {
+      setErro(traduzir(falha))
     } finally {
+      envio.current = false
       setCarregando(false)
     }
   }
 
-  return (
-    <main className="login-pagina">
-      <form className="login-cartao" onSubmit={enviar}>
-        <p className="login-marca"><span>Im</span><b>Pulsa</b></p>
-        <p className="login-tag">{cadastro ? '<Cadastro />' : '<Login />'}</p>
-        <h1>{cadastro ? 'Criar conta' : 'Oi, aluno'}</h1>
-        <p className="login-sub">
-          {cadastro ? 'Crie sua conta para salvar seu perfil.' : 'Entre para ver seu perfil e suas vagas.'}
-        </p>
-
-        <label>E-mail
-          <input type="email" value={email} onChange={(e) => setEmail(e.target.value)}
-            placeholder="voce@email.com" autoComplete="email" required />
-        </label>
-        <label>Senha
-          <input type="password" value={senha} onChange={(e) => setSenha(e.target.value)}
-            placeholder="mínimo 6 caracteres" minLength={6}
-            autoComplete={cadastro ? 'new-password' : 'current-password'} required />
-        </label>
-
-        <p role="alert" className="login-erro">{erro || avisoSessao}</p>
-        <p role="status" className="login-info">{info}</p>
-
-        <button className="login-botao" disabled={carregando}>
-          {carregando ? 'Aguarde...' : cadastro ? 'Criar conta' : 'Entrar'}
-        </button>
-
-        <button type="button" className="login-trocar"
-          onClick={() => { setModo(cadastro ? 'entrar' : 'cadastrar'); setErro(''); setInfo('') }}>
-          {cadastro ? 'Já tenho conta → Entrar' : 'Não tenho conta → Criar conta'}
-        </button>
+  return <main className="acesso">
+    <div className="acesso-visual">
+      <LightRays />
+      <div className="acesso-marca"><span className="acesso-simbolo" aria-hidden="true" />ImPulsa</div>
+      <div className="acesso-chamada">
+        <p>IFSul · Desenvolvimento de Sistemas</p>
+        <div>Seu primeiro<br />passo na <em>TI.</em></div>
+      </div>
+    </div>
+    <div className="acesso-formulario">
+      <form aria-labelledby="acesso-titulo" onSubmit={enviar}>
+        <h1 id="acesso-titulo" tabIndex={-1} ref={titulo}>{cadastro ? 'Crie sua conta' : 'Entre no ImPulsa'}</h1>
+        <p className="acesso-intro">{cadastro ? 'Monte seu perfil e encontre oportunidades para começar na área.' : 'Acesse seu perfil, suas recomendações e suas oportunidades salvas.'}</p>
+        <fieldset disabled={carregando}>
+          <div className="acesso-campo">
+            <label htmlFor="acesso-email">E-mail</label>
+            <input id="acesso-email" type="email" value={email} onChange={(evento) => setEmail(evento.target.value)}
+              placeholder="voce@email.com" autoComplete="email" required />
+          </div>
+          <div className="acesso-campo">
+            <label htmlFor="acesso-senha">Senha</label>
+            <div className="acesso-senha">
+              <input id="acesso-senha" type={mostrarSenha ? 'text' : 'password'} value={senha}
+                onChange={(evento) => setSenha(evento.target.value)} required minLength={6}
+                aria-describedby={cadastro ? 'acesso-dica' : undefined}
+                autoComplete={cadastro ? 'new-password' : 'current-password'} />
+              <button type="button" onClick={() => setMostrarSenha(!mostrarSenha)}>
+                {mostrarSenha ? 'Ocultar' : 'Mostrar'}<span className="sr-acesso"> senha</span>
+              </button>
+            </div>
+            {cadastro && <small id="acesso-dica">Use pelo menos 6 caracteres.</small>}
+          </div>
+          <p role="alert" className="acesso-erro">{erro || avisoSessao}</p>
+          <p role="status" className="acesso-info">{info}</p>
+          <button className="acesso-enviar flow-button" type="submit" disabled={carregando}>
+            {carregando ? <Espera ativa texto={cadastro ? 'Criando conta…' : 'Entrando…'} /> : cadastro ? 'Criar conta' : 'Entrar'}
+          </button>
+        </fieldset>
+        <div className="acesso-troca">
+          <span>{cadastro ? 'Já tem uma conta?' : 'Primeira vez aqui?'}</span>
+          <button type="button" disabled={carregando} onClick={() => trocarModo(!cadastro)}>
+            {cadastro ? 'Voltar para entrar' : 'Criar uma conta'}
+          </button>
+        </div>
       </form>
-    </main>
-  )
+    </div>
+  </main>
 }

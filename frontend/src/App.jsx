@@ -7,6 +7,7 @@ import { lerRegistro, registrarAbertura } from './atividade'
 import logoIfsul from './assets/logo-circuito.svg'
 import Landing from './Landing'
 import Login from './Login'
+import { CopiarLink, FluidTooltip } from './Interface'
 import { aoMudarSessao, sessaoAtual, sair } from './services/auth'
 import { buscarPerfil } from './services/perfil'
 
@@ -281,7 +282,7 @@ function Detalhe({ item, salvo, onSalvar, onVoltar, onAtividade }) {
       {item.fonte && item.prazo && <p className="prazo">Inscrições até <b className="alerta">{item.prazo.split('-').reverse().join('/')}</b></p>}
       <div className="acoes">
         {item.url && status === 'Aberto' && item.escolaridade !== 'graduacao_obrigatoria' ? (
-          <a className="btn-cta" href={item.url} target="_blank" rel="noreferrer" onClick={onAtividade}>
+          <a className="btn-cta flow-button" href={item.url} target="_blank" rel="noreferrer" onClick={onAtividade}>
             {item.kind === 'Curso' ? 'Acessar curso' : item.kind === 'Vaga' ? 'Candidatar-se' : 'Acessar inscrição'}
           </a>
         ) : (
@@ -291,6 +292,7 @@ function Detalhe({ item, salvo, onSalvar, onVoltar, onAtividade }) {
             </a></>}
           </p>
         )}
+        {item.url && <CopiarLink key={item.id} url={item.url} />}
         <button className="btn-sec" aria-pressed={salvo} aria-label={salvo ? 'Remover dos salvos' : 'Salvar oportunidade'} onClick={() => onSalvar(item.id)}>
           {salvo ? 'Salvo' : 'Salvar'}
         </button>
@@ -374,9 +376,9 @@ function Aplicacao({ usuarioId }) {
     sair().catch(() => setAviso('Não foi possível sair. Tente novamente.'))
   }
 
-  const irPara = (aba) => { window.location.hash = aba }
+  const irPara = (aba) => { window.location.assign('#' + aba) }
   const setAberto = (item) => {
-    window.location.hash = item ? pagina + '/' + item.id : pagina
+    irPara(item ? pagina + '/' + item.id : pagina)
   }
   const alternar = (id) => {
     const novos = lerSalvos(chaveSalvos)
@@ -403,7 +405,10 @@ function Aplicacao({ usuarioId }) {
           onChange={(e) => setQ(e.target.value)}
         />
       </label>
-      <button className="avatar" aria-label="Abrir perfil" onClick={() => irPara('perfil')}>A</button>
+      <FluidTooltip texto="Edite seus interesses e seu personagem.">
+        {(id) => <button className="avatar" aria-label="Abrir perfil" aria-describedby={id}
+          onClick={() => irPara('perfil')}>{perfil.personalizacao?.nome?.[0]?.toLocaleUpperCase('pt-BR') || 'A'}</button>}
+      </FluidTooltip>
     </header>
   )
 
@@ -418,6 +423,7 @@ function Aplicacao({ usuarioId }) {
     perfil: <Perfil
       atividade={atividade} perfil={perfil} estado={estadoPerfil} usuarioId={usuarioId}
       onEditar={setPerfil} onVer={setAberto} onRecarregar={recarregarPerfil}
+      onSalvarPersonagem={(personalizacao) => setPerfil((atual) => ({ ...atual, personalizacao }))}
     />,
   }
 

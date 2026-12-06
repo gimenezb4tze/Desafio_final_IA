@@ -1762,3 +1762,12 @@ html, body, #root {
   min-height: 100vh;
   background: #212235;
 }
+/* Contraste da navegação e do campo de busca no tema escuro. */
+.sidebar .nav-item.ativo,
+.sidebar .nav-item.ativo:hover {
+  color: #20152b;
+}
+
+.busca input::placeholder {
+  color: #b3adc4;
+}

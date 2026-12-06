@@ -457,3 +457,76 @@ lp-hero {
     border-color: #df9c0e;
 }
 
+
+.lp-marquee {
+    background: #18162b;
+    border-block: 1px solid #514763;
+    color: #f6e6db;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 5px clamp(12px, 3vw, 42px);
+}
+.lp-marquee-janela {
+    container-type: inline-size;
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+}
+.lp-marquee-faixa {
+    display: flex;
+    width: max-content;
+    animation: faixa-catalogo 31s linear infinite;
+}
+.lp-marquee-faixa ul {
+    display: flex;
+    min-width: 100cqw;
+    justify-content: space-around;
+    align-items: center;
+    list-style: none;
+    margin: 0;
+    padding: 10px 0;
+}
+.lp-marquee-faixa li {
+    white-space: nowrap;
+    font-size: .86rem;
+    padding: 0 22px;
+}
+.lp-marquee-faixa li::before {
+    content: '✦' / '';
+    color: #ffb279;
+    margin-right: 12px;
+}
+.lp-marquee button {
+    min-height: 44px;
+    max-width: 10em;
+    background: #2d2940;
+    border: 1px solid #736989;
+    color: #fff1e8;
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-size: .75rem;
+}
+.lp-marquee[data-pausado="true"] .lp-marquee-faixa,
+.lp-marquee-janela:hover .lp-marquee-faixa { animation-play-state: paused; }
+@keyframes faixa-catalogo { to { transform: translateX(-50%); } }
+.lp-highlight {
+    color: #ffe6d8;
+    background: linear-gradient(transparent 71%, #ad5a475c 71%, #ea947f78 91%, transparent 91%);
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    animation: marcar-ti .7s .42s cubic-bezier(.23,1,.32,1) both;
+}
+@keyframes marcar-ti { from { background-size: 0 100%; } }
+.lp .lp-animated-gradient {
+    background-image: linear-gradient(118deg, #20213b, #392d4c, #462f43, #252440);
+    background-size: 220% 100%;
+    animation: gradiente-catalogo 19s ease-in-out infinite alternate;
+}
+@keyframes gradiente-catalogo { to { background-position: 100% 0; } }
+@media (prefers-reduced-motion: reduce) {
+    .lp .lp-animated-gradient, .lp-highlight, .lp-marquee-faixa { animation: none; }
+    .lp-marquee-faixa { width: auto; }
+    .lp-marquee-faixa ul { flex-wrap: wrap; row-gap: 5px; }
+    .lp-marquee-faixa > div, .lp-marquee > button { display: none; }
+}
