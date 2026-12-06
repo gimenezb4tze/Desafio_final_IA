@@ -1017,7 +1017,7 @@ select,
 
 .inicio-grade h2::before,
 .pagina>h1::before {
-  content: '// ';
+  content: '// ' / '';
   color: #ff8400;
 }
 

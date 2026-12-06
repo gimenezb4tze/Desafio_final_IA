@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useRef, useState } from 'react'
-import { vagas, programas, cursos, todos } from './data'
+import { vagas, programas, cursos, todos, situacaoDaOferta } from './data'
 import './App.css'
 import Horas from './Horas'
 import Perfil from './Perfil'
@@ -134,7 +134,7 @@ function Vagas({ q, onVer }) {
   const [nivel, setNivel] = useState('')
   const [mod, setMod] = useState('')
   const lista = vagas.filter(
-    (v) => bate(v, q) && (!nivel || v.nivel === nivel) && (!mod || v.modalidade === mod)
+    (v) => bate(v, q) && (!nivel || v.nivel === nivel) && (!mod || (v.modalidadeRotulo ?? v.modalidade) === mod)
   )
   return (
     <>
@@ -148,7 +148,7 @@ function Vagas({ q, onVer }) {
       ) : (
         <ul className="lista">
           {lista.map((v) => (
-            <Linha key={v.id} item={v} meta={[v.local, v.nivel, v.data]} onVer={onVer} />
+            <Linha key={v.id} item={v} meta={[v.local, v.nivel, situacaoDaOferta(v) ?? 'Exemplo'].filter(Boolean)} onVer={onVer} />
           ))}
         </ul>
       )}
@@ -161,6 +161,7 @@ function Programas({ q, onVer }) {
   return (
     <>
       <h1 id="programas">Programas</h1>
+      {lista.length === 0 && <Vazio texto="Nenhum programa encontrado. Tente outra busca." />}
       <ul className="lista">
         {lista.map((p) => (
           <Linha
@@ -168,7 +169,7 @@ function Programas({ q, onVer }) {
             item={p}
             meta={[
               p.prazo ? <>Inscrições até <b className={p.status === 'Aberto' ? 'alerta' : ''}>{p.prazo}</b></> : 'Sem prazo publicado',
-              <span className={'status ' + p.status.replace(' ', '')}>{p.status}</span>,
+              <span className={'status ' + situacaoDaOferta(p).replace(' ', '')}>{situacaoDaOferta(p)}</span>,
             ]}
             onVer={onVer}
           />
@@ -185,11 +186,12 @@ function Cursos({ q, onVer }) {
     <>
       <h1 id="cursos">Cursos gratuitos</h1>
       <div className="filtros">
-        <Filtro label="Tema" valor={tema} onChange={setTema} opcoes={['Programação', 'Web', 'Dados', 'Ferramentas', 'Redes']} />
+        <Filtro label="Tema" valor={tema} onChange={setTema} opcoes={[...new Set(cursos.map((curso) => curso.tema).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt-BR'))} />
       </div>
+      {lista.length === 0 && <Vazio texto="Nenhum curso encontrado. Limpe a busca ou o filtro." />}
       <ul className="lista">
         {lista.map((c) => (
-          <Linha key={c.id} item={c} meta={[c.horas, c.nivel].filter(Boolean)} onVer={onVer} />
+          <Linha key={c.id} item={c} meta={[c.horas, situacaoDaOferta(c)].filter(Boolean)} onVer={onVer} />
         ))}
       </ul>
     </>
@@ -238,11 +240,12 @@ function Salvos({ saved, onVer }) {
 }
 
 function Detalhe({ item, salvo, onSalvar, onVoltar, onAtividade }) {
+  const status = situacaoDaOferta(item)
   const mensagem = {
     Encerrado: 'Inscrições encerradas.',
     Histórico: 'Registro histórico. Oferta atual sem confirmação.',
     'A confirmar': 'Inscrições a confirmar com a instituição.',
-  }[item.status]
+  }[status]
   return (
     <>
       <button className="link voltar" onClick={onVoltar}>
@@ -252,36 +255,43 @@ function Detalhe({ item, salvo, onSalvar, onVoltar, onAtividade }) {
       <p className="sub">{item.org}</p>
       <p>{item.fonte ? 'Fonte: ' + item.fonte + ' · Consulta: ' + item.data : 'Exemplo de demonstração'}</p>
       <p className="resumo">{item.resumo}</p>
+      {item.evidenciaStatus && <p>{item.evidenciaStatus}</p>}
+      {item.escolaridade === 'graduacao_obrigatoria' && <p>Esta vaga exige graduação.</p>}
+      {item.escolaridade === 'ambigua' && <p>Confirme com o recrutador se a vaga aceita estudantes de TDS.</p>}
       {item.referencia && (
         <>
           <p>{item.referencia}</p>
           <p>
-            Se o AVA exibir erro de certificado, consulte os{' '}
+            Se o AVA estiver indisponível ou exibir erro de certificado, consulte os{' '}
             <a href={PORTAL_EDITAIS_CAMPUS} target="_blank" rel="noreferrer">editais do câmpus Sapucaia do Sul</a>{' '}
             para outras oportunidades.
           </p>
         </>
       )}
-      <h2>Requisitos</h2>
-      <ul className="requisitos">
-        {item.requisitos.map((r) => (
-          <li key={r}>{r}</li>
-        ))}
-      </ul>
-      {item.prazo && <p className="prazo">Inscrições até <b className="alerta">{item.prazo}</b></p>}
+      {item.requisitos.length > 0 && <>
+        <h2>Requisitos</h2>
+        <ul className="requisitos">
+          {item.requisitos.map((r) => <li key={r}>{r}</li>)}
+        </ul>
+      </>}
+      {item.kind === 'Vaga' && status === 'Aberto' && !item.prazo && <p>Sem prazo de inscrição publicado.</p>}
+      {item.conclusaoAte && <p>Conclusão até {item.conclusaoAte.split('-').reverse().join('/')}.
+        {item.diasMinimosCertificado > 0 && ' Prazo mínimo para certificado: ' + item.diasMinimosCertificado + ' dias.'}
+      </p>}
+      {item.fonte && item.prazo && <p className="prazo">Inscrições até <b className="alerta">{item.prazo.split('-').reverse().join('/')}</b></p>}
       <div className="acoes">
-        {item.url && item.status === 'Aberto' ? (
+        {item.url && status === 'Aberto' && item.escolaridade !== 'graduacao_obrigatoria' ? (
           <a className="btn-cta" href={item.url} target="_blank" rel="noreferrer" onClick={onAtividade}>
             {item.kind === 'Curso' ? 'Acessar curso' : item.kind === 'Vaga' ? 'Candidatar-se' : 'Acessar inscrição'}
           </a>
         ) : (
-          <p>{mensagem ?? 'Destino oficial indisponível.'}
+          <p>{mensagem ?? (item.url ? 'Confira os requisitos na fonte.' : item.fonte ? 'Destino oficial indisponível.' : 'Exemplo sem candidatura.')}
             {item.url && <> <a href={item.url} target="_blank" rel="noreferrer" onClick={onAtividade}>
               {item.referencia ? 'Consultar registro no AVA' : 'Consultar fonte oficial'}
             </a></>}
           </p>
         )}
-        <button className="btn-sec" aria-pressed={salvo} aria-label="Salvar oportunidade" onClick={() => onSalvar(item.id)}>
+        <button className="btn-sec" aria-pressed={salvo} aria-label={salvo ? 'Remover dos salvos' : 'Salvar oportunidade'} onClick={() => onSalvar(item.id)}>
           {salvo ? 'Salvo' : 'Salvar'}
         </button>
       </div>
@@ -297,13 +307,9 @@ function lerDestino() {
   }
 }
 
-function lerSalvos() {
-  try {
-    const ids = JSON.parse(localStorage.getItem('ifstart.salvos'))
-    return new Set(Array.isArray(ids) ? ids : [])
-  } catch {
-    return new Set()
-  }
+function lerSalvos(chave) {
+  const ids = lerRegistro(chave, [])
+  return new Set(Array.isArray(ids) ? ids : [])
 }
 
 function Aplicacao({ usuarioId }) {
@@ -323,18 +329,21 @@ function Aplicacao({ usuarioId }) {
   const [perfil, setPerfil] = useState({ habilidades: '', interesses: '', modalidade: '' })
   const [estadoPerfil, setEstadoPerfil] = useState('carregando')
   const [tentativaPerfil, setTentativaPerfil] = useState(0)
-  const [saved, setSaved] = useState(lerSalvos)
+  const chaveSalvos = 'ifstart.salvos.' + usuarioId
+  const chaveAtividade = 'ifstart.atividade.' + usuarioId
+  const [saved, setSaved] = useState(() => lerSalvos(chaveSalvos))
   const [aviso, setAviso] = useState('')
-  const [atividade, setAtividade] = useState(() => lerRegistro('ifstart.atividade', null))
+  const [atividade, setAtividade] = useState(() => lerRegistro(chaveAtividade, null))
   const abrirOficial = () => {
-    try { setAtividade(registrarAbertura()) }
+    try { setAtividade(registrarAbertura(chaveAtividade)) }
     catch { setAviso('O navegador não permitiu registrar a atividade.') }
   }
 
   useEffect(() => {
     const navegar = () => setDestino(lerDestino())
     const sincronizar = (event) => {
-      if (!event.key || event.key === 'ifstart.salvos') setSaved(lerSalvos())
+      if (!event.key || event.key === chaveSalvos) setSaved(lerSalvos(chaveSalvos))
+      if (!event.key || event.key === chaveAtividade) setAtividade(lerRegistro(chaveAtividade, null))
     }
     window.addEventListener('hashchange', navegar)
     window.addEventListener('storage', sincronizar)
@@ -342,7 +351,7 @@ function Aplicacao({ usuarioId }) {
       window.removeEventListener('hashchange', navegar)
       window.removeEventListener('storage', sincronizar)
     }
-  }, [])
+  }, [chaveSalvos, chaveAtividade])
 
   useEffect(() => {
     let ativo = true
@@ -370,11 +379,11 @@ function Aplicacao({ usuarioId }) {
     window.location.hash = item ? pagina + '/' + item.id : pagina
   }
   const alternar = (id) => {
-    const novos = new Set(saved)
+    const novos = lerSalvos(chaveSalvos)
     if (novos.has(id)) novos.delete(id)
     else novos.add(id)
     try {
-      localStorage.setItem('ifstart.salvos', JSON.stringify([...novos]))
+      localStorage.setItem(chaveSalvos, JSON.stringify([...novos]))
       setSaved(novos)
       setAviso('')
     } catch {
@@ -420,8 +429,7 @@ function Aplicacao({ usuarioId }) {
             <img className="marca" src={logoIfsul} alt="IFSul" />
             <span className="logo-texto"><span style={{ color: '#fff' }}>Im</span><span style={{ color: 'rgb(240, 134, 12)' }}>Pulsa</span></span>
           </div>
-          <nav></nav>
-          <nav>
+          <nav aria-label="Menu principal">
             {NAV.map(([id, nome]) => (
               <button
                 key={id}

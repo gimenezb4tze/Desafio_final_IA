@@ -1,8 +1,8 @@
-# Demonstração do IFstart
+# Demonstração do ImPulsa
 
 ## IF-13 — Roteiro integrado
 
-Use um navegador com o IFstart aberto e as fontes do dia conferidas. O perfil de ensaio é fictício e representa um estudante de TDS do IFSul Sapucaia do Sul. Ele declara manutenção de computadores e pacote Office, tem interesse em suporte e prefere trabalho presencial. Para o caso principal, redes de computadores é a habilidade ausente.
+Use um navegador com o ImPulsa aberto e as fontes do dia conferidas. O perfil de ensaio é fictício e representa um estudante de TDS do IFSul Sapucaia do Sul. Ele declara manutenção de computadores e pacote Office, tem interesse em suporte e prefere trabalho presencial. Para o caso principal, redes de computadores é a habilidade ausente.
 
 | Passo | Ação no ensaio | Resultado esperado |
 | --- | --- | --- |
@@ -28,28 +28,27 @@ As páginas abaixo foram consultadas em 04/12/2026. A classificação é a expec
 | **Escolaridade ambígua — Estágio em TI, Silveiro Advogados** | A vaga indica áreas de estudo e semestre mínimo. A escolaridade técnica fica a confirmar e o item deve passar por revisão antes de ser recomendado ao TDS. [Anúncio oficial do Silveiro Advogados](https://silveiroadvogados.gupy.io/jobs/12929949) |
 | **Inscrições encerradas — Estagiário(a) de TI, Wyntech** | O anúncio aceita curso técnico em TI ou áreas relacionadas e informa inscrições encerradas. Use para verificar o tratamento do encerramento no n8n e no catálogo ativo. [Anúncio oficial da Wyntech](https://wyntech.gupy.io/job/eyJqb2JJZCI6MTI4MDA1NzAsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0%3D) |
 
-Para conferir duas lacunas, retire manutenção de computadores do perfil fictício e mantenha pacote Office. A recomendação da Proceconta deve explicar as lacunas em manutenção e redes. A mesma capacitação do IFRS também cobre manutenção de hardware e software, conforme a ficha oficial. A [validação técnica](analise/validacao.json) registra a saída para os dois perfis e os três controles. No ensaio integrado, confira se a interface exibe a mesma mudança.
+Para conferir duas lacunas, retire manutenção de computadores do perfil fictício e mantenha pacote Office. A recomendação da Proceconta deve explicar as lacunas em manutenção e redes. A mesma capacitação do IFRS também cobre manutenção de hardware e software, conforme a ficha oficial. A [validação técnica](../../analise/validacao.json) registra a saída para os dois perfis e os três controles. No ensaio integrado, confira se a interface exibe a mesma mudança.
 
 ## Ensaio no navegador
 
-Executado em 04/12/2026 com o Playwright CLI e os dados de exemplo da branch `codex/organizar-projeto`, commit `d4bbb7e`. A `main` em `8c65976` traz ajustes visuais e um link do Mundi. O diff dos arquivos do frontend indica que os fluxos de vaga, curso e favoritos ensaiados usam a mesma lógica.
+Em 06/12/2026, o Playwright CLI 0.1.25 abriu a versão de entrega no Chrome, em janela de 390 × 844. Foram usadas duas contas fictícias já confirmadas no Supabase de desenvolvimento.
 
-Para reproduzir, rode o frontend pelos [comandos do projeto](AGENTS.md#comandos-do-projeto) e abra o endereço local conforme a [instrução do Playwright](SKILLS.MD#playwright-cli). As observações correspondem aos controles presentes naquele commit.
+| Cenário | Resultado observado |
+| --- | --- |
+| Caso do Samuel, redes e manutenção, interesse em suporte e presencial | A vaga da Proceconta aparece com a lacuna de pacote Office e indicação de Office na Prática. |
+| Só pacote Office e perfil sem aderência | Com Office, aparecem manutenção e redes como lacunas e o curso 2026B do IFRS. Com desenho, o perfil apresenta mensagem de ausência de indicação. |
+| Fonte oficial, prazo e acesso | Candidatura da Proceconta abre a página do recrutador. A turma 2026A está encerrada. A disponibilidade considera a data de Brasília e a antecedência mínima para certificado. O AVA do IFSul apresentou certificado vencido no Windows. A ficha de projeto conserva o código institucional e o link de editais do câmpus. |
+| Salvos, perfil e sequência | Inclusão e remoção persistem após recarga. A conta A registra a abertura oficial. A conta B carrega o próprio perfil e tem Salvos e sequência independentes. Cada conta lê e atualiza sua linha no Supabase. As tentativas cruzadas retornam zero linhas nas duas direções. |
+| Busca, filtros, programas e cursos | Busca por Proceconta combinada com filtros Estágio e Presencial. Busca e filtro Redes conferidos junto do acesso ao projeto histórico e à turma encerrada. |
+| Horas complementares e teclado | Seleção explícita de matriz. Foram conferidas as 15 regras da 254 e as 22 da 669. O teclado abre a vaga, alcança a aba de horas e expande a primeira regra. O detalhe recebe foco. A página de horas coube nos 390 px sem rolagem horizontal. |
 
-| Verificação | Ação e resultado observado | Quando repetir |
-| --- | --- | --- |
-| Busca, filtros e detalhes | Em Vagas, selecionar Aprendiz e Presencial e buscar “Banrisul”. Abriu uma vaga de exemplo. Em Cursos, selecionar tema Web e buscar “HTML”. Abriu “HTML e CSS”. | IF-09 com o catálogo integrado. |
-| Ações oficiais | Clicar em “Candidatar-se” na vaga e em “Acessar curso” no curso. A URL e o número de abas ficaram iguais em cada caso. | IF-10 com URL oficial e vaga aberta verificada. |
-| Favoritos | Salvar, abrir Salvos e remover o item funcionou na sessão. Salvar novamente e recarregar esvaziou a lista. | IF-12 com persistência para inclusão e remoção. |
-| Perfil, recomendação e horas | O protótipo exibe um avatar informativo. A navegação ainda precisa dos fluxos de perfil, recomendações, projetos e horas. A análise das páginas oficiais registra apenas a referência para o ensaio integrado. | IF-05, IF-06, IF-07, IF-09 e IF-11. |
-| Teclado | Dois toques em Tab focaram Início e Vagas, nessa ordem. Enter abriu Vagas. A busca e os detalhes foram conferidos com o Playwright em seguida. | Samuel e Bryan percorrem por teclado todos os controles do fluxo integrado. |
-| Tela estreita | Em 390 × 844, busca e detalhes do curso foram acessados com o Playwright. Nos detalhes, a largura do documento ficou em 536 px para uma janela de 390 px. | Samuel corrige o transbordamento e Bryan repete os passos com a mesma janela. |
-| Lint e build | `npm run lint` e `npm run build` terminaram com código 0 em `frontend/`. | Repetir no commit de integração com Samuel. |
+Fontes oficiais rechecadas no ensaio incluem o [anúncio da Proceconta](https://proceconta.pandape.infojobs.com.br/Detail/3408589), a [ficha do curso IFRS](https://moodle.ifrs.edu.br/course/info.php?id=10534), os [editais do câmpus](https://www.sapucaia.ifsul.edu.br/editaisedocumentos) e os [regulamentos de horas por matriz](../produto/HORAS-COMPLEMENTARES.md).
 
-O resultado integrado da IF-13 fica aberto até uma segunda pessoa rodar a entrega técnica da IF-08 e Bryan e Samuel repetirem o roteiro acima com o catálogo real e as entregas IF-09 a IF-12. Registrar o commit, a data, a vaga usada e o resultado de cada passo no próximo ensaio.
+Para repetir, use o [README](../../README.md#testar) e o [Playwright CLI](../../SKILLS.MD#playwright-cli). No pitch, mostre primeiro a indicação da Proceconta e o curso do IFRS. Depois mostre a recarga de Salvos e a consulta da matriz 669. Use as evidências versionadas da análise e da automação já executada.
 
 ## Pitch
 
-> Um estudante de TDS pode encontrar duas vagas com o mesmo título e descobrir que só uma aceita curso técnico. E depois de encontrar a vaga certa, ainda precisa entender como se preparar. O IFstart reúne essas informações. O aluno informa suas habilidades, o que quer aprender e a modalidade que prefere. A plataforma interpreta os requisitos da vaga, explica por que ela aparece e indica onde desenvolver uma habilidade que falta. No nosso exemplo de suporte em TI, a lacuna é redes de computadores, e a indicação leva a um curso do IFRS. O estudante pode abrir a fonte oficial, salvar a oportunidade e consultar a referência de atividades complementares do seu curso.
+> Um estudante de TDS pode encontrar duas vagas com o mesmo título e descobrir que só uma aceita curso técnico. E depois de encontrar a vaga certa, ainda precisa entender como se preparar. O ImPulsa reúne essas informações. O aluno informa suas habilidades, o que quer aprender e a modalidade que prefere. A plataforma interpreta os requisitos da vaga, explica por que ela aparece e indica onde desenvolver uma habilidade que falta. No nosso exemplo de suporte em TI, a lacuna é redes de computadores, e a indicação leva a um curso do IFRS. O estudante pode abrir a fonte oficial, salvar a oportunidade e consultar a referência de atividades complementares do seu curso.
 
 Esse texto descreve o roteiro integrado. Enquanto a equipe estiver mostrando o protótipo, apresente a busca, os filtros e os detalhes como funções já ensaiadas e descreva a recomendação, a automação e a persistência no futuro.

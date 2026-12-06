@@ -16,11 +16,11 @@ export function contarSequencia(registro, hoje = diaBrasilia()) {
   return registro.total
 }
 
-export function registrarAbertura() {
+export function registrarAbertura(chave) {
   const dia = diaBrasilia()
-  const anterior = lerRegistro('ifstart.atividade', null)
+  const anterior = lerRegistro(chave, null)
   if (anterior?.dia === dia) return anterior
   const registro = { dia, total: contarSequencia(anterior, dia) + 1 }
-  localStorage.setItem('ifstart.atividade', JSON.stringify(registro))
+  localStorage.setItem(chave, JSON.stringify(registro))
   return registro
 }

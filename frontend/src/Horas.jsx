@@ -12,16 +12,20 @@ const regras = linhas.map((linha) =>
   Object.fromEntries(campos(linha).map((valor, i) => [colunas[i], valor])))
 
 export default function Horas() {
-  const [matriz, setMatriz] = useState('669')
+  const [matriz, setMatriz] = useState('')
   return <>
     <h1>Horas complementares</h1>
     <p>Escolha a matriz que consta no seu histórico de TDS.</p>
     <label className="filtro">Matriz curricular
       <select value={matriz} onChange={(e) => setMatriz(e.target.value)}>
+        <option value="">Selecione a matriz</option>
         <option value="669">669 · 2026/1 · 210 h</option>
         <option value="254">254 · 2022/1 · 300 h</option>
       </select>
     </label>
+    <p>Em caso de transferência, reingresso ou mudança de matriz, confirme o vínculo e o aproveitamento de horas já validadas com a coordenação.</p>
+    {matriz === '669' && <p>210 h no total, com 150 h de formação básica e 60 h de formação técnica.</p>}
+    {matriz === '254' && <p>300 h no total. A aplicação dos cômputos e limites publicados está a confirmar com a coordenação.</p>}
     {regras.filter((r) => r.matriz === matriz).map((r) =>
       <details className="regra" key={r.id}>
         <summary>{r.atividade} · Formação {r.formacao}</summary>

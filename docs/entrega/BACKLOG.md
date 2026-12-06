@@ -4,14 +4,14 @@
 
 O [caderno da entrega técnica](ENTREGA-TECNICA.md) reúne o recorte, as perguntas de pesquisa, as evidências por requisito e os repasses para Bryan. O [roteiro da demonstração](DEMONSTRACAO.md) registra o ensaio do protótipo e os casos que precisam rodar no fluxo integrado.
 
-O protótipo de partida, no commit `1395d01`, já tem busca, filtros e telas de detalhes. O [catálogo](frontend/src/data.js) usa exemplos, os botões de candidatura e acesso estão sem destino e os favoritos se perdem ao recarregar. Projetos e horas complementares ainda precisam de um espaço na [interface](frontend/src/App.jsx). Veja também o [contexto do projeto](CONTEXTO.MD).
+A entrega usa React e Vite, Supabase e o catálogo limpo da IF-03. O aluno consulta oportunidades reais e exemplos marcados, usa o perfil para receber recomendações, abre as fontes, guarda favoritos na própria conta do navegador e consulta as horas por matriz. [Contexto do projeto](../../CONTEXTO.MD) · [Roteiro e evidências](DEMONSTRACAO.md#ensaio-no-navegador)
 
 ## Requisitos e pontos a confirmar
 
 - **Desafio.** O material *CBL-DESAFIO-FINAL*, nas páginas 16 e 17, pede IA aplicada a um problema real, limpeza de dados reais, análise exploratória e automação. O pacote inclui o projeto funcional, as *Guiding Questions*, as respostas e a origem dos dados. Os [critérios da entrega final](ENTREGA-TECNICA.md#critérios-da-entrega-final) registram a evidência e a verificação de cada parte.
-- **Uso de IA acordado.** Interpretar requisitos das vagas, verificar elegibilidade por curso e recomendar oportunidades conforme habilidades autodeclaradas, interesses e modalidade preferida. Quando faltar uma ou duas habilidades, indicar capacitação relacionada. Ver os casos de validação no [contexto](CONTEXTO.MD).
+- **Uso de IA acordado.** Interpretar requisitos das vagas, verificar elegibilidade por curso e recomendar oportunidades conforme habilidades autodeclaradas, interesses e modalidade preferida. Quando faltar uma ou duas habilidades, indicar capacitação relacionada. Ver os casos de validação no [contexto](../../CONTEXTO.MD).
 - **Automação.** Uma automação funcional do IFstart no n8n, com entrada e resultado verificáveis, atende ao critério. A IF-06 e a IF-14 acompanham a integração das fontes. A curadoria de projetos de ensino fica com Bryan.
-- **Horas complementares.** Exibir a matriz do vínculo acadêmico, a regra e a fonte oficial. A matriz 254 registra 300 h. A matriz 669 registra 210 h, com 150 h de formação básica e 60 h de formação técnica. A entrega usa os documentos disponíveis e identifica as dúvidas como “a confirmar com a coordenação”. [Referências por matriz](HORAS-COMPLEMENTARES.md)
+- **Horas complementares.** Exibir a matriz do vínculo acadêmico, a regra e a fonte oficial. A matriz 254 registra 300 h. A matriz 669 registra 210 h, com 150 h de formação básica e 60 h de formação técnica. A entrega usa os documentos disponíveis e identifica as dúvidas como “a confirmar com a coordenação”. [Referências por matriz](../produto/HORAS-COMPLEMENTARES.md)
 
 ## Perguntas em aberto para a equipe
 
@@ -46,15 +46,15 @@ A IF-15 (streak), a calculadora de horas, a pontuação por certificados e o des
 
 ## Ordem e trabalho em paralelo
 
-### Situação em 04/12/2026 e próximo repasse
+### Situação em 06/12/2026
 
-| Pessoa | Estado atual | Próximo resultado verificável |
+| Pessoa | Resultado comprovado | Próximo repasse |
 | --- | --- | --- |
-| Mohamad | IF-14 e IF-06 em andamento. | Conferir a automação sobre a amostra e incluir sua evidência no pacote. Na integração das fontes, registrar respostas de teste, confirmar a leitura da planilha, verificar IDs únicos e retirada de encerrados. |
-| Samuel | Está construindo o fluxo do usuário no frontend. IF-09 a IF-12 compõem o percurso. | Demonstrar com a [saída da IF-05](analise/resultado-recomendacoes.json) como o estudante preenche o perfil, entende a lacuna, abre a capacitação e a fonte, salva a vaga e a reencontra após recarregar. Na consulta de horas, mostrar a matriz, a regra e a fonte. |
-| Nick | A reprodução independente da IF-08 foi validada. A saída limpa da IF-03 segue em aberto. | Entregar o catálogo com IDs estáveis e trechos de origem. Registrar as contagens antes e depois da limpeza e repassar o arquivo a Bryan e o esquema a Mohamad e Samuel. |
-| Bryan | IF-01 documentada. IF-04 e IF-05 reproduzidas. Curadoria compartilhada com Mohamad e consulta de horas enviada à coordenação. | Reexecutar análise e recomendação sobre o catálogo da IF-03, conferir fontes e situações das ofertas, reunir as evidências do pacote, ensaiar com Samuel e preparar o envio até 07/12 às 23h59. Incorporar retorno da coordenação quando chegar. |
-| Manuela | IF-02, IF-04 e IF-07 foram transferidas para Bryan. | A equipe ainda precisa definir uma nova atribuição, caso Manuela assuma outra frente. |
+| Mohamad | O workflow de resumo já tem uma execução versionada sobre os 8 registros. | Concluir IF-06 e IF-14, com fontes, leitura da planilha, atualização e execução integrada. [Contrato de dados](../dados/ENTREGA-DADOS.md#repasse-ao-n8n-e-ao-frontend) |
+| Samuel | IF-09 a IF-12 e IF-15 validadas no fluxo integrado em janela estreita. | Refinar o design do percurso com Bryan. [Ensaio](DEMONSTRACAO.md#ensaio-no-navegador) |
+| Nick | IF-03 integrada. A amostra e o catálogo têm os mesmos 8 IDs, sem duplicatas. | Usar o esquema limpo como referência para a integração das fontes. [IF-03](../dados/IF-03-LIMPEZA.md) |
+| Bryan | IF-01, IF-04, IF-05, IF-07, IF-08 e IF-13 documentadas e verificadas. A amostra e a planilha da IF-02 estão prontas. | A confirmação de leitura pelo n8n segue na frente do Mohamad. Revisar regras institucionais quando houver resposta da coordenação. |
+| Manuela | IF-02, IF-04 e IF-07 foram transferidas para Bryan. | A equipe define nova atribuição se houver outra frente. |
 
 ### Integração dos resultados
 
@@ -71,20 +71,26 @@ Cada responsável pode iniciar e verificar sua tarefa com a entrada indicada na 
 
 Bryan assumiu IF-02, IF-04 e IF-07 de Manuela e IF-05 de Nick. A carga registra o esforço relativo original dos itens assumidos.
 
-## Aceites da entrega de Bryan
+## Aceites verificados
 
-| ID | Estado | Evidência e pendência |
+| ID | Estado | Evidência e trabalho restante |
 | --- | --- | --- |
-| IF-01 | Concluída | Prazo e escopo final acordados com Bryan. O [caderno da entrega](ENTREGA-TECNICA.md#critérios-da-entrega-final) registra problema, público, percurso, responsáveis e verificação por critério. |
-| IF-02 | Aberta, aguarda confirmação de leitura | [Aba de curadoria](https://docs.google.com/spreadsheets/d/17ihSCTsxcyty-q7vZ8G1C1tD9e09vDETVj8Ep3dpitA/edit#gid=0) conferida com o [CSV versionado](dados/projetos-ensino.csv). Em 04/12/2026, Mohamad solicitou acesso e recebeu permissão de leitor. A notificação pediu a confirmação da abertura da aba e da leitura pelo n8n. |
-| IF-04 | Reproduzida na amostra | Em 04/12/2026, rodou localmente com Python 3.14.7. Os 8 registros únicos, sem duplicatas, geraram a mesma [saída exploratória](analise/resultado-exploratorio.json) byte a byte. A repetição com o catálogo da IF-03 segue no ensaio de integração. |
-| IF-05 | Reproduzida na amostra | Em 04/12/2026, a [recomendação](analise/resultado-recomendacoes.json) e a [validação](analise/validacao.json) rodaram localmente com Python 3.14.7 e coincidiram byte a byte com as saídas versionadas. Foram 12 verificações, sem divergências na saída final. O repasse para integração segue nas IF-06 e IF-09. |
-| IF-07 | Referência documental disponível | Usar as [regras por matriz](HORAS-COMPLEMENTARES.md) na entrega. A consulta sobre matriz 254, transição e casos omissos fica aberta para revisão após retorno da coordenação. |
-| IF-08 | Reprodução e automação verificadas | O retorno em Python 3.14.6 confirmou a amostra. O [n8n processou os 8 registros](automacao/resumo-amostra.execucao.json). Bryan reúne as evidências do pacote final e a integração das fontes segue nas IF-06 e IF-14. |
+| IF-01 | Concluída | [Escopo, perguntas de pesquisa e critérios](ENTREGA-TECNICA.md#critérios-da-entrega-final). |
+| IF-02 | Amostra e curadoria prontas | [Planilha e CSV](../dados/ENTREGA-DADOS.md#if-02--amostra-e-curadoria) conferidos. Confirmação de leitura segue na IF-06 de Mohamad. |
+| IF-03 | Concluída | [Catálogo limpo](../../dados/catalogo-if03.json), com 8 IDs preservados e 8 testes de limpeza. |
+| IF-04 | Concluída | [Exploração antes e depois](../../analise/resultado-exploratorio.json), com 8 publicações únicas em cada entrada. |
+| IF-05 | Concluída | [Análise e recomendações](../../analise/resultado-recomendacoes.json), [12 verificações sem divergências](../../analise/validacao.json) e caso do Samuel no navegador. |
+| IF-06 e IF-14 | Em andamento com Mohamad | [Execução da automação existente](../../automacao/resumo-amostra.execucao.json). Falta integrar as fontes e a curadoria na rotina. |
+| IF-07 e IF-11 | Entregues com ressalvas documentadas | [Regras das matrizes 254 e 669](../produto/HORAS-COMPLEMENTARES.md) e consulta no frontend. Cômputos da 254 e transições seguem em confirmação. |
+| IF-08 | Pacote disponível | [README](../../README.md#gerar-e-verificar-os-dados), evidências e roteiro de instalação e reprodução. A execução independente anterior está registrada abaixo. |
+| IF-09 a IF-10 | Concluídas | Perfil, catálogo, recomendação, status e ações oficiais. A ficha histórica explica a falha do AVA e oferece os editais como referência. [Ensaio](DEMONSTRACAO.md#ensaio-no-navegador) |
+| IF-12 | Concluída | Salvar e remover persistem após recarga e ficam separados por conta no navegador. [Ensaio](DEMONSTRACAO.md#ensaio-no-navegador) |
+| IF-13 | Ensaio técnico concluído | Fluxo integrado verificado com Playwright. O roteiro pode ser repetido no pitch. [Demonstração](DEMONSTRACAO.md) |
+| IF-15 | Implementada | Uma abertura oficial por dia em Brasília, com contagem separada por conta no navegador. |
 
 ### Registro de reprodução da IF-08
 
-Pré-teste de Bryan em 04/12/2026, com Python 3.14.7 no Windows e checkout limpo do [commit bcf1a47](https://github.com/gimenezb4tze/Desafio_final_IA/commit/bcf1a473d68d04c5901b5285fdc9e05b50f4a92f). Os três comandos foram executados na raiz, conforme as [instruções da entrega de dados](ENTREGA-DADOS.md).
+Pré-teste de Bryan em 04/12/2026, com Python 3.14.7 no Windows e checkout limpo do [commit bcf1a47](https://github.com/gimenezb4tze/Desafio_final_IA/commit/bcf1a473d68d04c5901b5285fdc9e05b50f4a92f). Os três comandos foram executados na raiz, conforme as [instruções da entrega de dados](../dados/ENTREGA-DADOS.md).
 
 ```powershell
 python -B analise/explorar.py --saida analise/resultado-exploratorio.json

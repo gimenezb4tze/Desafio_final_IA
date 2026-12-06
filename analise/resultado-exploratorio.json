@@ -1,7 +1,74 @@
 {
   "consulta_em": "2026-12-04",
-  "estado": "preliminar_aguarda_if03",
+  "estado": "com_if03",
   "amostra_bruta": {
+    "n_entrada": 8,
+    "n_publicacoes_unicas": 8,
+    "n_vagas": 4,
+    "n_vagas_com_revisao_humana": 4,
+    "vagas_sem_revisao": [],
+    "por_fonte": {
+      "Pandapé do recrutador": 2,
+      "Gupy do recrutador": 2,
+      "Moodle IFRS": 2,
+      "Relação de projetos de ensino do IFSul (2022)": 2
+    },
+    "por_tipo": {
+      "vaga": 4,
+      "curso": 2,
+      "projeto_ensino": 2
+    },
+    "por_status": {
+      "aberto": 4,
+      "encerrado": 2,
+      "historico": 2
+    },
+    "duplicatas_excluidas": [],
+    "titulos_iguais": {
+      "Estágio em TI": 2
+    },
+    "campos_ausentes": {
+      "id": 0,
+      "tipo": 0,
+      "titulo": 0,
+      "instituicao": 0,
+      "fonte": 0,
+      "url_oficial": 0,
+      "consultado_em": 0,
+      "prazo": 8,
+      "status": 0,
+      "cidade": 3,
+      "modalidade": 3,
+      "publico": 0
+    },
+    "escolaridade_revisada": {
+      "tecnico_aceito": 2,
+      "graduacao_obrigatoria": 1,
+      "ambigua": 1
+    },
+    "habilidades_obrigatorias_revisadas": {
+      "manutenção de computadores": 1,
+      "redes": 2,
+      "pacote Office": 1,
+      "informática básica": 1,
+      "sistemas operacionais": 1,
+      "ferramentas de produtividade": 1
+    },
+    "habilidades_desejaveis_revisadas": {
+      "Windows": 1,
+      "infraestrutura de TI": 1,
+      "suporte remoto": 1,
+      "backup em nuvem": 1,
+      "virtualização de desktops": 1,
+      "Kanban": 1,
+      "ITIL": 1,
+      "service desk": 1,
+      "gestão de incidentes/requisições/problemas": 1,
+      "Active Directory": 1,
+      "Microsoft 365": 1
+    }
+  },
+  "catalogo_if03": {
     "n_entrada": 8,
     "n_publicacoes_unicas": 8,
     "n_vagas": 4,

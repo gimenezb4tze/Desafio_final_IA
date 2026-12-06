@@ -5,17 +5,17 @@ O ImPulsa é a plataforma web do Desafio Final de IA e Dados para estudantes do 
 ## Estado atual
 
 - Após o login, a interface oferece Início, Vagas, Programas, Cursos, Mundi, Salvos, Horas complementares e Perfil.
-- O catálogo exibido usa a amostra versionada e os itens reunidos em `frontend/src/data.js`. Os detalhes exibem o link oficial quando disponível.
-- O Supabase autentica a conta e guarda as habilidades, os interesses e a modalidade do perfil. Favoritos e sequência de dias são armazenados no navegador. Os dados de perfil gravados pelas versões anteriores no navegador não têm vínculo com uma conta.
+- O catálogo exibido usa o catálogo limpo da IF-03 e os itens complementares reunidos em `frontend/src/data.js`. Os detalhes exibem o link oficial quando disponível.
+- O Supabase autentica a conta e guarda as habilidades, os interesses e a modalidade do perfil. Favoritos e sequência de dias são armazenados no navegador por conta. Os dados de perfil gravados pelas versões anteriores no navegador não têm vínculo com uma conta.
 - O [README](README.md#rodar-no-windows) descreve como configurar o Supabase e rodar o frontend em React com Vite.
 
 ## Escopo discutido pela equipe
 
-- **Oportunidades.** Reunir vagas, cursos, programas e projetos relevantes. O n8n consulta APIs e catálogos automatizáveis para vagas, cursos e outras oportunidades externas. A planilha compartilhada recebe os projetos de ensino do IFSul cadastrados e aprovados pela curadoria. Cada item mantém o link oficial. As fontes candidatas e a distribuição da equipe estão no [backlog](BACKLOG.md).
+- **Oportunidades.** Reunir vagas, cursos, programas e projetos relevantes. O n8n consulta APIs e catálogos automatizáveis para vagas, cursos e outras oportunidades externas. A planilha compartilhada recebe os projetos de ensino do IFSul cadastrados e aprovados pela curadoria. Cada item mantém o link oficial. As fontes candidatas e a distribuição da equipe estão no [backlog](docs/entrega/BACKLOG.md).
 - **Horas complementares.** Criar uma aba com tipos de atividade, carga aproveitável, limites e referência oficial do curso. Um cálculo de estimativa poderá ser adicionado conforme a equipe confirmar as regras aplicáveis.
 - **Perfil e recomendações.** O aluno informa habilidades técnicas, áreas de interesse e modalidade de trabalho preferida. A IA interpreta a escolaridade e as habilidades exigidas ou desejáveis no anúncio. Uma vaga que exige graduação pertence ao público de ensino superior. Para um aluno elegível com uma ou duas habilidades ainda ausentes do perfil, mostrar a oportunidade, explicar a correspondência e indicar um curso ou projeto de ensino relacionado. A primeira entrega atende exclusivamente estudantes de TDS.
 - **IA e dados.** A entrega técnica exige IA aplicada, tratamento de dados reais, análise exploratória e automação. O grupo priorizou um fluxo no n8n que processe oportunidades e alimente a recomendação. As fontes e o modo de acesso estão em pesquisa.
-- **Horas.** O TDS de Sapucaia do Sul tem matriz 254 (2022/1, 300 h) e matriz 669 (2026/1, 210 h). A interface deve identificar o vínculo do estudante e consultar a [referência por matriz](HORAS-COMPLEMENTARES.md), que registra a fonte e as regras a confirmar.
+- **Horas.** O TDS de Sapucaia do Sul tem matriz 254 (2022/1, 300 h) e matriz 669 (2026/1, 210 h). A interface deve identificar o vínculo do estudante e consultar a [referência por matriz](docs/produto/HORAS-COMPLEMENTARES.md), que registra a fonte e as regras a confirmar.
 - **Engajamento.** Abrir pelo ImPulsa o link oficial de uma vaga, curso ou projeto conta uma vez por dia, no horário de Brasília. Pontuar certificados e horas complementares fica para depois da definição de validação e tratamento de duplicatas. Destacar visualmente habilidades reforçadas por atividades, como Docker após cursos e projetos, também é uma evolução futura.
 
 ## Como validar a ideia com estudantes
@@ -35,6 +35,10 @@ CONTEXTO.MD              Público, proposta e estado do protótipo
 SKILLS.MD                Catálogo das skills e recursos do Codex
 .agents/skills/          Skills compartilhadas com a equipe
 .codex/agents/           Perfis de revisão para o Codex
+dados/                  Catálogo, amostra e tabelas de referência
+analise/                Limpeza, exploração, modelo local e validação
+automacao/              Workflow e evidência do n8n
+docs/                   Documentação de produto, dados e entrega
 frontend/
   package.json           Scripts e dependências do frontend
   package-lock.json      Versões usadas por npm ci
@@ -44,7 +48,7 @@ frontend/
   src/
     main.jsx             Entrada da aplicação
     App.jsx              Navegação, busca, listas, detalhes e favoritos
-    data.js              Catálogo de vagas, programas e cursos de exemplo
+    data.js              Adaptação do catálogo da IF-03 e itens complementares
     App.css              Estilos da interface
     index.css            Estilos globais
     assets/              Imagens e fontes da interface

@@ -163,7 +163,7 @@ def gerar(registros, perfis, dia):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--catalogo", type=Path, default=RAIZ / "dados/amostra-bruta.json")
+    parser.add_argument("--catalogo", type=Path, default=RAIZ / "dados/catalogo-if03.json")
     parser.add_argument("--perfis", type=Path, default=RAIZ / "dados/perfis-tds.json")
     parser.add_argument("--data", type=date.fromisoformat, required=True)
     parser.add_argument("--saida", type=Path)

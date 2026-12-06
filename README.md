@@ -1,10 +1,10 @@
 # ImPulsa
 
-O ImPulsa reúne vagas, cursos, programas e projetos para estudantes do Técnico em Desenvolvimento de Sistemas do IFSul. O frontend usa React e Vite. O Supabase faz o login e guarda o perfil usado nas recomendações.
+O ImPulsa reúne vagas, cursos, programas e projetos para estudantes do Técnico em Desenvolvimento de Sistemas do IFSul. O frontend usa React e Vite. O Supabase é o backend de autenticação e perfis. Scripts Python geram o catálogo limpo, a exploração e a leitura dos anúncios. O React usa esse catálogo e a interpretação da IA para recalcular a indicação quando o aluno edita o perfil.
 
 ## Rodar no Windows
 
-Use Git, Node.js 24 LTS e uma conta de teste do Supabase do projeto.
+Use Git, Node.js 24 LTS e uma conta de teste já confirmada no Supabase do projeto. A etapa de dados usa Python 3.10 ou posterior e a biblioteca padrão.
 
 ```powershell
 git clone https://github.com/gimenezb4tze/Desafio_final_IA.git
@@ -32,12 +32,29 @@ Abra a URL `Local` impressa no terminal. A porta padrão é `http://localhost:51
 
 Em um projeto novo ou sem a tabela `public.perfis`, execute o [esquema SQL](frontend/src/supabase/esquema.sql) no **SQL Editor**. Em um projeto já usado pela equipe, compare o esquema, os privilégios e as políticas da tabela antes de aplicar somente os ajustes necessários. O aplicativo usa autenticação por e-mail e senha. O ID do perfil corresponde a `auth.users.id`, e a política da tabela restringe o acesso ao dono autenticado.
 
+## Gerar e verificar os dados
+
+Na raiz do repositório, rode os comandos abaixo para reproduzir a entrega de 6 de dezembro de 2026. A limpeza parte da amostra bruta e preserva os IDs das publicações. Para publicar uma nova versão, confira as fontes, atualize a entrada e informe a data da nova consulta em `--data`. O Vite incorpora o catálogo e a saída das interpretações no próximo build.
+
+```powershell
+python -B analise/limpar.py
+python -B analise/testar_limpeza.py
+python -B analise/explorar.py --catalogo-if03 dados/catalogo-if03.json --saida analise/resultado-exploratorio.json
+python -B analise/recomendar.py --data 2026-12-06 --saida analise/resultado-recomendacoes.json
+python -B analise/validar.py --saida analise/validacao.json
+git diff -- dados/catalogo-if03.json analise/limpeza-relatorio.json analise/resultado-exploratorio.json analise/resultado-recomendacoes.json analise/validacao.json
+```
+
+Na reprodução da entrega, o diff acima deve vir vazio. O catálogo tem 8 publicações únicas e a validação roda 12 verificações. [Esquema do catálogo e regras de limpeza](docs/dados/IF-03-LIMPEZA.md) · [Contrato da saída de IA](docs/dados/ENTREGA-DADOS.md#repasse-ao-n8n-e-ao-frontend)
+
 ## Testar
 
 1. Entre com uma conta de teste já confirmada e abra **Perfil**.
 2. Edite as habilidades, os interesses e a modalidade. Salve e confira a confirmação.
 3. Recarregue a página e confira os valores. Clique em **Sair** e verifique se o login volta.
-4. Entre com outra conta de teste no mesmo navegador. Confira que ela carrega o próprio perfil. Para validar o banco, use sessões autenticadas das duas contas e confirme que cada uma pode ler e atualizar a própria linha, enquanto leituras e atualizações da linha da outra não retornam linhas. Use a chave pública nesses testes.
+4. Entre com outra conta de teste no mesmo navegador. Confira que ela carrega o próprio perfil, a própria lista de Salvos e sua sequência de dias. Para validar o banco, use sessões autenticadas das duas contas e confirme que cada uma pode ler e atualizar a própria linha, enquanto leituras e atualizações da linha da outra não retornam linhas. Use a chave pública nesses testes.
+
+O perfil acompanha a conta entre dispositivos pelo Supabase. Salvos e sequência pertencem à conta no navegador que registrou as ações. Registros antigos sem vínculo com uma conta continuam no armazenamento original do navegador, fora das listas das contas atuais, pois o aplicativo não tem como identificar o proprietário. Os IDs de publicações foram preservados na mudança de catálogo.
 
 Rode as verificações abaixo em `frontend/`:
 
@@ -48,9 +65,11 @@ npm.cmd run build
 
 ## Documentação da equipe
 
+- [Dados, fontes e contrato de integração](docs/dados/ENTREGA-DADOS.md)
+- [Regras de horas por matriz](docs/produto/HORAS-COMPLEMENTARES.md)
 - [Contexto, decisões e fluxo do estudante](CONTEXTO.MD)
-- [Backlog e frentes de trabalho](BACKLOG.md)
-- [Escopo, requisitos e evidências da entrega](ENTREGA-TECNICA.md)
-- [Roteiro de demonstração](DEMONSTRACAO.md)
+- [Backlog e frentes de trabalho](docs/entrega/BACKLOG.md)
+- [Escopo, requisitos e evidências da entrega](docs/entrega/ENTREGA-TECNICA.md)
+- [Roteiro de demonstração](docs/entrega/DEMONSTRACAO.md)
 - [Instruções de desenvolvimento](AGENTS.md)
 - [Skills e roteiro de teste no navegador](SKILLS.MD#playwright-cli)
