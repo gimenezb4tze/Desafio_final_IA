@@ -1,0 +1,388 @@
+{
+  "id": "ifstartIngestao01",
+  "name": "ImPulsa · Ingestão de oportunidades (IF-06)",
+  "nodes": [
+    {
+      "id": "2c8c83bb-4e1e-5013-8f00-bbe6a492ba3a",
+      "name": "Agendamento diário (6h)",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "triggerAtHour": 6
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "286ff048-1565-5bb8-8fb0-befa9baece98",
+      "name": "Execução manual",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        220
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "dafbd9b7-ea8e-553f-b523-430d7cc5ad10",
+      "name": "Buscas Jooble",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        -200
+      ],
+      "parameters": {
+        "jsCode": "// Buscas enviadas à Jooble a cada execução (uma requisição por item, 1 s entre elas).\n// Buscar por cidade rende mais do que pelo estado (ver docs/dados/IF-14-FONTES.md).\nconst buscas = [\n  { keywords: 'estágio informática', location: 'Sapucaia do Sul, RS' },\n  { keywords: 'suporte técnico', location: 'Sapucaia do Sul, RS' },\n  { keywords: 'técnico em informática', location: 'Porto Alegre, RS' },\n  { keywords: 'estágio desenvolvimento de sistemas', location: 'Porto Alegre, RS' },\n  { keywords: 'desenvolvedor júnior', location: 'Canoas, RS' },\n];\nreturn buscas.map(b => ({ json: { ...b, radius: '40', page: '1' } }));\n"
+      }
+    },
+    {
+      "id": "fb9a7a5f-0547-59f5-aca0-636466740e25",
+      "name": "Jooble API",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        -200
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "=https://br.jooble.org/api/{{ $env.JOOBLE_API_KEY }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ keywords: $json.keywords, location: $json.location, radius: $json.radius, page: $json.page }) }}",
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 1000
+            }
+          }
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "3712a42e-5e72-5e80-86cf-f69eb3d42fd5",
+      "name": "Normalizar vagas",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        700,
+        -200
+      ],
+      "parameters": {
+        "jsCode": "// Converte as respostas da Jooble para o esquema da amostra (IF-03) e mantém só vagas de TI.\n// A escolaridade e as habilidades ficam para a IA (serviço `ia`), que lê os `trechos`.\nconst hoje = new Date().toLocaleDateString('sv-SE', { timeZone: 'America/Sao_Paulo' });\nconst semAcento = s => (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();\nconst limparHtml = s => (s || '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ')\n  .replace(/&amp;/g, '&').replace(/\\s+/g, ' ').trim();\n\n// A busca da Jooble devolve vagas de outras áreas: o título precisa citar TI.\nconst TI = /(desenvolv|programa|software|sistemas?\\b|full ?stack|back ?end|front ?end|dados|\\bti\\b|informatica|suporte|help ?desk|service desk|infraestrutura|redes|\\bqa\\b|web|mobile|devops|testes)/;\nconst FORA_TI = /(infantil|pedagog|vendedor|vendas|promotor|instalador|incendio|seguranca|organizacional|juridic|advog|confeit|negocios|cnc|torno|operador de sistemas|academico)/;\n\nconst INTERESSES = [\n  ['suporte', /(suporte|help ?desk|service desk|atendimento tecnico|tecnico de informatica|tecnico em informatica)/],\n  ['infraestrutura', /(infraestrutura|redes|servidor|cabeamento)/],\n  ['desenvolvimento', /(desenvolv|programa|software|full ?stack|back ?end|front ?end|web|mobile)/],\n  ['dados', /(dados|\\bbi\\b|power bi|analytics|sql)/],\n];\nconst modalidade = t => /(home ?office|remot|teletrabalho)/.test(t) ? 'remoto'\n  : /hibrid/.test(t) ? 'híbrido' : /presencial/.test(t) ? 'presencial' : null;\n\n// Divide o trecho do anúncio em frases numeradas, como os `trechos` da amostra.\nconst emTrechos = texto => {\n  const frases = texto.replace(/\\.{3}|…/g, '. ').split(/(?<=[.;!?])\\s+|\\s+\\*\\s+/)\n    .map(f => f.trim()).filter(f => f.length >= 12).slice(0, 8);\n  return Object.fromEntries(frases.map((f, i) => [String(i + 1), f]));\n};\n\nconst saida = [];\nlet recebidas = 0, foraDeTi = 0, buscasComErro = 0;\nfor (const item of $input.all()) {\n  const jobs = item.json.jobs;\n  if (!Array.isArray(jobs)) { buscasComErro++; continue; }\n  for (const job of jobs) {\n    recebidas++;\n    const titulo = semAcento(job.title);\n    if (!TI.test(titulo) || FORA_TI.test(titulo)) { foraDeTi++; continue; }\n    const trecho = limparHtml(job.snippet);\n    const tudo = `${titulo} ${semAcento(trecho)}`;\n    // O ID exato vem do link (/desc/<id>): no campo numérico ele já chega arredondado.\n    const idJooble = ((job.link || '').match(/\\/desc\\/(-?\\d+)/) || [])[1] || String(job.id);\n    saida.push({ json: {\n      id: `vaga-jooble-${idJooble.replace(/^-/, 'n')}`,\n      tipo: 'vaga',\n      titulo: (job.title || '').trim(),\n      instituicao: (job.company || '').trim() || null,\n      fonte: 'Jooble',\n      localizador_fonte: `Jooble ${idJooble} · anúncio de ${job.source || 'recrutador não informado'}`,\n      url_oficial: job.link,\n      consultado_em: hoje,\n      prazo: null,\n      status: 'aberto',\n      evidencia_status: 'Anúncio devolvido pela API da Jooble na data da consulta. A fonte não informa prazo.',\n      cidade: (job.location || '').replace(/,\\s*([A-Z]{2})$/, '/$1') || null,\n      modalidade: modalidade(tudo),\n      interesses: INTERESSES.filter(([, re]) => re.test(tudo)).map(([nome]) => nome),\n      publico: null,\n      trechos: emTrechos(trecho),\n      publicado_em: job.updated ? job.updated.slice(0, 10) : null,\n      contrato: job.type || null,\n    }});\n  }\n}\nconst resumo = `Jooble: ${recebidas} recebidas, ${foraDeTi} fora de TI, ${buscasComErro} buscas com erro`;\nreturn saida.length ? saida.map((s, i) => (i ? s : { json: { ...s.json, _resumo: resumo } }))\n  : [{ json: { _aviso: resumo } }];\n"
+      }
+    },
+    {
+      "id": "978d5827-d293-5dad-87f2-695ecd9243fa",
+      "name": "Microsoft Learn API",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        20
+      ],
+      "parameters": {
+        "url": "https://learn.microsoft.com/api/catalog/?locale=pt-br",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "2ba467ac-60dd-50c6-9e47-9585f14a1164",
+      "name": "Normalizar cursos",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        700,
+        20
+      ],
+      "parameters": {
+        "jsCode": "// Seleciona módulos e trilhas gratuitos do Microsoft Learn (pt-br, iniciante) ligados ao TDS\n// e converte para o esquema da amostra (IF-03).\n// `ementa_por_habilidade` só recebe uma habilidade do vocabulário da IA quando o título ou o\n// resumo do módulo a cita textualmente. É isso que permite indicá-lo como capacitação.\nconst fs = require('fs');\nconst REPO = $env.IFSTART_REPO || '/repo';\nconst LIMITE = 100;\nconst hoje = new Date().toLocaleDateString('sv-SE', { timeZone: 'America/Sao_Paulo' });\n\nconst cat = $input.first().json;\nif (!Array.isArray(cat.modules)) {\n  return [{ json: { _aviso: 'Microsoft Learn não respondeu com o catálogo' } }];\n}\nconst semAcento = s => (s || '').normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase()\n  .split(/\\s+/).join(' ');\nconst escapar = t => t.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$&');\n\n// Vocabulário de habilidades da IA (analise/treino-ia.json), com os mesmos apelidos.\nconst vocab = JSON.parse(fs.readFileSync(`${REPO}/analise/treino-ia.json`, 'utf8')).vocabulario;\nconst habilidades = Object.entries(vocab).map(([nome, apelidos]) => ({\n  nome,\n  re: new RegExp('(?<![\\\\w])(' + [nome, ...apelidos].map(semAcento).sort((a, b) => b.length - a.length)\n    .map(escapar).join('|') + ')(?![\\\\w])'),\n}));\n\nconst TDS = /(?<![a-z0-9])(python|javascript|typescript|html|css|java|c#|sql|banco de dados|git|github|web|api|programa|logica|desenvolv|react|node|\\.net|visual studio code|devops|linux|windows|redes|suporte|microsoft 365|office|active directory)/;\n\nconst frases = texto => (texto || '').split(/(?<=[.!?])\\s+/);\nconst ementa = item => {\n  const out = {};\n  for (const { nome, re } of habilidades) {\n    const fonte = [item.title, ...frases(item.summary)].find(f => re.test(semAcento(f)));\n    if (fonte) out[nome] = fonte.trim();\n  }\n  return out;\n};\n\nconst candidatos = [...cat.modules, ...(cat.learningPaths || [])]\n  .filter(i => i.locale === 'pt-br' && (i.levels || []).includes('beginner'))\n  .filter(i => {\n    const titulo = semAcento(i.title);\n    if (titulo.includes('copilot') && !titulo.includes('github')) return false;\n    return TDS.test(`${titulo} ${semAcento(i.summary)}`);\n  })\n  .map(i => ({ i, ementa: ementa(i) }))\n  // Primeiro os que cobrem habilidades da IA, depois os mais populares.\n  .sort((a, b) => (Object.keys(b.ementa).length > 0) - (Object.keys(a.ementa).length > 0)\n    || (b.i.popularity || 0) - (a.i.popularity || 0))\n  .slice(0, LIMITE);\n\nreturn candidatos.map(({ i, ementa }) => ({ json: {\n  id: `curso-mslearn-${i.uid.replace(/[^a-z0-9]+/gi, '-').toLowerCase()}`,\n  tipo: 'curso',\n  titulo: i.title,\n  instituicao: 'Microsoft',\n  fonte: 'Microsoft Learn',\n  localizador_fonte: i.uid,\n  url_oficial: (i.url || '').replace(/\\?WT\\.mc_id=[^&]*$/, ''),\n  consultado_em: hoje,\n  prazo: null,\n  status: 'aberto',\n  evidencia_status: 'Item gratuito e sob demanda no catálogo público do Microsoft Learn. Salvar o progresso exige conta Microsoft.',\n  modalidade: 'online',\n  publico: null,\n  gratuito: true,\n  carga_horaria: Math.max(1, Math.round((i.duration_in_minutes || 0) / 60)),\n  descricao: i.summary,\n  ementa_por_habilidade: ementa,\n  tipo_learn: i.type,\n  duracao_min: i.duration_in_minutes,\n}}));\n"
+      }
+    },
+    {
+      "id": "e672a971-baa4-5f9c-896f-325415374108",
+      "name": "Curadoria de projetos (CSV)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        240
+      ],
+      "parameters": {
+        "url": "={{ $env.PLANILHA_PROJETOS_CSV_URL || 'http://127.0.0.1:9/sem-planilha' }}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "text"
+            }
+          }
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "5d977156-917f-513b-8fcc-456fd6a5eac4",
+      "name": "Normalizar projetos",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        700,
+        240
+      ],
+      "parameters": {
+        "jsCode": "// Lê a curadoria de projetos de ensino (mesmas colunas de dados/projetos-ensino.csv).\n// Origem: PLANILHA_PROJETOS_CSV_URL, se definida; senão, a cópia de teste em\n// automacao/entrada-teste/projetos-ensino-teste.csv, com cenários marcados como TESTE.\n// Só entram projetos com status_aprovacao = aprovado. O `status` (aberto, encerrado,\n// historico) vem da planilha.\nconst fs = require('fs');\nconst REPO = $env.IFSTART_REPO || '/repo';\n\nlet csv = $input.first().json.data;\nlet origem = 'planilha publicada';\nif (typeof csv !== 'string' || !csv.includes('status_aprovacao')) {\n  csv = fs.readFileSync(`${REPO}/automacao/entrada-teste/projetos-ensino-teste.csv`, 'utf8');\n  origem = 'cópia de teste';\n}\n\nfunction lerCsv(texto) {\n  const linhas = [];\n  let campo = '', linha = [], aspas = false;\n  texto = texto.replace(/^﻿/, '');\n  for (let i = 0; i < texto.length; i++) {\n    const c = texto[i];\n    if (aspas) {\n      if (c === '\"' && texto[i + 1] === '\"') { campo += '\"'; i++; }\n      else if (c === '\"') aspas = false;\n      else campo += c;\n    } else if (c === '\"') aspas = true;\n    else if (c === ',') { linha.push(campo); campo = ''; }\n    else if (c === '\\n' || c === '\\r') {\n      if (c === '\\r' && texto[i + 1] === '\\n') i++;\n      linha.push(campo); campo = '';\n      if (linha.some(v => v.trim() !== '')) linhas.push(linha);\n      linha = [];\n    } else campo += c;\n  }\n  linha.push(campo);\n  if (linha.some(v => v.trim() !== '')) linhas.push(linha);\n  const cab = linhas.shift().map(h => h.trim());\n  return linhas.map(l => Object.fromEntries(cab.map((h, i) => [h, (l[i] || '').trim() || null])));\n}\n\nconst linhas = lerCsv(csv);\nconst aprovados = linhas.filter(p => (p.status_aprovacao || '').toLowerCase() === 'aprovado');\nconst saida = aprovados.map(p => ({ json: { ...p, fonte: p.fonte || 'Curadoria de projetos do IFSul' } }));\nconst resumo = `Projetos (${origem}): ${linhas.length} linhas, ${aprovados.length} aprovadas`;\nreturn saida.length ? saida.map((s, i) => (i ? s : { json: { ...s.json, _resumo: resumo } }))\n  : [{ json: { _aviso: `${resumo}. Nenhum projeto aprovado.` } }];\n"
+      }
+    },
+    {
+      "id": "eb9d3698-6896-5a87-aff5-c1f8dac9261b",
+      "name": "Juntar fontes",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [
+        940,
+        20
+      ],
+      "parameters": {
+        "numberInputs": 3
+      }
+    },
+    {
+      "id": "2c5faa2f-5dd6-55b1-807b-5fa02f07e2e7",
+      "name": "Consolidar coleta",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1160,
+        20
+      ],
+      "parameters": {
+        "jsCode": "// Junta a coleta desta execução com a anterior, sem duplicar, e marca os encerrados.\n//  - ID estável: a mesma publicação atualiza o registro existente em vez de criar outro.\n//  - Encerrado: status vindo da planilha, prazo vencido (regra da IF-03), projeto que saiu\n//    da curadoria ou vaga/curso que a fonte deixou de devolver há mais de DIAS_SEM_VER dias.\n//  - Encerrados ficam na coleta, com o motivo, como pede o contrato da IF-03.\n// Grava automacao/saida/coleta-n8n.json e devolve a coleta para o serviço de IA.\nconst fs = require('fs');\nconst SAIDA = $env.IFSTART_SAIDA || '/saida';\nconst DIAS_SEM_VER = 7;\nconst agora = new Date();\nconst hoje = agora.toLocaleDateString('sv-SE', { timeZone: 'America/Sao_Paulo' });\n\nconst arquivo = `${SAIDA}/coleta-n8n.json`;\nconst coleta = {};\nif (fs.existsSync(arquivo)) {\n  for (const r of JSON.parse(fs.readFileSync(arquivo, 'utf8')).registros) coleta[r.id] = r;\n}\nconst antes = Object.keys(coleta).length;\n\nconst entrada = $input.all().map(i => i.json);\nconst avisos = entrada.filter(r => r._aviso).map(r => r._aviso);\nconst resumosFontes = entrada.filter(r => r._resumo).map(r => r._resumo);\nconst novos = entrada.filter(r => r.id).map(({ _resumo, ...r }) => r);\n\nconst vistos = new Set();\nlet inseridos = 0, atualizados = 0, repetidosNaEntrada = 0;\nfor (const r of novos) {\n  if (vistos.has(r.id)) { repetidosNaEntrada++; continue; }\n  vistos.add(r.id);\n  const antigo = coleta[r.id];\n  const { motivo_encerramento, ...semMotivo } = r;\n  coleta[r.id] = {\n    ...semMotivo,\n    ...(r.status === 'encerrado' ? { motivo_encerramento: 'Situação informada pela fonte.' } : {}),\n    primeiro_visto_em: antigo ? antigo.primeiro_visto_em : agora.toISOString(),\n    visto_em: agora.toISOString(),\n  };\n  antigo ? atualizados++ : inseridos++;\n}\n\n// Só considera \"sumido\" o que vem de fontes que responderam nesta execução.\nconst fontesOk = new Set(novos.map(r => r.tipo));\nconst encerrar = (r, motivo) => {\n  if (r.status === 'aberto') { r.status = 'encerrado'; r.motivo_encerramento = motivo; encerradosAgora.push(r.id); }\n};\nconst encerradosAgora = [];\nfor (const r of Object.values(coleta)) {\n  if (!vistos.has(r.id) && fontesOk.has(r.tipo)) {\n    const dias = (agora - new Date(r.visto_em)) / 864e5;\n    if (r.tipo === 'projeto_ensino') encerrar(r, 'Saiu da curadoria de projetos aprovados.');\n    else if (dias > DIAS_SEM_VER) encerrar(r, `A fonte não devolve o item há mais de ${DIAS_SEM_VER} dias.`);\n  }\n  if (r.prazo && r.prazo < hoje) encerrar(r, 'Prazo vencido na data da consulta.');\n}\n\nconst registros = Object.values(coleta).sort((a, b) => a.id.localeCompare(b.id));\nconst saida = { versao: 'coleta-n8n-v1', consulta_em: hoje, registros };\nfs.mkdirSync(SAIDA, { recursive: true });\nfs.writeFileSync(arquivo, JSON.stringify(saida, null, 2) + '\\n');\n\nconst contar = lista => lista.reduce((m, r) => ({ ...m, [`${r.tipo}:${r.status}`]: (m[`${r.tipo}:${r.status}`] || 0) + 1 }), {});\nconst resumo = {\n  recebidos: novos.length,\n  repetidos_na_entrada: repetidosNaEntrada,\n  inseridos,\n  atualizados,\n  total_antes: antes,\n  total_depois: registros.length,\n  ids_duplicados: registros.length - new Set(registros.map(r => r.id)).size,\n  encerrados_nesta_execucao: encerradosAgora,\n  por_tipo_e_status: contar(registros),\n  fontes: resumosFontes,\n  avisos,\n};\nreturn [{ json: { coleta: saida, resumo_coleta: resumo } }];\n"
+      }
+    },
+    {
+      "id": "842600a9-f807-5d58-aa8e-0a3d989281d1",
+      "name": "IA: limpeza IF-03 e recomendação IF-05",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1380,
+        20
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.IFSTART_IA_URL || 'http://ia:8000' }}/processar",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.coleta) }}",
+        "options": {
+          "timeout": 300000
+        }
+      }
+    },
+    {
+      "id": "6ac293c2-143c-5273-8608-b14091b1129e",
+      "name": "Gravar catálogo e recomendações",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1600,
+        20
+      ],
+      "parameters": {
+        "jsCode": "// Grava o catálogo limpo e a saída v1 da IA da mesma execução e registra a execução.\n// Arquivos em automacao/saida/: catalogo-n8n.json, limpeza-n8n.json,\n// recomendacoes-n8n.json e execucoes.jsonl (uma linha por execução).\nconst fs = require('fs');\nconst SAIDA = $env.IFSTART_SAIDA || '/saida';\nconst ia = $input.first().json;\nconst { resumo_coleta } = $('Consolidar coleta').first().json;\n\nif (!ia.catalogo || !ia.recomendacoes) {\n  throw new Error(`O serviço de IA não devolveu catálogo e recomendações: ${JSON.stringify(ia).slice(0, 300)}`);\n}\nconst gravar = (nome, obj) => fs.writeFileSync(`${SAIDA}/${nome}`, JSON.stringify(obj, null, 2) + '\\n');\ngravar('catalogo-n8n.json', ia.catalogo);\ngravar('limpeza-n8n.json', ia.limpeza);\ngravar('recomendacoes-n8n.json', ia.recomendacoes);\n\nconst registros = ia.catalogo.registros;\nconst porPerfil = {};\nfor (const r of ia.recomendacoes.resultados) {\n  const estados = {};\n  for (const d of r.decisoes) estados[d.estado] = (estados[d.estado] || 0) + 1;\n  porPerfil[r.perfil_id] = {\n    recomendacoes_ativas: r.recomendacoes_ativas.length,\n    primeiras: r.recomendacoes_ativas.slice(0, 3),\n    estados,\n    com_capacitacao: r.decisoes.filter(d => (d.capacitacoes || []).length).length,\n  };\n}\nconst registro = {\n  execucao_n8n: $execution.id,\n  em: new Date().toISOString(),\n  consulta_em: ia.catalogo.consulta_em,\n  coleta: resumo_coleta,\n  limpeza: {\n    entrada: ia.limpeza.n_entrada,\n    saida: ia.limpeza.n_saida,\n    descartados: ia.limpeza.descartados.length,\n    duplicatas_removidas: ia.limpeza.duplicatas_removidas.length,\n    pendencias: ia.limpeza.pendencias.length,\n  },\n  catalogo: {\n    registros: registros.length,\n    abertos: registros.filter(r => r.status === 'aberto').length,\n    encerrados: registros.filter(r => r.status === 'encerrado').length,\n    historicos: registros.filter(r => r.status === 'historico').length,\n  },\n  ia: { modelo: ia.recomendacoes.modelo, avaliado_em: ia.recomendacoes.avaliado_em, por_perfil: porPerfil },\n};\nfs.appendFileSync(`${SAIDA}/execucoes.jsonl`, JSON.stringify(registro) + '\\n');\nreturn [{ json: registro }];\n"
+      }
+    },
+    {
+      "id": "36a23caf-3259-51ae-ac85-4c7e3e16c9e6",
+      "name": "Sobre este workflow",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        240,
+        -440
+      ],
+      "parameters": {
+        "content": "## ImPulsa · IF-06\nColeta vagas (Jooble), cursos (Microsoft Learn) e projetos aprovados da curadoria, consolida sem duplicar, marca encerrados e envia ao serviço `ia`, que roda `analise/limpar.py` e `analise/recomendar.py`.\n\nSaída em `automacao/saida/`. Configuração e testes: `automacao/README.md`. A chave da Jooble vem do `.env`.",
+        "width": 620,
+        "height": 190
+      }
+    }
+  ],
+  "connections": {
+    "Agendamento diário (6h)": {
+      "main": [
+        [
+          {
+            "node": "Buscas Jooble",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Microsoft Learn API",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Curadoria de projetos (CSV)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Execução manual": {
+      "main": [
+        [
+          {
+            "node": "Buscas Jooble",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Microsoft Learn API",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Curadoria de projetos (CSV)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Buscas Jooble": {
+      "main": [
+        [
+          {
+            "node": "Jooble API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Jooble API": {
+      "main": [
+        [
+          {
+            "node": "Normalizar vagas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Microsoft Learn API": {
+      "main": [
+        [
+          {
+            "node": "Normalizar cursos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Curadoria de projetos (CSV)": {
+      "main": [
+        [
+          {
+            "node": "Normalizar projetos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalizar vagas": {
+      "main": [
+        [
+          {
+            "node": "Juntar fontes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalizar cursos": {
+      "main": [
+        [
+          {
+            "node": "Juntar fontes",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Normalizar projetos": {
+      "main": [
+        [
+          {
+            "node": "Juntar fontes",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "Juntar fontes": {
+      "main": [
+        [
+          {
+            "node": "Consolidar coleta",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Consolidar coleta": {
+      "main": [
+        [
+          {
+            "node": "IA: limpeza IF-03 e recomendação IF-05",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IA: limpeza IF-03 e recomendação IF-05": {
+      "main": [
+        [
+          {
+            "node": "Gravar catálogo e recomendações",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "pinData": {},
+  "tags": [],
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/Sao_Paulo"
+  }
+}

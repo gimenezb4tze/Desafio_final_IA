@@ -1,0 +1,36 @@
+# IF-06: n8n + serviço de IA do repositório. Rode dentro de automacao/:
+#   docker compose up -d
+services:
+  n8n:
+    image: n8nio/n8n:3.4.4
+    container_name: impulsa-n8n
+    ports:
+      - "5678:5678"
+    env_file: .env
+    environment:
+      GENERIC_TIMEZONE: America/Sao_Paulo
+      TZ: America/Sao_Paulo
+      # O workflow lê a chave da Jooble e a URL da planilha por $env
+      N8N_BLOCK_ENV_ACCESS_IN_NODE: "false"
+      # Os nós de código leem o vocabulário da IA e gravam a saída com fs
+      NODE_FUNCTION_ALLOW_BUILTIN: fs
+      IFSTART_REPO: /repo
+      IFSTART_SAIDA: /saida
+      IFSTART_IA_URL: http://ia:8000
+    volumes:
+      - n8n_dados:/home/node/.n8n
+      - ..:/repo:ro
+      - ./saida:/saida
+    depends_on:
+      - ia
+
+  ia:
+    image: python:3.12-alpine
+    container_name: impulsa-ia
+    working_dir: /repo
+    command: ["python", "-B", "automacao/servico_ia.py", "--porta", "8000"]
+    volumes:
+      - ..:/repo:ro
+
+volumes:
+  n8n_dados:
