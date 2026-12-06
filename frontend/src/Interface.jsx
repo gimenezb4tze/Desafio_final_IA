@@ -146,10 +146,11 @@ function animarFragmentos(painel, canvas, saindo, cores) {
   }
 }
 
-export function FlyingDropdown({ rotulo, valor, opcoes, onChange, disabled }) {
+export function FlyingDropdown({ rotulo, valor, opcoes, onChange, disabled, controleRef }) {
   const id = useId()
   const raiz = useRef(null)
-  const controle = useRef(null)
+  const controleInterno = useRef(null)
+  const controle = controleRef ?? controleInterno
   const menu = useRef(null)
   const canvas = useRef(null)
   const [aberto, setAberto] = useState(false)

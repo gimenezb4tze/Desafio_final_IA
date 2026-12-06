@@ -1,9 +1,11 @@
-import { createContext, useContext, useEffect, useEffectEvent, useRef, useState } from 'react'
+import { createContext, Fragment, useContext, useEffect, useEffectEvent, useLayoutEffect, useRef, useState } from 'react'
 import { Link } from '@heroui/react/link'
 import { vagas, programas, cursos, todos, situacaoDaOferta } from './data'
 import './App.css'
 import Horas from './Horas'
 import Perfil from './Perfil'
+import PreviaSalvo, { TELA_ESTREITA } from './PreviaSalvo'
+import { habilidadesObrigatorias, interpretarVaga, lerHabilidades, normalizar, trechosAtendidos } from './habilidades'
 import ListaPaginada, { ITENS_POR_PAGINA } from './PaginacaoCatalogo'
 import { contarSequencia, lerRegistro, registrarAbertura } from './atividade'
 import logoIfsul from './assets/logo-circuito.svg'
@@ -83,8 +85,10 @@ function Linha({ item, meta, onVer, emSalvos = false, favoritar = false }) {
         </dl>}
       </div>
       <div className="oferta-acoes">
-        <button className="oferta-abrir" data-item={item.id} aria-label={'Abrir ' + item.titulo + ' · ' + item.org} onClick={() => onVer(item)}>
-          Abrir detalhes
+        <button className="oferta-abrir" data-item={item.id} aria-label={'Abrir ' + item.titulo + ' · ' + item.org}
+          onClick={(evento) => onVer(item, evento.currentTarget)}>
+          <span className={emSalvos ? 'salvos-acao-detalhes' : undefined}>Abrir detalhes</span>
+          {emSalvos && <span className="salvos-acao-previa">Abrir prévia</span>}
         </button>
         {emSalvos && <button className="oferta-favorito" onClick={(evento) => {
           const linha = evento.currentTarget.closest('li')
@@ -124,6 +128,50 @@ function Vazio({ texto }) {
   return <p className="vazio">{texto}</p>
 }
 
+function VazioCatalogo({ icone, titulo, descricao, children }) {
+  return <div className="catalogo-vazio">
+    <span className="catalogo-vazio-icone"><Icon name={icone} /></span>
+    <div role="status">
+      <h2>{titulo}</h2>
+      <p>{descricao}</p>
+    </div>
+    {children}
+  </div>
+}
+
+function SemResultados({ q, filtros = [], total, nome, onLimparBusca }) {
+  if (total === 0) {
+    return <VazioCatalogo icone={nome === 'vagas' ? 'vagas' : 'programas'}
+      titulo={`Ainda não há ${nome} no catálogo`} descricao="Volte mais tarde para consultar novas oportunidades." />
+  }
+  const temFiltros = filtros.some(({ valor }) => valor)
+  const acao = q && temFiltros ? 'Limpar busca e filtros' : q ? 'Limpar busca' : 'Limpar filtros'
+  const criterio = q && temFiltros ? 'a busca e os filtros' : q ? 'a busca' : 'os filtros'
+  return <VazioCatalogo icone="busca" titulo={`Nenhum resultado em ${nome}`}
+    descricao={`Limpe ${criterio} para voltar a ver as oportunidades.`}>
+    <button type="button" className="btn-sec" onClick={() => {
+      filtros.forEach(({ alterar }) => alterar(''))
+      if (q) onLimparBusca()
+      else filtros[0].controle.current.focus()
+    }}>{acao}</button>
+  </VazioCatalogo>
+}
+
+function EtiquetasFiltros({ filtros }) {
+  const ativos = filtros.filter(({ valor }) => valor)
+  if (ativos.length === 0) return null
+  return <ul className="catalogo-etiquetas" aria-label="Filtros ativos">
+    {ativos.map(({ rotulo, valor, alterar, controle }) => <li key={rotulo}>
+      <button type="button" aria-label={`Remover filtro de ${rotulo} ${valor}`} onClick={() => {
+        alterar('')
+        controle.current.focus()
+      }}>
+        {valor}<span aria-hidden="true">×</span>
+      </button>
+    </li>)}
+  </ul>
+}
+
 function Inicio({ q, onVer, topo }) {
   const correspondentes = todos.filter((i) => bate(i, q))
   const novidades = correspondentes.filter((item) => item.fonte).sort((a, b) => b.data.localeCompare(a.data))
@@ -148,7 +196,13 @@ function Inicio({ q, onVer, topo }) {
   )
 }
 
-function Vagas({ q, onVer, nivel, setNivel, mod, setMod, folha, onMudarPagina }) {
+function Vagas({ q, onVer, nivel, setNivel, mod, setMod, folha, onMudarPagina, onLimparBusca }) {
+  const nivelRef = useRef(null)
+  const modalidadeRef = useRef(null)
+  const filtros = [
+    { rotulo: 'nível', valor: nivel, alterar: setNivel, controle: nivelRef },
+    { rotulo: 'modalidade', valor: mod, alterar: setMod, controle: modalidadeRef },
+  ]
   const lista = vagas.filter(
     (v) => bate(v, q) && (!nivel || v.nivel === nivel) && (!mod || (v.modalidadeRotulo ?? v.modalidade) === mod)
   )
@@ -156,11 +210,12 @@ function Vagas({ q, onVer, nivel, setNivel, mod, setMod, folha, onMudarPagina })
     <>
       <h1 id="vagas">Vagas</h1>
       <div className="catalogo-filtros">
-        <FlyingDropdown rotulo="Nível" valor={nivel} onChange={setNivel} opcoes={opcoesFiltro(['Aprendiz', 'Estágio', 'Júnior'])} />
-        <FlyingDropdown rotulo="Modalidade" valor={mod} onChange={setMod} opcoes={opcoesFiltro(['Presencial', 'Híbrido', 'Remoto'])} />
+        <FlyingDropdown rotulo="Nível" valor={nivel} onChange={setNivel} controleRef={nivelRef} opcoes={opcoesFiltro(['Aprendiz', 'Estágio', 'Júnior'])} />
+        <FlyingDropdown rotulo="Modalidade" valor={mod} onChange={setMod} controleRef={modalidadeRef} opcoes={opcoesFiltro(['Presencial', 'Híbrido', 'Remoto'])} />
       </div>
+      <EtiquetasFiltros filtros={filtros} />
       {lista.length === 0 ? (
-        <Vazio texto="Nenhuma vaga com esses filtros. Limpe um deles." />
+        <SemResultados q={q} filtros={filtros} total={vagas.length} nome="vagas" onLimparBusca={onLimparBusca} />
       ) : (
         <ListaPaginada lista={lista} folha={folha} onMudar={onMudarPagina} titulo="vagas">
           {(v) => (
@@ -174,16 +229,19 @@ function Vagas({ q, onVer, nivel, setNivel, mod, setMod, folha, onMudarPagina })
   )
 }
 
-function Programas({ q, onVer, tema, setTema, folha, onMudarPagina }) {
+function Programas({ q, onVer, tema, setTema, folha, onMudarPagina, onLimparBusca }) {
+  const temaRef = useRef(null)
+  const filtros = [{ rotulo: 'tema', valor: tema, alterar: setTema, controle: temaRef }]
   const lista = programas.filter((p) => bate(p, q) && (!tema || p.tema === tema))
   return (
     <>
       <h1 id="programas">Programas</h1>
       <div className="catalogo-filtros">
-        <FlyingDropdown rotulo="Tema" valor={tema} onChange={setTema} opcoes={opcoesFiltro(temasProgramas)} />
+        <FlyingDropdown rotulo="Tema" valor={tema} onChange={setTema} controleRef={temaRef} opcoes={opcoesFiltro(temasProgramas)} />
       </div>
+      <EtiquetasFiltros filtros={filtros} />
       {lista.length === 0 ? (
-        <Vazio texto="Nenhum programa encontrado. Limpe a busca ou o filtro." />
+        <SemResultados q={q} filtros={filtros} total={programas.length} nome="programas" onLimparBusca={onLimparBusca} />
       ) : (
         <ListaPaginada lista={lista} folha={folha} onMudar={onMudarPagina} titulo="programas">
           {(p) => (
@@ -243,33 +301,81 @@ function Mundi() {
   )
 }
 
-function Salvos({ saved, q, onVer, folha, onMudarPagina }) {
+function Salvos({ saved, q, onVer, folha, onMudarPagina, onLimparBusca }) {
+  const [previa, setPrevia] = useState(null)
+  const origem = useRef(null)
   const itens = itensSalvos(saved)
   const lista = itens.filter((item) => bate(item, q))
+
+  useLayoutEffect(() => {
+    if (previa || !origem.current) return
+    const { botao, principal, rolagem } = origem.current
+    origem.current = null
+    ;(botao.isConnected ? botao : principal).focus({ preventScroll: true })
+    window.scrollTo({ top: rolagem, behavior: 'instant' })
+  }, [previa])
+
+  function abrirItem(item, botao) {
+    if (!matchMedia(TELA_ESTREITA).matches) {
+      onVer(item)
+      return
+    }
+    origem.current = { botao, principal: botao.closest('main'), rolagem: window.scrollY }
+    setPrevia(item)
+  }
+
   return (
     <>
       <h1>Salvos</h1>
       {itens.length === 0 ? (
-        <div className="salvos-vazio">
-          <Icon name="salvos" />
-          <h2>Você ainda não tem itens salvos</h2>
-          <p>Salve vagas, programas ou cursos para encontrar tudo aqui depois.</p>
-          <a className="btn-cta" href="#inicio">Explorar oportunidades</a>
-        </div>
+        <VazioCatalogo icone="salvos" titulo="Você ainda não salvou oportunidades"
+          descricao="Salve vagas, programas ou cursos para encontrar tudo aqui depois.">
+          <a className="btn-cta" href="#vagas" onClick={() => onLimparBusca(false)}>Explorar vagas</a>
+        </VazioCatalogo>
       ) : lista.length === 0 ? (
-        <Vazio texto="Nenhum item salvo corresponde à busca." />
+        <SemResultados q={q} total={itens.length} nome="salvos" onLimparBusca={onLimparBusca} />
       ) : (
         <ListaPaginada lista={lista} folha={folha} onMudar={onMudarPagina} titulo="salvos">
           {(i) => (
-            <Linha key={i.id} item={i} emSalvos meta={i.fonte ? [['Consulta', formatarPrazo(i.data)]] : []} onVer={onVer} />
+            <Linha key={i.id} item={i} emSalvos meta={i.fonte ? [['Consulta', formatarPrazo(i.data)]] : []} onVer={abrirItem} />
           )}
         </ListaPaginada>
       )}
+      {previa && <PreviaSalvo item={previa} onFechar={() => setPrevia(null)} onDetalhes={() => {
+        setPrevia(null)
+        onVer(previa)
+      }} />}
     </>
   )
 }
 
-function Detalhe({ item, salvo, onSalvar, onVoltar, onAtividade, pagina }) {
+function TextoRequisito({ texto, trechos }) {
+  return <>
+    {trechos.map(({ inicio, fim }, i) => <Fragment key={inicio}>
+      {texto.slice(trechos[i - 1]?.fim ?? 0, inicio)}
+      <mark>{texto.slice(inicio, fim)}<span className="catalogo-leitor"> (Você já tem essa habilidade)</span></mark>
+    </Fragment>)}
+    {texto.slice(trechos.at(-1)?.fim ?? 0)}
+  </>
+}
+
+function RequisitosVaga({ item, perfil }) {
+  const perfilNormalizado = lerHabilidades(perfil.habilidades)
+  const leitura = interpretarVaga(item.id)
+  const habilidades = leitura
+    ? new Set(habilidadesObrigatorias(leitura).map(normalizar).filter((h) => perfilNormalizado.has(h)))
+    : perfilNormalizado
+  const requisitos = item.requisitos.map((texto) => ({ texto, trechos: trechosAtendidos(texto, habilidades) }))
+  return <>
+    {requisitos.some(({ trechos }) => trechos.length > 0) && <p className="requisitos-legenda" aria-hidden="true">
+      <span />Você já tem essa habilidade
+    </p>}
+    <ul className="requisitos">{requisitos.map(({ texto, trechos }) =>
+      <li key={texto}><TextoRequisito texto={texto} trechos={trechos} /></li>)}</ul>
+  </>
+}
+
+function Detalhe({ item, salvo, onSalvar, onVoltar, onAtividade, pagina, perfil }) {
   const status = situacaoDaOferta(item)
   const ehVaga = item.kind === 'Vaga'
   const ehPrograma = item.kind === 'Programa' || item.kind === 'Projeto'
@@ -329,7 +435,7 @@ function Detalhe({ item, salvo, onSalvar, onVoltar, onAtividade, pagina }) {
       <div className="vaga-informacoes">
         <section className="vaga-requisitos">
           <h2>Requisitos</h2>
-          {requisitos || <p>Requisitos indisponíveis.</p>}
+          {item.requisitos.length > 0 ? <RequisitosVaga item={item} perfil={perfil} /> : <p>Requisitos indisponíveis.</p>}
           <div className="vaga-notas">
             {avisoEscolaridade && <p>{avisoEscolaridade}</p>}
             {item.resumo && <p>{item.resumo}</p>}
@@ -429,6 +535,7 @@ function Aplicacao({ usuarioId }) {
       ; (origem || principal.current).focus()
   }, [pagina, aberto])
   const [q, setQ] = useState('')
+  const campoBusca = useRef(null)
   const [folhas, setFolhas] = useState(PRIMEIRAS_PAGINAS)
   const [nivel, setNivel] = useState('')
   const [mod, setMod] = useState('')
@@ -442,6 +549,14 @@ function Aplicacao({ usuarioId }) {
   const [aviso, setAviso] = useState('')
   const [atividade, setAtividade] = useState(() => ({ registro: lerRegistro(chaveAtividade, null), animar: false }))
   const mudarFolha = (aba, numero) => setFolhas((atual) => atual[aba] === numero ? atual : { ...atual, [aba]: numero })
+  const mudarBusca = (valor) => {
+    setQ(valor)
+    setFolhas(PRIMEIRAS_PAGINAS)
+  }
+  const limparBusca = (focar = true) => {
+    mudarBusca('')
+    if (focar) campoBusca.current.focus()
+  }
   const mudarFiltro = (aba, atual, alterar) => (novo) => {
     if (novo === atual) return
     alterar(novo)
@@ -525,13 +640,11 @@ function Aplicacao({ usuarioId }) {
       <label className="busca">
         <Icon name="busca" />
         <input
+          ref={campoBusca}
           placeholder="Buscar no catálogo"
           aria-label="Buscar vagas, programas e cursos"
           value={q}
-          onChange={(e) => {
-            setQ(e.target.value)
-            setFolhas(PRIMEIRAS_PAGINAS)
-          }}
+          onChange={(e) => mudarBusca(e.target.value)}
         />
       </label>
       <FluidTooltip texto="Edite seus interesses e seu personagem.">
@@ -543,16 +656,16 @@ function Aplicacao({ usuarioId }) {
 
   const paginas = {
     inicio: <Inicio q={q} onVer={setAberto} topo={cabecalho} />,
-    vagas: <Vagas q={q} onVer={setAberto} nivel={nivel} mod={mod}
+    vagas: <Vagas q={q} onVer={setAberto} nivel={nivel} mod={mod} onLimparBusca={limparBusca}
       setNivel={mudarFiltro('vagas', nivel, setNivel)} setMod={mudarFiltro('vagas', mod, setMod)}
       folha={folhas.vagas} onMudarPagina={(numero) => mudarFolha('vagas', numero)} />,
-    programas: <Programas q={q} onVer={setAberto} tema={tema} setTema={mudarFiltro('programas', tema, setTema)}
+    programas: <Programas q={q} onVer={setAberto} tema={tema} setTema={mudarFiltro('programas', tema, setTema)} onLimparBusca={limparBusca}
       folha={folhas.programas} onMudarPagina={(numero) => mudarFolha('programas', numero)} />,
     cursos: <Cursos q={q} onVer={setAberto} />,
     mundi: <Mundi />,
-    salvos: <Salvos saved={saved} q={q} onVer={setAberto}
+    salvos: <Salvos saved={saved} q={q} onVer={setAberto} onLimparBusca={limparBusca}
       folha={folhas.salvos} onMudarPagina={(numero) => mudarFolha('salvos', numero)} />,
-    horas: <Horas />,
+    horas: <Horas usuarioId={usuarioId} />,
     perfil: <Perfil
       atividade={atividade.registro} animarSequencia={atividade.animar}
       onFimSequencia={() => setAtividade((anterior) => ({ ...anterior, animar: false }))}
@@ -600,6 +713,7 @@ function Aplicacao({ usuarioId }) {
             {aberto ? (
               <Detalhe
                 item={aberto}
+                perfil={perfil}
                 pagina={pagina}
                 salvo={saved.has(aberto.id)}
                 onSalvar={alternar}

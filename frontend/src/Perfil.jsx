@@ -1,23 +1,17 @@
 import { useState } from 'react'
-import resultado from '../../analise/resultado-recomendacoes.json'
+import { habilidadesObrigatorias, interpretarVaga, lerHabilidades, normalizar } from './habilidades'
 import { contarSequencia, diaBrasilia } from './atividade'
 import { situacaoDaOferta, todos, vagas } from './data'
 import { salvarPerfil } from './services/perfil'
 import Personagem from './Personagem'
 import { Espera, FlyingDropdown } from './Interface'
 
-const normalizar = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLowerCase().replace(/\s+/g, ' ')
 const modalidades = [
   { id: '', nome: 'Sem preferência' },
   { id: 'presencial', nome: 'Presencial' },
   { id: 'híbrido', nome: 'Híbrido' },
   { id: 'remoto', nome: 'Remoto' },
 ]
-
-function lerHabilidades(texto) {
-  const entradas = texto.split(/[,;\n]+/).map(normalizar)
-  return new Set(entradas.flatMap((entrada) => [entrada, ...entrada.split(/\s+e\s+/)]))
-}
 
 function Capacitacoes({ lacunas, onVer }) {
   if (!lacunas.length) return null
@@ -42,9 +36,9 @@ function Recomendacoes({ perfil, onVer }) {
   const habilidades = lerHabilidades(perfil.habilidades)
   const interesses = perfil.interesses.split(',').map(normalizar)
   const recomendadas = vagas.flatMap((vaga) => {
-    const leitura = resultado.interpretacoes[vaga.id]
+    const leitura = interpretarVaga(vaga.id)
     if (situacaoDaOferta(vaga) !== 'Aberto' || leitura?.escolaridade !== 'tecnico_aceito') return []
-    const obrigatorias = Object.values(leitura.obrigatorias).map((h) => h.nome)
+    const obrigatorias = habilidadesObrigatorias(leitura)
     const faltam = obrigatorias.filter((h) => !habilidades.has(normalizar(h)))
     if (faltam.length > 2) return []
     return [{

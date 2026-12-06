@@ -351,22 +351,121 @@
 .oport-cartao p:last-of-type { margin-block-end: 14px; }
 .oport-cartao .oferta-abrir { margin-block-start: auto; }
 
-.salvos-vazio {
+.catalogo-vazio {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
   padding: clamp(18px, 4vw, 36px);
   border: 1px solid #3f4162;
   border-radius: 12px;
   background: #23243e;
 }
-.salvos-vazio .icon { width: 28px; height: 28px; color: #ffbc91; }
-.salvos-vazio h2,
+.catalogo-vazio-icone {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #6a5272;
+  border-radius: 10px;
+  background: #302b48;
+}
+.catalogo-vazio-icone .icon { width: 24px; height: 24px; color: #ffbc91; }
+.catalogo-vazio h2,
 .mundi-apresentacao h2,
 .mundi-guia h2,
 .horas-grupo h2 {
   color: #fcf4ee;
   font-weight: 650;
 }
-.salvos-vazio h2 { margin-block: 10px 6px; }
-.salvos-vazio p { margin: 0 0 18px; color: #c2c4de; }
+.catalogo-vazio h2 { margin: 0 0 4px; }
+.catalogo-vazio p { margin: 0; color: #cdcae3; }
+.catalogo-vazio :is(.btn-cta, .btn-sec) { min-height: 44px; }
+
+.catalogo-etiquetas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  margin: -4px 0 12px;
+  padding: 0;
+  list-style: none;
+}
+.catalogo-etiquetas button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding-inline: 12px;
+  border: 1px solid #6a6386;
+  border-radius: 7px;
+  background: #302b48;
+  color: #fcf4ee;
+}
+.catalogo-etiquetas button:hover { background: #413952; }
+.catalogo-etiquetas button span { color: #ffbc91; font-size: 1.15rem; }
+
+.requisitos mark, .requisitos-legenda span {
+  background: #4c344a;
+  color: #ffd0a9;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: .2em;
+  text-decoration-color: #ffad76;
+}
+.requisitos mark { border-radius: 2px; }
+.requisitos-legenda {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #ffd0a9;
+  font-size: .875rem;
+}
+.requisitos-legenda span { width: 16px; height: 12px; border-bottom: 2px solid #ffad76; }
+.catalogo-leitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.salvos-acao-previa { display: none; }
+html:has(.salvos-previa[open]) { overflow: hidden; }
+.salvos-previa {
+  position: fixed;
+  inset: auto 0 0;
+  width: 100%;
+  max-width: none;
+  max-height: 85dvh;
+  margin: 0;
+  padding: 18px 20px max(24px, env(safe-area-inset-bottom));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid #6a6386;
+  border-radius: 18px 18px 0 0;
+  background: #23243e;
+  color: #f5f1ff;
+  overflow-wrap: anywhere;
+}
+.salvos-previa::backdrop { background: rgb(12 11 22 / 76%); }
+.salvos-previa header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+}
+.salvos-previa h2 { grid-column: 1 / -1; margin: 0; color: #fcf4ee; }
+.salvos-previa p { color: #cdcae3; margin: 0 0 16px; }
+.salvos-previa .previa-org { margin: 4px 0 12px; }
+.salvos-previa .previa-fechar { width: 44px; height: 44px; padding: 0; font-size: 1.35rem; }
+.salvos-previa .btn-cta { min-height: 44px; }
+@media (prefers-reduced-motion: no-preference) {
+  .salvos-previa[open] { animation: salvos-previa-entra .2s ease-out both; }
+}
+@keyframes salvos-previa-entra {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
 
 .mundi { max-width: 1050px; }
 .mundi-apresentacao {
@@ -408,24 +507,76 @@
 .mundi-guia li p { margin-block-start: 8px; line-height: 1.48; }
 
 .horas-resumo {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 14px 28px;
+  display: grid;
+  gap: 14px;
+  max-width: 850px;
   padding: 18px 20px;
   background: #2d2a46;
   border: 1px solid #54506f;
   border-radius: 12px;
 }
-.horas-resumo > div { display: grid; gap: 4px; }
-.horas-resumo strong { color: #ffbc91; font-size: 1.6rem; font-variant-numeric: tabular-nums; }
-.horas-resumo span,
+.horas-resumo h2 { margin: 0; font-size: 1.2rem; color: #fcf4ee; }
+.horas-resumo strong { color: #ffbc91; font-size: 1.35rem; font-variant-numeric: tabular-nums; }
+.horas-contagem { margin: 0; color: #cdcae3; }
+.horas-contagem span { display: inline-block; margin-inline-end: 16px; }
+.horas-barra {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 12px;
+  border: 1px solid #79708f;
+  border-radius: 10px;
+  background: #1a1930;
+  accent-color: #ffbc91;
+}
+.horas-barra::-webkit-progress-bar { border-radius: 10px; background: #1a1930; }
+.horas-barra::-webkit-progress-value { border-radius: 10px; background: #ffbc91; }
+.horas-barra::-moz-progress-bar { border-radius: 10px; background: #ffbc91; }
+.horas-registro { display: grid; gap: 10px; border-top: 1px solid #54506f; padding-top: 14px; }
+.horas-registro p { margin: 0; color: #cdcae3; }
+.horas-registro [role="status"]:empty { position: absolute; }
+.horas-campos { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; }
+.horas-campos label { display: grid; gap: 4px; color: #f5f1ff; }
+.horas-campos input {
+  width: 100%;
+  min-height: 44px;
+  padding-inline: 10px;
+  background: #1a1930;
+  border: 1px solid #79708f;
+  border-radius: 7px;
+  color: #fcf4ee;
+  font: inherit;
+}
+.horas-campos button { min-height: 44px; }
 .horas-orientacoes { color: #cdcae3; }
-.horas-resumo a { margin-inline-start: auto; }
+.horas-resumo a { justify-self: start; }
 .horas-orientacoes { margin-block: 16px 24px; max-width: 66ch; }
 .horas-orientacoes p + p { margin-block-start: 8px; }
-.horas-grupo { margin-block: 24px; max-width: 850px; }
-.horas-grupo h2 { margin-block: 0 8px; }
+.horas-grupo {
+  max-width: 850px;
+  margin-block: 10px;
+  border: 1px solid #54506f;
+  border-radius: 10px;
+  background: #25243e;
+}
+.horas-grupo > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  min-height: 48px;
+  cursor: pointer;
+  list-style: none;
+}
+.horas-grupo > summary::-webkit-details-marker { display: none; }
+.horas-grupo h2 { margin: 0; font-size: 1.05rem; }
+.horas-grupo > summary span { position: relative; color: #ffbc91; flex: 0 0 16px; height: 16px; }
+.horas-grupo > summary span::before,
+.horas-grupo > summary span::after { content: ''; position: absolute; inset: 7px 1px; background: currentColor; }
+.horas-grupo > summary span::after { transform: rotate(90deg); }
+.horas-grupo[open] > summary span::after { display: none; }
+.horas-grupo > div { padding: 4px 12px 10px; border-top: 1px solid #54506f; }
 .horas-regra {
   background: #23243e;
   border: 1px solid #3f4162;
@@ -482,8 +633,13 @@
 .flying-dropdown .flying-controle:disabled { cursor: default; opacity: .65; }
 .flying-opcoes { max-height: min(50vh, 320px); overflow-y: auto; }
 .catalogo-filtros :is(button, [role="radio"]):focus-visible,
+.catalogo-etiquetas button:focus-visible,
+.catalogo-vazio :is(button, a):focus-visible,
+.salvos-previa button:focus-visible,
+.horas-campos :is(button, input):focus-visible,
 .oferta-acoes button:focus-visible,
 .oport-cartao button:focus-visible,
+.horas-grupo > summary:focus-visible,
 .horas-regra summary:focus-visible {
   outline: 2px solid #ffc79f;
   outline-offset: 2px;
@@ -499,5 +655,7 @@
   .oport-grade,
   .mundi-guia ol { grid-template-columns: minmax(0, 1fr); }
   .oferta-linha { gap: 12px; padding: 14px; }
-  .horas-resumo a { margin-inline-start: 0; }
+  .catalogo-etiquetas button { min-height: 44px; }
+  .salvos-acao-detalhes { display: none; }
+  .salvos-acao-previa { display: inline; }
 }
