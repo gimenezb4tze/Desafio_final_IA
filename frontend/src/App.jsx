@@ -105,21 +105,8 @@ function Cartao({ item, destaque, onVer }) {
 
 const opcoesFiltro = (nomes) => [{ id: '', nome: 'Todos' }, ...nomes.map((nome) => ({ id: nome, nome }))]
 const temasProgramas = [...new Set(programas.map(({ tema }) => tema).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt-BR'))
+const temasCursos = [...new Set(cursos.map(({ tema }) => tema).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt-BR'))
 const formatarPrazo = (prazo) => /^\d{4}-\d{2}-\d{2}$/.test(prazo ?? '') ? prazo.split('-').reverse().join('/') : prazo
-
-function Filtro({ label, valor, opcoes, onChange }) {
-  return (
-    <label className="filtro">
-      {label}
-      <select aria-label={label} value={valor} onChange={(e) => onChange(e.target.value)}>
-        <option value="">Todos</option>
-        {opcoes.map((o) => (
-          <option key={o}>{o}</option>
-        ))}
-      </select>
-    </label>
-  )
-}
 
 function Vazio({ texto }) {
   return <p className="vazio">{texto}</p>
@@ -206,8 +193,8 @@ function Cursos({ q, onVer }) {
   return (
     <>
       <h1 id="cursos">Cursos gratuitos</h1>
-      <div className="filtros">
-        <Filtro label="Tema" valor={tema} onChange={setTema} opcoes={[...new Set(cursos.map((curso) => curso.tema).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt-BR'))} />
+      <div className="catalogo-filtros">
+        <FlyingDropdown rotulo="Tema" valor={tema} onChange={setTema} opcoes={opcoesFiltro(temasCursos)} />
       </div>
       {lista.length === 0 && <Vazio texto="Nenhum curso encontrado. Limpe a busca ou o filtro." />}
       <ul className="oferta-lista">

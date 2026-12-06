@@ -96,23 +96,22 @@ function useHalftone(ref) {
 }
 
 function FaixaCatalogo({ totais }) {
-    return <ul className="lp-faixa" aria-label="Totais no catálogo">
+    const conteudo = <>
         <li><b>{totais.vagas}</b> vagas</li>
         <li><b>{totais.programas}</b> programas e projetos</li>
         <li><b>{totais.cursos}</b> cursos gratuitos</li>
-    </ul>
-}
-
-function rolar(e, id) {
-    e.preventDefault()
-    document.getElementById(id)?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+    </>
+    return <div className="lp-faixa">
+        <div className="lp-faixa-trilho">
+            <ul aria-label="Totais no catálogo">{conteudo}</ul>
+            <ul aria-hidden="true">{conteudo}</ul>
+        </div>
+    </div>
 }
 
 export default function Landing({ topo, totais, children }) {
     const canvasRef = useRef(null)
     useHalftone(canvasRef)
-
-   
 
     return (
         <div className="lp">
@@ -133,13 +132,6 @@ export default function Landing({ topo, totais, children }) {
                             <span className="lp-linha"><span style={{ animationDelay: '.3s' }}>passo na <mark className="lp-highlight">TI</mark></span></span>
                             <span className="lp-linha"><span style={{ animationDelay: '.45s' }}>começa aqui</span><em className="lp-cursor">_</em></span>
                         </h1>
-                    </div>
-                    <div className="lp-lado lp-surge" style={{ animationDelay: '.9s' }}>
-                        <p>Vagas, programas de entrada e cursos gratuitos para alunos do curso técnico em Desenvolvimento de Sistemas, reunidos em um só lugar.</p>
-                        <div className="lp-botoes">
-                            <a className="lp-btn lp-laranja flow-button" href="#vagas">Ver as vagas →</a>
-                            <a className="lp-btn lp-contorno" href="#catalogo-lp" onClick={(e) => rolar(e, 'catalogo-lp')}>Como funciona</a>
-                        </div>
                     </div>
                 </div>
             </section>

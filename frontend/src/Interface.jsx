@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from 'react'
+import { useEffect, useEffectEvent, useId, useRef, useState } from 'react'
 import './Interface.css'
 
 export function Espera({ texto, ativa }) {
@@ -50,33 +50,127 @@ export function CopiarLink({ url }) {
   </div>
 }
 
+const paletasFragmentos = [
+  ['#7490d5', '#87a3e9', '#9cb1f1', '#536fc0', '#c2d0ff'],
+  ['#b87953', '#f39b67', '#ffb37f', '#e08a6f', '#ffd0a9'],
+  ['#7d69bc', '#a391e4', '#b9acf0', '#8f78c9', '#d5caff'],
+  ['#5f9c92', '#79b7ab', '#a5dbce', '#69aeba', '#c3ebdf'],
+]
+
+function animarFragmentos(painel, canvas, saindo, cores) {
+  const largura = painel.offsetWidth
+  const altura = painel.offsetHeight
+  const ctx = canvas.getContext('2d')
+  if (!ctx || !largura || !altura) return
+
+  const rect = painel.getBoundingClientRect()
+  const zoom = rect.width / largura || 1
+  const esquerda = Math.max(0, Math.min(54, rect.left / zoom))
+  const direita = Math.max(0, Math.min(54, (window.innerWidth - rect.right) / zoom))
+  const larguraCanvas = largura + esquerda + direita
+  const alturaCanvas = altura + 100
+  const dpr = Math.min(window.devicePixelRatio || 1, 2)
+  canvas.style.left = `-${esquerda}px`
+  canvas.style.width = `${larguraCanvas}px`
+  canvas.style.height = `${alturaCanvas}px`
+  canvas.width = Math.ceil(larguraCanvas * dpr)
+  canvas.height = Math.ceil(alturaCanvas * dpr)
+  ctx.scale(dpr, dpr)
+
+  const celula = Math.max(5, Math.sqrt(largura * altura / 2700))
+  const fragmentos = []
+  for (let y = 0; y < altura; y += celula) {
+    for (let x = 0; x < largura; x += celula) {
+      if (Math.random() > .78 || (!saindo && y < altura * .73)) continue
+      const espalhar = (x / largura - .5) * 54 + (Math.random() - .5) * 90
+      fragmentos.push({
+        x: esquerda + x, y, espalhar,
+        queda: 20 + Math.random() * 76,
+        tamanho: celula * (.56 + Math.random() * .43),
+        atraso: (1 - y / altura) * .33 + Math.random() * .13,
+        cor: cores[Math.floor(Math.random() * cores.length)],
+      })
+    }
+  }
+
+  const inicio = performance.now()
+  const duracao = saindo ? 490 : 220
+  let quadro
+  function desenhar(agora) {
+    const progresso = (agora - inicio) / duracao
+    ctx.clearRect(0, 0, larguraCanvas, alturaCanvas)
+    if (progresso >= 1) return
+    for (const { x, y, espalhar, queda, tamanho, atraso, cor } of fragmentos) {
+      if (progresso < atraso) continue
+      const tempo = (progresso - atraso) / (1 - atraso)
+      const distancia = saindo ? tempo : 1 - tempo
+      ctx.globalAlpha = saindo ? Math.min(1, tempo * 12) * (1 - tempo ** 1.7) : .46 * (1 - tempo)
+      ctx.fillStyle = cor
+      ctx.fillRect(x + espalhar * distancia, y + queda * distancia ** 1.35, tamanho, tamanho)
+    }
+    quadro = requestAnimationFrame(desenhar)
+  }
+  quadro = requestAnimationFrame(desenhar)
+  return () => {
+    cancelAnimationFrame(quadro)
+    ctx.clearRect(0, 0, larguraCanvas, alturaCanvas)
+  }
+}
+
 export function FlyingDropdown({ rotulo, valor, opcoes, onChange, disabled }) {
   const id = useId()
+  const raiz = useRef(null)
   const controle = useRef(null)
   const menu = useRef(null)
+  const canvas = useRef(null)
   const [aberto, setAberto] = useState(false)
-  const [saidas, setSaidas] = useState(0)
+  const [saindo, setSaindo] = useState(false)
   const atual = opcoes.find((opcao) => opcao.id === valor) ?? opcoes[0]
+  const cores = paletasFragmentos[opcoes.indexOf(atual) % paletasFragmentos.length]
   const expandido = aberto && !disabled
 
+  function abrir() {
+    setSaindo(false)
+    setAberto(true)
+  }
+
   function fechar(restaurar = false) {
+    if (!expandido) return
+    setSaindo(!matchMedia('(prefers-reduced-motion: reduce)').matches)
     setAberto(false)
-    setSaidas((total) => total + 1)
     if (restaurar) controle.current.focus()
   }
+
+  const fecharFora = useEffectEvent((evento) => {
+    if (!raiz.current.contains(evento.target)) fechar()
+  })
 
   useEffect(() => {
     if (!expandido) return
     const alvo = menu.current.querySelector('[aria-checked="true"]') ?? menu.current.querySelector('button')
     alvo?.focus()
-    function fora(evento) {
-      if (!controle.current.contains(evento.target) && !menu.current.contains(evento.target)) {
-        setAberto(false)
-      }
-    }
+    const fora = (evento) => fecharFora(evento)
     document.addEventListener('pointerdown', fora)
     return () => document.removeEventListener('pointerdown', fora)
   }, [expandido])
+
+  useEffect(() => {
+    if (!expandido && !saindo) return
+    const preferencia = matchMedia('(prefers-reduced-motion: reduce)')
+    const limpar = preferencia.matches ? undefined : animarFragmentos(menu.current, canvas.current, saindo, cores)
+    const timer = saindo ? window.setTimeout(() => setSaindo(false), 500) : undefined
+    function parar(evento) {
+      if (!evento.matches) return
+      limpar?.()
+      if (saindo) setSaindo(false)
+    }
+    preferencia.addEventListener('change', parar)
+    return () => {
+      window.clearTimeout(timer)
+      preferencia.removeEventListener('change', parar)
+      limpar?.()
+    }
+  }, [expandido, saindo, cores])
 
   function aoTeclar(evento) {
     if (disabled) return
@@ -87,7 +181,7 @@ export function FlyingDropdown({ rotulo, valor, opcoes, onChange, disabled }) {
     if (['ArrowDown', 'ArrowUp'].includes(evento.key)) {
       evento.preventDefault()
       if (!expandido) {
-        setAberto(true)
+        abrir()
         return
       }
       const itens = [...menu.current.querySelectorAll('button')]
@@ -96,23 +190,24 @@ export function FlyingDropdown({ rotulo, valor, opcoes, onChange, disabled }) {
     }
   }
 
-  return <div className="flying-dropdown" onKeyDown={aoTeclar} onBlur={(evento) => {
+  return <div ref={raiz} className="flying-dropdown" onKeyDown={aoTeclar} onBlur={(evento) => {
     if (expandido && evento.relatedTarget && !evento.currentTarget.contains(evento.relatedTarget)) fechar()
   }}>
     <span id={id + '-rotulo'}>{rotulo}</span>
     <button ref={controle} id={id + '-botao'} type="button" className="flying-controle"
       aria-labelledby={id + '-rotulo ' + id + '-botao'} aria-expanded={expandido}
       aria-controls={id + '-opcoes'} disabled={disabled}
-      onClick={() => expandido ? fechar() : setAberto(true)}>
+      onClick={() => expandido ? fechar() : abrir()}>
       {atual.nome}<svg className="flying-seta" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" /></svg>
     </button>
     <div ref={menu} id={id + '-opcoes'} role="radiogroup" aria-labelledby={id + '-rotulo'}
-      className="flying-opcoes" hidden={!expandido}>
+      className="flying-opcoes" data-saindo={saindo} hidden={!expandido && !saindo}
+      inert={!expandido} aria-hidden={!expandido}>
       {opcoes.map((opcao) => <button key={opcao.id} type="button" role="radio" tabIndex={-1}
         aria-checked={valor === opcao.id} onClick={() => { onChange(opcao.id); fechar(true) }}>
         {opcao.nome}{valor === opcao.id && <span aria-hidden="true">✓</span>}
       </button>)}
     </div>
-    {saidas > 0 && !expandido && <span key={saidas} className="flying-particulas" aria-hidden="true"><i /><i /><i /></span>}
+    <canvas ref={canvas} className="flying-particulas" aria-hidden="true" hidden={!expandido && !saindo} />
   </div>
 }

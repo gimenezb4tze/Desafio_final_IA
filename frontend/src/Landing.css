@@ -138,18 +138,6 @@
     animation: lp-sobe 0.95s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
-.lp-lado {
-    flex: 0 1 340px;
-    min-width: 260px;
-}
-
-.lp-lado p {
-    margin: 0 0 24px;
-    font-size: 16px;
-    line-height: 1.5;
-    color: rgba(255, 255, 255, 0.92);
-}
-
 .lp-botoes {
     display: flex;
     flex-wrap: wrap;
@@ -410,22 +398,6 @@
     padding-top: 160px;
 }
 
-.lp-lado {
-    flex: 0 1 420px;
-    max-width: 420px;
-}
-
-.lp-lado p {
-    max-width: none;
-    font-size: 1rem;
-    line-height: 1.8;
-    margin-bottom: 28px;
-}
-
-lp-hero {
-    min-height: 900px;
-}
-
 .lp-hero .lp-canvas {
     height: 720px;
 }
@@ -438,18 +410,12 @@ lp-hero {
     background-image: linear-gradient(to bottom, var(--lp-azul) 0, rgba(33, 34, 53, 0) 280px);
 }
 
-@media (min-width: 761px) {
-    .lp-hero .lp-lado {
-        translate: 0 130px;
-    }
-}
-
 .lp-hero {
-    min-height: 750px;
+    min-height: clamp(400px, 74vh, 750px);
 }
 
 .lp-base {
-    padding-bottom: 190px;
+    padding-bottom: clamp(42px, 10vh, 110px);
 }
 
 .lp-cartao:hover {
@@ -459,19 +425,29 @@ lp-hero {
 
 
 .lp-faixa {
+    container-type: inline-size;
+    overflow: hidden;
     background: #18162b;
     border-block: 1px solid #514763;
     color: #f6e6db;
+}
+.lp-faixa-trilho {
     display: flex;
-    flex-wrap: wrap;
+    width: max-content;
+    animation: lp-rola 26s linear infinite;
+}
+.lp-faixa ul {
+    display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 6px 18px;
+    justify-content: space-around;
+    flex: none;
+    min-width: 100cqw;
     list-style: none;
     margin: 0;
-    padding: 12px clamp(14px, 4vw, 48px);
+    padding: 12px 0;
     font-size: .86rem;
 }
+.lp-faixa li { white-space: nowrap; padding-inline: clamp(14px, 3vw, 42px); }
 .lp-faixa b { color: #ffb279; font-variant-numeric: tabular-nums; }
 .lp-highlight {
     color: #ffe6d8;
@@ -489,4 +465,7 @@ lp-hero {
 @keyframes gradiente-catalogo { to { background-position: 100% 0; } }
 @media (prefers-reduced-motion: reduce) {
     .lp .lp-animated-gradient, .lp-highlight { animation: none; }
+    .lp-faixa-trilho { width: auto; }
+    .lp-faixa ul { flex: 1; flex-wrap: wrap; row-gap: 6px; }
+    .lp-faixa ul[aria-hidden="true"] { display: none; }
 }

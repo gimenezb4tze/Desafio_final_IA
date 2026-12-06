@@ -92,7 +92,16 @@
   text-align: left;
   min-height: 44px;
 }
-.flying-seta { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; }
+.flying-seta {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  transition: transform .18s ease-out;
+}
+.flying-controle[aria-expanded="true"] .flying-seta { transform: rotate(180deg); }
 .flying-opcoes {
   position: absolute;
   z-index: 5;
@@ -103,24 +112,28 @@
   border-radius: 12px;
   box-shadow: 0 14px 35px #09061770;
   transform-origin: top;
-  animation: menu-entra .19s cubic-bezier(.23,1,.32,1) both;
+  animation: menu-entra .22s cubic-bezier(.16,1,.3,1) both;
 }
 .flying-opcoes button { border: 0; }
 .flying-opcoes button:is(:hover,:focus-visible,[aria-checked="true"]) { background-color: #413952; }
-.flying-particulas { position: absolute; top: 100%; left: 20%; right: 20%; pointer-events: none; }
-.flying-particulas i {
-  position: absolute;
-  left: 50%;
-  width: 7px;
-  aspect-ratio: 1;
-  background: #f6ac75;
-  animation: menu-sai .23s ease-out both;
-  --saida: -34px;
+.flying-opcoes[data-saindo="true"] {
+  pointer-events: none;
+  mask-image: linear-gradient(#000 46%, transparent 52%);
+  mask-size: 100% 220%;
+  mask-repeat: no-repeat;
+  animation: menu-sai .39s linear both;
 }
-.flying-particulas i:nth-child(2) { --saida: 0px; background: #eee3fc; }
-.flying-particulas i:nth-child(3) { --saida: 39px; background: #9c8cec; }
-@keyframes menu-entra { from { opacity: 0; transform: translateY(-5px) scale(.96); } }
-@keyframes menu-sai { to { opacity: 0; transform: translate(var(--saida), 25px) rotate(18deg); } }
+.flying-particulas {
+  position: absolute;
+  z-index: 6;
+  top: calc(100% + 6px);
+  pointer-events: none;
+}
+@keyframes menu-entra { from { opacity: .35; transform: translateY(-5px) scale(.98); } }
+@keyframes menu-sai {
+  from { mask-position: top; }
+  to { mask-position: bottom; visibility: hidden; }
+}
 
 .flow-button { position: relative; isolation: isolate; }
 .flow-button::after {
@@ -143,5 +156,7 @@
     animation: none;
   }
   .fluid-tooltip-balao { transition: none; }
+  .flying-seta { transition: none; }
+  .flying-opcoes[data-saindo="true"] { visibility: hidden; }
   .flying-particulas { display: none; }
 }
