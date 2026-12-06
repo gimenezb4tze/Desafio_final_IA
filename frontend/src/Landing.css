@@ -469,3 +469,54 @@
     .lp-faixa ul { flex: 1; flex-wrap: wrap; row-gap: 6px; }
     .lp-faixa ul[aria-hidden="true"] { display: none; }
 }
+
+.lp-faixa {
+  position: relative;
+  background: linear-gradient(90deg, #18162b, #221c33 50%, #18162b);
+  border-block: 0;
+  /* sumir nas pontas em vez de cortar seco */
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+/* fios laranja finos em cima e embaixo */
+.lp-faixa::before,
+.lp-faixa::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #ff840099, transparent);
+}
+.lp-faixa::before { top: 0; }
+.lp-faixa::after { bottom: 0; }
+
+.lp-faixa ul { padding: 16px 0; }
+
+.lp-faixa li {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  font: 400 12px var(--lp-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #c9bfd6;
+}
+.lp-faixa li::after {
+  content: '//';
+  margin-left: clamp(14px, 3vw, 42px);
+  color: #ff8400;
+  opacity: 0.55;
+}
+.lp-faixa b {
+  font: 700 26px/1 'Inter Tight', system-ui, sans-serif;
+  letter-spacing: -0.03em;
+  color: #ffb279;
+}
+
+.lp-faixa:hover .lp-faixa-trilho { animation-play-state: paused; }
+
+@media (max-width: 760px) {
+  .lp-faixa b { font-size: 20px; }
+  .lp-faixa li { font-size: 11px; }
+}

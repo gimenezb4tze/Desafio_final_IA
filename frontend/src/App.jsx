@@ -15,6 +15,7 @@ import { CopyButton, FlowButton, FlyingDropdown, FluidTooltip } from './Interfac
 import { aoMudarSessao, sessaoAtual, sair } from './services/auth'
 import { buscarPerfil } from './services/perfil'
 import './Catalogo.css'
+import { FotoPersonagem } from './Personagem'
 
 const PORTAL_EDITAIS_CAMPUS = 'https://www.sapucaia.ifsul.edu.br/editaisedocumentos'
 
@@ -311,7 +312,7 @@ function Salvos({ saved, q, onVer, folha, onMudarPagina, onLimparBusca }) {
     if (previa || !origem.current) return
     const { botao, principal, rolagem } = origem.current
     origem.current = null
-    ;(botao.isConnected ? botao : principal).focus({ preventScroll: true })
+      ; (botao.isConnected ? botao : principal).focus({ preventScroll: true })
     window.scrollTo({ top: rolagem, behavior: 'instant' })
   }, [previa])
 
@@ -647,10 +648,25 @@ function Aplicacao({ usuarioId }) {
           onChange={(e) => mudarBusca(e.target.value)}
         />
       </label>
-      <FluidTooltip texto="Edite seus interesses e seu personagem.">
-        {(id) => <button className="avatar" aria-label="Abrir perfil" aria-describedby={id}
-          onClick={() => irPara('perfil')}>{perfil.personalizacao?.nome?.[0]?.toLocaleUpperCase('pt-BR') || 'A'}</button>}
-      </FluidTooltip>
+
+      <div className="topo-usuario">
+        {!naHome && (
+          <span className={'topo-nome' + (perfil.personalizacao?.assinatura && perfil.personalizacao?.nome ? ' assinatura' : '')}>
+            {perfil.personalizacao?.nome?.trim() || 'Aluno'}
+          </span>
+        )}
+        <FluidTooltip texto="Edite seus interesses e seu personagem.">
+          {(id) => <button className="avatar avatar-foto" aria-describedby={id}
+            aria-label={'Abrir perfil, ' + contarSequencia(atividade.registro) + ' dias seguidos'}
+            onClick={() => irPara('perfil')}>
+            <FotoPersonagem personalizacao={perfil.personalizacao} />
+            <span className={'avatar-fogo' + (contarSequencia(atividade.registro) > 0 ? ' acesa' : '')} aria-hidden="true">
+              <svg viewBox="0 0 32 32"><path d="M17 3c1 7-5 9-5 14-2-1-3-3-3-5a10 10 0 1 0 14 0c-1 2-1 3-3 4 2-5 0-10-3-13Z" /></svg>
+              <b>{contarSequencia(atividade.registro)}</b>
+            </span>
+          </button>}
+        </FluidTooltip>
+      </div>
     </header>
   )
 

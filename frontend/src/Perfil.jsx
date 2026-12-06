@@ -51,13 +51,20 @@ function Recomendacoes({ perfil, onVer }) {
     || a.vaga.id.localeCompare(b.vaga.id))
   return <section className="recomendacoes-perfil"><h2>Recomendações para seu perfil</h2>
     {recomendadas.length === 0 && <p>Nenhuma vaga do catálogo combina com as habilidades informadas.</p>}
-    {recomendadas.map(({ vaga, faltam, atendidas, emComum, modalidadeCoincide }) => <article key={vaga.id}>
-      <h3>{vaga.titulo} · {vaga.org}</h3>
-      <p>Aceita curso técnico. Habilidades atendidas: {atendidas.join(', ') || 'nenhuma'}. Habilidades a desenvolver: {faltam.join(', ') || 'nenhuma'}.</p>
-      <p>Interesses em comum: {emComum.join(', ') || 'nenhum informado'}. Modalidade da vaga: {vaga.modalidadeRotulo || 'a confirmar'}{modalidadeCoincide && ' (sua preferência)'}.</p>
-      <button data-item={vaga.id} onClick={() => onVer(vaga)}>Ver vaga</button>
-      <Capacitacoes lacunas={faltam} onVer={onVer} />
-    </article>)}
+    {recomendadas.map(({ vaga, faltam, atendidas, emComum, modalidadeCoincide }) =>
+      <article key={vaga.id}>
+        <h3>{vaga.titulo} · {vaga.org}</h3>
+        <p>Aceita curso técnico.</p>
+        <p className="rec-linha"><b>Atendidas</b>
+          {atendidas.length ? atendidas.map((h) => <span className="rec-tag ok" key={h}>{h}</span>) : <em>nenhuma</em>}
+        </p>
+        <p className="rec-linha"><b>A desenvolver</b>
+          {faltam.length ? faltam.map((h) => <span className="rec-tag falta" key={h}>{h}</span>) : <em>nenhuma</em>}
+        </p>
+        <p>Interesses em comum: {emComum.join(', ') || 'nenhum informado'}. Modalidade da vaga: {vaga.modalidadeRotulo || 'a confirmar'}{modalidadeCoincide && ' (sua preferência)'}.</p>
+        <button data-item={vaga.id} onClick={() => onVer(vaga)}>Ver vaga</button>
+        <Capacitacoes lacunas={faltam} onVer={onVer} />
+      </article>)}
   </section>
 }
 
@@ -118,6 +125,6 @@ export default function Perfil({ atividade, animarSequencia, onFimSequencia, per
       <span role="status" className="retorno-perfil">{aviso}</span>
       {erro && <p role="alert">{erro}</p>}
     </form>
-    <Recomendacoes perfil={perfil} onVer={onVer}/>
+    <Recomendacoes perfil={perfil} onVer={onVer} />
   </>
 }

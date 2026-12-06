@@ -177,3 +177,8 @@ export default function Personagem({ usuarioId, personalizacao, onSalvar }) {
     {celebrando && <ChuvaDeFolhas />}
   </div>
 }
+
+export function FotoPersonagem({ personalizacao }) {
+  const { cor, acessorio } = lerAparencia(personalizacao)
+  return <Retrato cor={CORES.find(({ id }) => id === cor).valor} acessorio={acessorio} celebrando={false} />
+}
