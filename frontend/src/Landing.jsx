@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import './Landing.css'
 import codigoImg from './assets/codigo.png'
+import { FlowButton } from './Interface'
 
 const CARTOES = [
     { chave: 'vagas', tag: '<Vaga />', titulo: 'Vagas', texto: 'Estágios e oportunidades de TI, com a data da última consulta e link direto para candidatura.' },
@@ -165,7 +166,7 @@ export default function Landing({ topo, totais, children }) {
                 </div>
                 <div className="lp-botoes">
                     <a className="lp-btn lp-laranja lp-grande" href="#vagas">Explorar as vagas →</a>
-                    <a className="lp-btn lp-contorno lp-grande" href="#mundi">Conhecer a Mundi</a>
+                    <FlowButton className="lp-btn lp-contorno lp-grande" href="#mundi">Conhecer a Mundi</FlowButton>
                 </div>
             </section>
         </div>

@@ -7,7 +7,7 @@ import { contarSequencia, lerRegistro, registrarAbertura } from './atividade'
 import logoIfsul from './assets/logo-circuito.svg'
 import Landing from './Landing'
 import Login from './Login'
-import { CopiarLink, FlyingDropdown, FluidTooltip } from './Interface'
+import { CopyButton, FlowButton, FlyingDropdown, FluidTooltip } from './Interface'
 import { aoMudarSessao, sessaoAtual, sair } from './services/auth'
 import { buscarPerfil } from './services/perfil'
 import './Catalogo.css'
@@ -224,7 +224,7 @@ function Mundi() {
           <li><h3>Entre na plataforma</h3><p>Na página do curso, selecione “Entrar”. Use sua conta da Mundi ou faça o cadastro no portal.</p></li>
           <li><h3>Estude e emita o certificado</h3><p>Conclua as atividades exigidas com nota mínima 6 em cada uma para emitir o certificado na plataforma.</p></li>
         </ol>
-        <a className="btn-cta flow-button" href="https://mundi.ifsul.edu.br/portal/" target="_blank" rel="noreferrer">Acessar o portal Mundi</a>
+        <FlowButton className="btn-cta" href="https://mundi.ifsul.edu.br/portal/" target="_blank" rel="noreferrer">Acessar o portal Mundi</FlowButton>
       </section>
     </div>
   )
@@ -276,7 +276,7 @@ function Detalhe({ item, salvo, onSalvar, onVoltar, onAtividade, pagina }) {
     {ehVaga && <Icon name="salvos" />}
     {salvo ? 'Salvo' : 'Salvar'}
   </button>
-  const copiar = item.url && <CopiarLink key={item.id} url={item.url} />
+  const copiar = item.url && <CopyButton key={item.id} value={item.url} />
 
   if (ehVaga) {
     const dados = [

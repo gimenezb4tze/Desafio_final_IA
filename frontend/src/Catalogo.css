@@ -188,7 +188,6 @@
 }
 
 .vaga-acoes .copiar-link { display: grid; justify-items: start; }
-.vaga-acoes .copiar-retorno:empty { display: none; }
 .vaga-acoes .copiar-link .fluid-tooltip-balao { inset-inline: auto 0; }
 .pagina .vaga-acoes :is(.btn-cta, .btn-sec) {
   display: inline-flex;

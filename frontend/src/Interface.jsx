@@ -30,23 +30,52 @@ export function FluidTooltip({ texto, children }) {
   </span>
 }
 
-export function CopiarLink({ url }) {
-  const [aviso, setAviso] = useState('')
+// Adaptações de Flow Button e Copy Button do Spell UI (MIT). Veja SPELL-UI-LICENSE.txt.
+export function FlowButton({ href, className = '', children, ...props }) {
+  const Elemento = href ? 'a' : 'button'
+  return <Elemento {...(href ? { href } : { type: 'button' })} {...props} className={`spell-flow ${className}`}>
+    {children}
+    <svg className="spell-flow-borda" aria-hidden="true">
+      <rect x=".5" y=".5" />
+    </svg>
+  </Elemento>
+}
+
+export function CopyButton({ value, size = 'default' }) {
+  const [estado, setEstado] = useState('')
+  const copiado = estado === 'copiado'
+  useEffect(() => {
+    if (!copiado) return
+    const timer = window.setTimeout(() => setEstado(''), 1500)
+    return () => window.clearTimeout(timer)
+  }, [copiado])
+
   async function copiar() {
+    if (copiado) return
     try {
-      await navigator.clipboard.writeText(url)
-      setAviso('Link copiado.')
+      await navigator.clipboard.writeText(value)
+      setEstado('copiado')
     } catch {
-      setAviso('Não foi possível copiar. Abra a fonte oficial para acessar o endereço.')
+      setEstado('erro')
     }
   }
+
   return <div className="copiar-link">
-    <FluidTooltip texto="Copia o endereço publicado pela instituição.">
-      {(id) => <button className="btn-sec" type="button" aria-describedby={id} onClick={copiar}>
-        {aviso === 'Link copiado.' ? 'Copiado' : 'Copiar link'}
+    <FluidTooltip texto={copiado ? 'Link copiado' : 'Copiar link'}>
+      {() => <button className="spell-copy" type="button" aria-label="Copiar link"
+        aria-disabled={copiado} data-size={size} data-copiado={copiado} onClick={copiar}>
+        <svg className="spell-copy-icone" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="8" y="8" width="12" height="12" rx="2" />
+          <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" />
+        </svg>
+        <svg className="spell-copy-sinal" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m5 12 4 4L19 6" />
+        </svg>
       </button>}
     </FluidTooltip>
-    <span role="status" className="copiar-retorno">{aviso}</span>
+    <span role="status" className="copiar-retorno">
+      {copiado ? 'Link copiado.' : estado === 'erro' ? 'Não foi possível copiar. Abra a fonte oficial para acessar o endereço.' : ''}
+    </span>
   </div>
 }
 
