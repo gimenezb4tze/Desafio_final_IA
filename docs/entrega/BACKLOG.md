@@ -16,7 +16,7 @@ A entrega usa React e Vite, Supabase e o catálogo limpo da IF-03. O aluno consu
 ## Perguntas em aberto para a equipe
 
 - [x] **Divisão das fontes.** Vagas, cursos e outras oportunidades externas por API ou catálogo automatizável. Projetos de ensino do IFSul por planilha.
-- [ ] **Validar as fontes candidatas.** Testar a [Jooble Brasil](https://br.jooble.org/api/about) para vagas e a [Microsoft Learn Platform Catalog API](https://learn.microsoft.com/en-us/training/support/integrations-learn-platform-api-catalog) para cursos. Avaliar o [catálogo da EV.G](https://www.escolavirtual.gov.br/catalogo) como opção por CSV oficial. Confirmar acesso, custo dentro do plano gratuito, cobertura para TDS, dados retornados e condições de reutilização na IF-14.
+- [x] **Validar as fontes candidatas.** Jooble Brasil para vagas e catálogo público do Microsoft Learn para cursos, ambos testados no plano gratuito e usados na IF-06. A EV.G não oferece CSV oficial localizável e ficou fora desta entrega. Limites de requisição e termos de reexibição seguem a confirmar. [Relatório da IF-14](../dados/IF-14-FONTES.md)
 - [x] **Público da entrega final.** Estudantes do Técnico em Desenvolvimento de Sistemas (TDS) do IFSul Câmpus Sapucaia do Sul.
 - [x] **Regra do streak.** Abrir, pelo IFstart, o link oficial de uma vaga, curso ou projeto conta como atividade. A primeira abertura válida do dia conta uma vez, no horário de Brasília.
 
@@ -50,7 +50,7 @@ A IF-15 (streak), a calculadora de horas, a pontuação por certificados e o des
 
 | Pessoa | Resultado comprovado | Próximo repasse |
 | --- | --- | --- |
-| Mohamad | O workflow de resumo já tem uma execução versionada sobre os 8 registros. | Concluir IF-06 e IF-14, com fontes, leitura da planilha, atualização e execução integrada. [Contrato de dados](../dados/ENTREGA-DADOS.md#repasse-ao-n8n-e-ao-frontend) |
+| Mohamad | IF-14 e IF-06 concluídas. O workflow de ingestão roda no n8n 3.4.4 com Jooble, Microsoft Learn e a cópia de teste da curadoria, passa pela limpeza IF-03 e pela IA IF-05 e cumpre reexecução sem duplicatas e retirada de encerrados. [Automação](../../automacao/README.md) | Bryan revisa as decisões da IA sobre os trechos curtos da Jooble antes de exibi-las ao aluno. Publicar o CSV da planilha para a leitura direta. [Fontes](../dados/IF-14-FONTES.md) |
 | Samuel | IF-09 a IF-12 e IF-15 validadas no fluxo integrado em janela estreita. | Refinar o design do percurso com Bryan. [Ensaio](DEMONSTRACAO.md#ensaio-no-navegador) |
 | Nick | IF-03 integrada. A amostra e o catálogo têm os mesmos 8 IDs, sem duplicatas. | Usar o esquema limpo como referência para a integração das fontes. [IF-03](../dados/IF-03-LIMPEZA.md) |
 | Bryan | IF-01, IF-04, IF-05, IF-07, IF-08 e IF-13 documentadas e verificadas. A amostra e a planilha da IF-02 estão prontas. | A confirmação de leitura pelo n8n segue na frente do Mohamad. Revisar regras institucionais quando houver resposta da coordenação. |
@@ -80,7 +80,7 @@ Bryan assumiu IF-02, IF-04 e IF-07 de Manuela e IF-05 de Nick. A carga registra 
 | IF-03 | Concluída | [Catálogo limpo](../../dados/catalogo-if03.json), com 8 IDs preservados e 8 testes de limpeza. |
 | IF-04 | Concluída | [Exploração antes e depois](../../analise/resultado-exploratorio.json), com 8 publicações únicas em cada entrada. |
 | IF-05 | Concluída | [Análise e recomendações](../../analise/resultado-recomendacoes.json), [12 verificações sem divergências](../../analise/validacao.json) e caso do Samuel no navegador. |
-| IF-06 e IF-14 | Em andamento com Mohamad | [Execução da automação existente](../../automacao/resumo-amostra.execucao.json). Falta integrar as fontes e a curadoria na rotina. |
+| IF-06 e IF-14 | Concluídas | [Fontes testadas](../dados/IF-14-FONTES.md) e [workflow de ingestão](../../automacao/README.md#if-06--ingestão-de-oportunidades). Em 06/12/2026, 156 registros (54 vagas, 100 cursos, 2 projetos de teste). A reexecução teve 0 inseridos e 0 IDs duplicados, e o projeto de teste encerrado saiu dos abertos. [Registro das execuções](../../automacao/ingestao.execucao.json). As decisões da IA sobre a Jooble pedem revisão humana. |
 | IF-07 e IF-11 | Entregues com ressalvas documentadas | [Regras das matrizes 254 e 669](../produto/HORAS-COMPLEMENTARES.md) e consulta no frontend. Cômputos da 254 e transições seguem em confirmação. |
 | IF-08 | Pacote disponível | [README](../../README.md#gerar-e-verificar-os-dados), evidências e roteiro de instalação e reprodução. A execução independente anterior está registrada abaixo. |
 | IF-09 a IF-10 | Concluídas | Perfil, catálogo, recomendação, status e ações oficiais. A ficha histórica explica a falha do AVA e oferece os editais como referência. [Ensaio](DEMONSTRACAO.md#ensaio-no-navegador) |
