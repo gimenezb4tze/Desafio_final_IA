@@ -306,7 +306,7 @@ function lerSalvos() {
   }
 }
 
-function App() {
+function Aplicacao({ usuarioId }) {
   const [{ pagina, aberto }, setDestino] = useState(lerDestino)
   const destinoAnterior = useRef({ pagina, aberto })
   const principal = useRef(null)
@@ -320,14 +320,12 @@ function App() {
       ; (origem || principal.current).focus()
   }, [pagina, aberto])
   const [q, setQ] = useState('')
-  const [perfil, setPerfil] = useState(() => ({
-    habilidades: '', interesses: '', modalidade: '', ...lerRegistro('ifstart.perfil', {}),
-  }))
+  const [perfil, setPerfil] = useState({ habilidades: '', interesses: '', modalidade: '' })
+  const [estadoPerfil, setEstadoPerfil] = useState('carregando')
+  const [tentativaPerfil, setTentativaPerfil] = useState(0)
   const [saved, setSaved] = useState(lerSalvos)
   const [aviso, setAviso] = useState('')
   const [atividade, setAtividade] = useState(() => lerRegistro('ifstart.atividade', null))
-  const [usuario, setUsuario] = useState(null)
-  const [verificando, setVerificando] = useState(true)
   const abrirOficial = () => {
     try { setAtividade(registrarAbertura()) }
     catch { setAviso('O navegador não permitiu registrar a atividade.') }
@@ -347,16 +345,25 @@ function App() {
   }, [])
 
   useEffect(() => {
-    sessaoAtual().then((u) => { setUsuario(u); setVerificando(false) })
-    return aoMudarSessao(setUsuario)
-  }, [])
+    let ativo = true
+    buscarPerfil(usuarioId).then((dados) => {
+      if (!ativo) return
+      if (dados) setPerfil(dados)
+      setEstadoPerfil('pronto')
+    }).catch(() => {
+      if (ativo) setEstadoPerfil('erro')
+    })
+    return () => { ativo = false }
+  }, [usuarioId, tentativaPerfil])
 
-  useEffect(() => {
-    if (!usuario) return
-    buscarPerfil()
-      .then((dados) => { if (dados) setPerfil((atual) => ({ ...atual, ...dados })) })
-      .catch(() => { })
-  }, [usuario])
+  const recarregarPerfil = () => {
+    setEstadoPerfil('carregando')
+    setTentativaPerfil((atual) => atual + 1)
+  }
+
+  const encerrarSessao = () => {
+    sair().catch(() => setAviso('Não foi possível sair. Tente novamente.'))
+  }
 
   const irPara = (aba) => { window.location.hash = aba }
   const setAberto = (item) => {
@@ -399,11 +406,11 @@ function App() {
     mundi: <Mundi />,
     salvos: <Salvos saved={saved} onVer={setAberto} />,
     horas: <Horas />,
-    perfil: <Perfil atividade={atividade} perfil={perfil} onEditar={setPerfil} onVer={setAberto} />,
+    perfil: <Perfil
+      atividade={atividade} perfil={perfil} estado={estadoPerfil} usuarioId={usuarioId}
+      onEditar={setPerfil} onVer={setAberto} onRecarregar={recarregarPerfil}
+    />,
   }
-
-  if (verificando) return null
-  if (!usuario) return <Login />
 
   return (
     <Favoritos.Provider value={saved}>
@@ -429,7 +436,7 @@ function App() {
             ))}
           </nav>
 
-          <button className="nav-item sair" onClick={sair} title="Sair">
+          <button className="nav-item sair" onClick={encerrarSessao} title="Sair">
             <span>Sair</span>
           </button>
         </aside>
@@ -456,4 +463,28 @@ function App() {
   )
 }
 
-export default App
+export default function App() {
+  const [usuario, setUsuario] = useState(undefined)
+  const [erroSessao, setErroSessao] = useState('')
+
+  useEffect(() => {
+    let ativo = true
+    const cancelar = aoMudarSessao((atual) => {
+      setUsuario(atual)
+      if (atual) setErroSessao('')
+    })
+    sessaoAtual().catch(() => {
+      if (!ativo) return
+      setErroSessao('Não foi possível verificar sua sessão. Tente entrar novamente.')
+      setUsuario(null)
+    })
+    return () => {
+      ativo = false
+      cancelar()
+    }
+  }, [])
+
+  if (usuario === undefined) return <main className="login-pagina"><p role="status">Verificando sessão…</p></main>
+  if (!usuario) return <Login avisoSessao={erroSessao} />
+  return <Aplicacao key={usuario.id} usuarioId={usuario.id} />
+}

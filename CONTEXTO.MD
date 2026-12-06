@@ -1,13 +1,13 @@
-# IFstart
+# ImPulsa
 
-O IFstart é a plataforma web do Desafio Final de IA e Dados para estudantes do curso Técnico em Desenvolvimento de Sistemas do IFSul. A ideia é ajudar os alunos a ampliar o currículo com cursos, projetos e programas, encontrar estágios e vagas de jovem aprendiz compatíveis com o curso e consultar regras de horas complementares no mesmo lugar.
+O ImPulsa é a plataforma web do Desafio Final de IA e Dados para estudantes do curso Técnico em Desenvolvimento de Sistemas do IFSul. A ideia é ajudar os alunos a ampliar o currículo com cursos, projetos e programas, encontrar estágios e vagas de jovem aprendiz compatíveis com o curso e consultar regras de horas complementares no mesmo lugar.
 
 ## Estado atual
 
-- A interface tem Início, Vagas, Programas, Cursos, Mundi e Salvos. Há busca por título ou instituição, filtros por nível ou modalidade nas vagas e por tema nos cursos, além de telas de detalhes.
-- As vagas, os programas e os cursos vêm de dados estáticos em `frontend/src/data.js`. O catálogo atual tem caráter demonstrativo. A tela de detalhes ainda precisa de links de candidatura e acesso ao curso.
-- Os favoritos funcionam durante a sessão da página. O estado se perde ao recarregar. A tela Mundi tem uma descrição e um botão sem ação implementada.
-- Há um frontend React com Vite. Backend, autenticação, armazenamento compartilhado e integrações com fontes externas ainda não fazem parte do código.
+- Após o login, a interface oferece Início, Vagas, Programas, Cursos, Mundi, Salvos, Horas complementares e Perfil.
+- O catálogo exibido usa a amostra versionada e os itens reunidos em `frontend/src/data.js`. Os detalhes exibem o link oficial quando disponível.
+- O Supabase autentica a conta e guarda as habilidades, os interesses e a modalidade do perfil. Favoritos e sequência de dias são armazenados no navegador. Os dados de perfil gravados pelas versões anteriores no navegador não têm vínculo com uma conta.
+- O [README](README.md#rodar-no-windows) descreve como configurar o Supabase e rodar o frontend em React com Vite.
 
 ## Escopo discutido pela equipe
 
@@ -16,7 +16,7 @@ O IFstart é a plataforma web do Desafio Final de IA e Dados para estudantes do 
 - **Perfil e recomendações.** O aluno informa habilidades técnicas, áreas de interesse e modalidade de trabalho preferida. A IA interpreta a escolaridade e as habilidades exigidas ou desejáveis no anúncio. Uma vaga que exige graduação pertence ao público de ensino superior. Para um aluno elegível com uma ou duas habilidades ainda ausentes do perfil, mostrar a oportunidade, explicar a correspondência e indicar um curso ou projeto de ensino relacionado. A primeira entrega atende exclusivamente estudantes de TDS.
 - **IA e dados.** A entrega técnica exige IA aplicada, tratamento de dados reais, análise exploratória e automação. O grupo priorizou um fluxo no n8n que processe oportunidades e alimente a recomendação. As fontes e o modo de acesso estão em pesquisa.
 - **Horas.** O TDS de Sapucaia do Sul tem matriz 254 (2022/1, 300 h) e matriz 669 (2026/1, 210 h). A interface deve identificar o vínculo do estudante e consultar a [referência por matriz](HORAS-COMPLEMENTARES.md), que registra a fonte e as regras a confirmar.
-- **Engajamento.** O streak é candidato à primeira versão. Abrir pelo IFstart o link oficial de uma vaga, curso ou projeto conta uma vez por dia, no horário de Brasília. Pontuar certificados e horas complementares fica para depois da definição de validação e tratamento de duplicatas. Destacar visualmente habilidades reforçadas por atividades, como Docker após cursos e projetos, também é uma evolução futura.
+- **Engajamento.** Abrir pelo ImPulsa o link oficial de uma vaga, curso ou projeto conta uma vez por dia, no horário de Brasília. Pontuar certificados e horas complementares fica para depois da definição de validação e tratamento de duplicatas. Destacar visualmente habilidades reforçadas por atividades, como Docker após cursos e projetos, também é uma evolução futura.
 
 ## Como validar a ideia com estudantes
 

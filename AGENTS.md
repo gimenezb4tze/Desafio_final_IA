@@ -1,4 +1,4 @@
-# Instruções do IFstart
+# Instruções do ImPulsa
 
 Leia [CONTEXTO.MD](CONTEXTO.MD) para entender o público, o estado do protótipo e o escopo do produto. Consulte [SKILLS.MD](SKILLS.MD) ao planejar, revisar ou validar trabalho no repositório.
 
@@ -11,15 +11,17 @@ Leia [CONTEXTO.MD](CONTEXTO.MD) para entender o público, o estado do protótipo
 
 ## Comandos do projeto
 
-```sh
+Configure o Supabase conforme o [README](README.md#rodar-no-windows).
+
+```powershell
 cd frontend
-npm ci
-npm run dev
-npm run lint
-npm run build
+npm.cmd ci
+npm.cmd run dev
+npm.cmd run lint
+npm.cmd run build
 ```
 
-Abra `http://localhost:5173` enquanto o servidor de desenvolvimento estiver ativo. Para mudanças de fluxo, confira também o cenário afetado no navegador com o [Playwright CLI](SKILLS.MD#playwright-cli).
+Abra a URL local exibida pelo Vite. Para mudanças de fluxo, confira também o cenário afetado no navegador com o [Playwright CLI](SKILLS.MD#playwright-cli).
 
 ## Fluxo no GitHub
 

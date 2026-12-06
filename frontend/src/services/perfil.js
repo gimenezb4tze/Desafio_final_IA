@@ -1,26 +1,18 @@
 import { supabase } from '../lib/supabase'
 
-async function usuarioAtual() {
-  const { data, error } = await supabase.auth.getUser()
-  if (error || !data.user) throw new Error('Faça login para salvar o perfil.')
-  return data.user
-}
-
-export async function buscarPerfil() {
-  const user = await usuarioAtual()
+export async function buscarPerfil(usuarioId) {
   const { data, error } = await supabase
     .from('perfis')
     .select('habilidades, interesses, modalidade')
-    .eq('id', user.id)
+    .eq('id', usuarioId)
     .maybeSingle()
   if (error) throw error
   return data
 }
 
-export async function salvarPerfil({ habilidades, interesses, modalidade }) {
-  const user = await usuarioAtual()
+export async function salvarPerfil(usuarioId, { habilidades, interesses, modalidade }) {
   const { error } = await supabase.from('perfis').upsert({
-    id: user.id,
+    id: usuarioId,
     habilidades,
     interesses,
     modalidade,
