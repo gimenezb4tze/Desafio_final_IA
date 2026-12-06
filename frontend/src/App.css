@@ -1469,3 +1469,296 @@ h2 {
     transition: none;
   }
 }
+
+.login-pagina {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: #212235;
+}
+
+.login-cartao {
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 32px 28px;
+  background: #272941;
+  border: 1px solid #3a3d5c;
+  border-top: 4px solid #ff8400;
+}
+
+.login-marca {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.login-marca b {
+  color: #ff8400;
+  font-weight: 700;
+}
+
+.login-tag {
+  margin: 8px 0 0;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: #ff8400;
+}
+
+.login-cartao h1 {
+  margin: 0;
+  font-size: 2rem;
+  line-height: 1.15;
+  color: #fff;
+}
+
+.login-sub {
+  margin: 0 0 6px;
+  color: #b4b7d4;
+}
+
+.login-cartao label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8fa0d8;
+}
+
+.login-cartao input {
+  padding: 12px 14px;
+  font: 1rem system-ui, sans-serif;
+  letter-spacing: normal;
+  text-transform: none;
+  color: #fff;
+  background: #1a1b2e;
+  border: 1px solid #3a3d5c;
+  border-radius: 0;
+}
+
+.login-cartao input:focus {
+  outline: none;
+  border-color: #ff8400;
+}
+
+.login-erro {
+  min-height: 1.2em;
+  margin: 0;
+  font-size: 0.9rem;
+  color: #ff6b6b;
+}
+
+.login-info {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #8fa0d8;
+}
+
+.login-info:empty {
+  display: none;
+}
+
+.login-botao {
+  padding: 14px;
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: #fff;
+  background: #ff8400;
+  border: 0;
+  border-radius: 0;
+  cursor: pointer;
+}
+
+.login-botao:hover {
+  background: #ffa23d;
+}
+
+.login-botao:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.login-trocar {
+  padding: 6px;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: #8fa0d8;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.login-trocar:hover {
+  color: #ff8400;
+}
+
+
+
+.nav-item.sair {
+  margin-top: auto;
+  opacity: 0.8;
+}
+
+.login-pagina {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: #212235;
+}
+
+.login-cartao {
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 32px 28px;
+  background: #272941;
+  border: 1px solid #3a3d5c;
+  border-top: 4px solid #ff8400;
+}
+
+.login-marca {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.login-marca b {
+  color: #ff8400;
+  font-weight: 700;
+}
+
+.login-tag {
+  margin: 8px 0 0;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: #ff8400;
+}
+
+.login-cartao h1 {
+  margin: 0;
+  font-size: 2rem;
+  line-height: 1.15;
+  color: #fff;
+}
+
+.login-sub {
+  margin: 0 0 6px;
+  color: #b4b7d4;
+}
+
+.login-cartao label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8fa0d8;
+}
+
+.login-cartao input {
+  padding: 12px 14px;
+  font: 1rem system-ui, sans-serif;
+  letter-spacing: normal;
+  text-transform: none;
+  color: #fff;
+  background: #1a1b2e;
+  border: 1px solid #3a3d5c;
+  border-radius: 0;
+}
+
+.login-cartao input:focus {
+  outline: none;
+  border-color: #ff8400;
+}
+
+.login-erro {
+  min-height: 1.2em;
+  margin: 0;
+  font-size: 0.9rem;
+  color: #ff6b6b;
+}
+
+.login-info {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #8fa0d8;
+}
+
+.login-info:empty {
+  display: none;
+}
+
+.login-botao {
+  padding: 14px;
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: #fff;
+  background: #ff8400;
+  border: 0;
+  border-radius: 0;
+  cursor: pointer;
+}
+
+.login-botao:hover {
+  background: #ffa23d;
+}
+
+.login-botao:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.login-trocar {
+  padding: 6px;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: #8fa0d8;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.login-trocar:hover {
+  color: #ff8400;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  background: #212235;
+}
+
+.app,
+.conteudo {
+  min-height: 100vh;
+  background: #212235;
+}
+
+html, body, #root {
+  min-height: 100vh;
+  background: #212235 !important;
+}
+.app, .conteudo {
+  min-height: 100vh;
+  background: #212235;
+}

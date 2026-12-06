@@ -6,6 +6,9 @@ import Perfil from './Perfil'
 import { lerRegistro, registrarAbertura } from './atividade'
 import logoIfsul from './assets/logo-circuito.svg'
 import Landing from './Landing'
+import Login from './Login'
+import { aoMudarSessao, sessaoAtual, sair } from './services/auth'
+import { buscarPerfil } from './services/perfil'
 
 const PORTAL_EDITAIS_CAMPUS = 'https://www.sapucaia.ifsul.edu.br/editaisedocumentos'
 
@@ -323,6 +326,8 @@ function App() {
   const [saved, setSaved] = useState(lerSalvos)
   const [aviso, setAviso] = useState('')
   const [atividade, setAtividade] = useState(() => lerRegistro('ifstart.atividade', null))
+  const [usuario, setUsuario] = useState(null)
+  const [verificando, setVerificando] = useState(true)
   const abrirOficial = () => {
     try { setAtividade(registrarAbertura()) }
     catch { setAviso('O navegador não permitiu registrar a atividade.') }
@@ -340,6 +345,18 @@ function App() {
       window.removeEventListener('storage', sincronizar)
     }
   }, [])
+
+  useEffect(() => {
+    sessaoAtual().then((u) => { setUsuario(u); setVerificando(false) })
+    return aoMudarSessao(setUsuario)
+  }, [])
+
+  useEffect(() => {
+    if (!usuario) return
+    buscarPerfil()
+      .then((dados) => { if (dados) setPerfil((atual) => ({ ...atual, ...dados })) })
+      .catch(() => { })
+  }, [usuario])
 
   const irPara = (aba) => { window.location.hash = aba }
   const setAberto = (item) => {
@@ -385,6 +402,9 @@ function App() {
     perfil: <Perfil atividade={atividade} perfil={perfil} onEditar={setPerfil} onVer={setAberto} />,
   }
 
+  if (verificando) return null
+  if (!usuario) return <Login />
+
   return (
     <Favoritos.Provider value={saved}>
       <div className="app">
@@ -408,6 +428,10 @@ function App() {
               </button>
             ))}
           </nav>
+
+          <button className="nav-item sair" onClick={sair} title="Sair">
+            <span>Sair</span>
+          </button>
         </aside>
 
         <div className="conteudo">
