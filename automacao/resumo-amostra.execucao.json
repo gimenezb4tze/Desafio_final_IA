@@ -1,0 +1,36 @@
+{
+  "n8n": "2.49.9",
+  "workflow_id": "ifstartAmostra01",
+  "execucao_local_id": 2,
+  "modo": "cli",
+  "status": "success",
+  "inicio_utc": "2026-12-04T23:14:34.515Z",
+  "fim_utc": "2026-12-04T23:14:36.464Z",
+  "entrada": "https://raw.githubusercontent.com/gimenezb4tze/Desafio_final_IA/7bb822f2e0d176809c07563b32c4b6dc79c24f61/dados/amostra-bruta.json",
+  "nos_executados": [
+    "Executar manualmente",
+    "Ler amostra versionada",
+    "Agrupar por situação"
+  ],
+  "resultado": {
+    "consulta_em": "2026-12-04",
+    "total": 8,
+    "por_situacao": {
+      "aberto": [
+        "vaga-pandape-3408589",
+        "vaga-pandape-3963377",
+        "vaga-gupy-12929949",
+        "curso-ifrs-10534"
+      ],
+      "encerrado": [
+        "vaga-gupy-12800570",
+        "curso-ifrs-10079"
+      ],
+      "historico": [
+        "projeto-ifsul-pje2022057",
+        "projeto-ifsul-pje2022172"
+      ],
+      "revisao": []
+    }
+  }
+}
