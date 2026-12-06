@@ -1,8 +1,10 @@
-import { createContext, useContext, useEffect, useRef, useState } from 'react'
+import { createContext, useContext, useEffect, useEffectEvent, useRef, useState } from 'react'
+import { Link } from '@heroui/react/link'
 import { vagas, programas, cursos, todos, situacaoDaOferta } from './data'
 import './App.css'
 import Horas from './Horas'
 import Perfil from './Perfil'
+import ListaPaginada, { ITENS_POR_PAGINA } from './PaginacaoCatalogo'
 import { contarSequencia, lerRegistro, registrarAbertura } from './atividade'
 import logoIfsul from './assets/logo-circuito.svg'
 import Landing from './Landing'
@@ -52,6 +54,14 @@ const bate = (item, q) =>
   (item.titulo + ' ' + item.org).toLowerCase().includes(q.toLowerCase())
 
 const Favoritos = createContext(null)
+const PRIMEIRAS_PAGINAS = { vagas: 1, programas: 1, salvos: 1 }
+const itensSalvos = (saved) => todos.filter(({ id }) => saved.has(id))
+
+function LinkPrograma({ children, onClick, ...props }) {
+  return <Link {...props} className="programa-link" onPress={onClick}>
+    {children}<Link.Icon aria-hidden="true" />
+  </Link>
+}
 
 function Linha({ item, meta, onVer, emSalvos = false, favoritar = false }) {
   const { saved, alternar } = useContext(Favoritos)
@@ -138,7 +148,7 @@ function Inicio({ q, onVer, topo }) {
   )
 }
 
-function Vagas({ q, onVer, nivel, setNivel, mod, setMod }) {
+function Vagas({ q, onVer, nivel, setNivel, mod, setMod, folha, onMudarPagina }) {
   const lista = vagas.filter(
     (v) => bate(v, q) && (!nivel || v.nivel === nivel) && (!mod || (v.modalidadeRotulo ?? v.modalidade) === mod)
   )
@@ -152,19 +162,19 @@ function Vagas({ q, onVer, nivel, setNivel, mod, setMod }) {
       {lista.length === 0 ? (
         <Vazio texto="Nenhuma vaga com esses filtros. Limpe um deles." />
       ) : (
-        <ul className="oferta-lista">
-          {lista.map((v) => (
+        <ListaPaginada lista={lista} folha={folha} onMudar={onMudarPagina} titulo="vagas">
+          {(v) => (
             <Linha key={v.id} item={v} favoritar meta={[
               ['Nível', v.nivel], ['Modalidade', v.modalidadeRotulo ?? v.modalidade], ['Local', v.local],
             ].filter(([, valor]) => valor)} onVer={onVer} />
-          ))}
-        </ul>
+          )}
+        </ListaPaginada>
       )}
     </>
   )
 }
 
-function Programas({ q, onVer, tema, setTema }) {
+function Programas({ q, onVer, tema, setTema, folha, onMudarPagina }) {
   const lista = programas.filter((p) => bate(p, q) && (!tema || p.tema === tema))
   return (
     <>
@@ -172,19 +182,22 @@ function Programas({ q, onVer, tema, setTema }) {
       <div className="catalogo-filtros">
         <FlyingDropdown rotulo="Tema" valor={tema} onChange={setTema} opcoes={opcoesFiltro(temasProgramas)} />
       </div>
-      {lista.length === 0 ? <Vazio texto="Nenhum programa encontrado. Limpe a busca ou o filtro." /> :
-      <ul className="oferta-lista">
-        {lista.map((p) => (
-          <Linha
-            key={p.id}
-            item={p}
-            meta={[
-              ['Tema', p.tema], ['Público', p.publico], ['Prazo', formatarPrazo(p.prazo) ?? 'Sem prazo informado'],
-            ].filter(([, valor]) => valor)}
-            onVer={onVer}
-          />
-        ))}
-      </ul>}
+      {lista.length === 0 ? (
+        <Vazio texto="Nenhum programa encontrado. Limpe a busca ou o filtro." />
+      ) : (
+        <ListaPaginada lista={lista} folha={folha} onMudar={onMudarPagina} titulo="programas">
+          {(p) => (
+            <Linha
+              key={p.id}
+              item={p}
+              meta={[
+                ['Tema', p.tema], ['Público', p.publico], ['Prazo', formatarPrazo(p.prazo) ?? 'Sem prazo informado'],
+              ].filter(([, valor]) => valor)}
+              onVer={onVer}
+            />
+          )}
+        </ListaPaginada>
+      )}
     </>
   )
 }
@@ -230,24 +243,27 @@ function Mundi() {
   )
 }
 
-function Salvos({ saved, onVer }) {
-  const lista = todos.filter((i) => saved.has(i.id))
+function Salvos({ saved, q, onVer, folha, onMudarPagina }) {
+  const itens = itensSalvos(saved)
+  const lista = itens.filter((item) => bate(item, q))
   return (
     <>
       <h1>Salvos</h1>
-      {lista.length === 0 ? (
+      {itens.length === 0 ? (
         <div className="salvos-vazio">
           <Icon name="salvos" />
           <h2>Você ainda não tem itens salvos</h2>
           <p>Salve vagas, programas ou cursos para encontrar tudo aqui depois.</p>
           <a className="btn-cta" href="#inicio">Explorar oportunidades</a>
         </div>
+      ) : lista.length === 0 ? (
+        <Vazio texto="Nenhum item salvo corresponde à busca." />
       ) : (
-        <ul className="oferta-lista">
-          {lista.map((i) => (
+        <ListaPaginada lista={lista} folha={folha} onMudar={onMudarPagina} titulo="salvos">
+          {(i) => (
             <Linha key={i.id} item={i} emSalvos meta={i.fonte ? [['Consulta', formatarPrazo(i.data)]] : []} onVer={onVer} />
-          ))}
-        </ul>
+          )}
+        </ListaPaginada>
       )}
     </>
   )
@@ -256,6 +272,8 @@ function Salvos({ saved, onVer }) {
 function Detalhe({ item, salvo, onSalvar, onVoltar, onAtividade, pagina }) {
   const status = situacaoDaOferta(item)
   const ehVaga = item.kind === 'Vaga'
+  const ehPrograma = item.kind === 'Programa' || item.kind === 'Projeto'
+  const LinkFonte = ehPrograma ? LinkPrograma : 'a'
   const inscricao = item.url && status === 'Aberto' && item.escolaridade !== 'graduacao_obrigatoria'
   const textoFonte = item.referencia ? 'Consultar registro no AVA' : 'Consultar fonte oficial'
   const mensagem = {
@@ -345,7 +363,7 @@ function Detalhe({ item, salvo, onSalvar, onVoltar, onAtividade, pagina }) {
           <p>{item.referencia}</p>
           <p>
             Se o AVA estiver indisponível ou exibir erro de certificado, consulte os{' '}
-            <a href={PORTAL_EDITAIS_CAMPUS} target="_blank" rel="noreferrer">editais do câmpus Sapucaia do Sul</a>{' '}
+            <LinkFonte href={PORTAL_EDITAIS_CAMPUS} target="_blank" rel="noreferrer">editais do câmpus Sapucaia do Sul</LinkFonte>{' '}
             para outras oportunidades.
           </p>
         </>
@@ -360,14 +378,15 @@ function Detalhe({ item, salvo, onSalvar, onVoltar, onAtividade, pagina }) {
       {item.fonte && item.prazo && <p className="prazo">Inscrições até <b className="alerta">{item.prazo.split('-').reverse().join('/')}</b></p>}
       <div className="acoes">
         {inscricao ? (
-          <a className="btn-cta flow-button" href={item.url} target="_blank" rel="noreferrer" onClick={onAtividade}>
+          <LinkFonte className={ehPrograma ? undefined : 'btn-cta flow-button'}
+            href={item.url} target="_blank" rel="noreferrer" onClick={onAtividade}>
             {item.kind === 'Curso' ? 'Acessar curso' : 'Acessar inscrição'}
-          </a>
+          </LinkFonte>
         ) : (
           <p>{avisoFonte}
-            {item.url && <> <a href={item.url} target="_blank" rel="noreferrer" onClick={onAtividade}>
+            {item.url && <> <LinkFonte href={item.url} target="_blank" rel="noreferrer" onClick={onAtividade}>
               {textoFonte}
-            </a></>}
+            </LinkFonte></>}
           </p>
         )}
         {copiar}
@@ -410,6 +429,7 @@ function Aplicacao({ usuarioId }) {
       ; (origem || principal.current).focus()
   }, [pagina, aberto])
   const [q, setQ] = useState('')
+  const [folhas, setFolhas] = useState(PRIMEIRAS_PAGINAS)
   const [nivel, setNivel] = useState('')
   const [mod, setMod] = useState('')
   const [tema, setTema] = useState('')
@@ -421,6 +441,19 @@ function Aplicacao({ usuarioId }) {
   const [saved, setSaved] = useState(() => lerSalvos(chaveSalvos))
   const [aviso, setAviso] = useState('')
   const [atividade, setAtividade] = useState(() => ({ registro: lerRegistro(chaveAtividade, null), animar: false }))
+  const mudarFolha = (aba, numero) => setFolhas((atual) => atual[aba] === numero ? atual : { ...atual, [aba]: numero })
+  const mudarFiltro = (aba, atual, alterar) => (novo) => {
+    if (novo === atual) return
+    alterar(novo)
+    mudarFolha(aba, 1)
+  }
+  function atualizarSalvos(novos) {
+    setSaved(novos)
+    const total = itensSalvos(novos).filter((item) => bate(item, q)).length
+    const ultima = Math.max(1, Math.ceil(total / ITENS_POR_PAGINA))
+    setFolhas((atual) => atual.salvos > ultima ? { ...atual, salvos: ultima } : atual)
+  }
+  const sincronizarSalvos = useEffectEvent(() => atualizarSalvos(lerSalvos(chaveSalvos)))
   const abrirOficial = () => {
     try {
       const registro = registrarAbertura(chaveAtividade)
@@ -432,7 +465,7 @@ function Aplicacao({ usuarioId }) {
   useEffect(() => {
     const navegar = () => setDestino(lerDestino())
     const sincronizar = (event) => {
-      if (!event.key || event.key === chaveSalvos) setSaved(lerSalvos(chaveSalvos))
+      if (!event.key || event.key === chaveSalvos) sincronizarSalvos()
       if (!event.key || event.key === chaveAtividade) {
         const registro = lerRegistro(chaveAtividade, null)
         setAtividade((anterior) => atualizarAtividade(anterior, registro))
@@ -477,7 +510,7 @@ function Aplicacao({ usuarioId }) {
     else novos.add(id)
     try {
       localStorage.setItem(chaveSalvos, JSON.stringify([...novos]))
-      setSaved(novos)
+      atualizarSalvos(novos)
       setAviso('')
       return true
     } catch {
@@ -495,7 +528,10 @@ function Aplicacao({ usuarioId }) {
           placeholder="Buscar no catálogo"
           aria-label="Buscar vagas, programas e cursos"
           value={q}
-          onChange={(e) => setQ(e.target.value)}
+          onChange={(e) => {
+            setQ(e.target.value)
+            setFolhas(PRIMEIRAS_PAGINAS)
+          }}
         />
       </label>
       <FluidTooltip texto="Edite seus interesses e seu personagem.">
@@ -507,11 +543,15 @@ function Aplicacao({ usuarioId }) {
 
   const paginas = {
     inicio: <Inicio q={q} onVer={setAberto} topo={cabecalho} />,
-    vagas: <Vagas q={q} onVer={setAberto} nivel={nivel} setNivel={setNivel} mod={mod} setMod={setMod} />,
-    programas: <Programas q={q} onVer={setAberto} tema={tema} setTema={setTema} />,
+    vagas: <Vagas q={q} onVer={setAberto} nivel={nivel} mod={mod}
+      setNivel={mudarFiltro('vagas', nivel, setNivel)} setMod={mudarFiltro('vagas', mod, setMod)}
+      folha={folhas.vagas} onMudarPagina={(numero) => mudarFolha('vagas', numero)} />,
+    programas: <Programas q={q} onVer={setAberto} tema={tema} setTema={mudarFiltro('programas', tema, setTema)}
+      folha={folhas.programas} onMudarPagina={(numero) => mudarFolha('programas', numero)} />,
     cursos: <Cursos q={q} onVer={setAberto} />,
     mundi: <Mundi />,
-    salvos: <Salvos saved={saved} onVer={setAberto} />,
+    salvos: <Salvos saved={saved} q={q} onVer={setAberto}
+      folha={folhas.salvos} onMudarPagina={(numero) => mudarFolha('salvos', numero)} />,
     horas: <Horas />,
     perfil: <Perfil
       atividade={atividade.registro} animarSequencia={atividade.animar}
