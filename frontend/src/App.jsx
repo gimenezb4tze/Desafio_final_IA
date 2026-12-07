@@ -100,7 +100,7 @@ function Linha({ item, onVer, emSalvos = false }) {
       </div>
       {publico && <p className="oferta-publico"><strong>Público</strong> {publico}</p>}
       <div className="oferta-acoes">
-        <button className="oferta-abrir" data-item={item.id} aria-label={'Abrir ' + item.titulo + ' · ' + item.org}
+        <button className="oferta-abrir flow-button" data-item={item.id} aria-label={'Abrir ' + item.titulo + ' · ' + item.org}
           onClick={(evento) => onVer(item, evento.currentTarget)}>
           <span className={emSalvos ? 'salvos-acao-detalhes' : undefined}>Abrir detalhes</span>
           {emSalvos && <span className="salvos-acao-previa">Abrir prévia</span>}
@@ -127,7 +127,7 @@ function Cartao({ item, destaque, onVer }) {
       <h3>{item.titulo}</h3>
       <p>{item.org}</p>
       {destaque && <p className="oport-resumo">{item.resumo}</p>}
-      <button className="oferta-abrir" data-item={item.id} aria-label={'Abrir ' + item.titulo + ' · ' + item.org} onClick={() => onVer(item)}>
+      <button className="oferta-abrir flow-button" data-item={item.id} aria-label={'Abrir ' + item.titulo + ' · ' + item.org} onClick={() => onVer(item)}>
         Ver detalhes
       </button>
     </li>

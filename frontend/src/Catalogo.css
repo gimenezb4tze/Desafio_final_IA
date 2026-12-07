@@ -258,7 +258,11 @@
 
 .oferta-favorito { background: transparent; }
 .oferta-favorito .icon { width: 16px; height: 16px; }
-.oferta-abrir:hover,
+.oferta-abrir:is(:hover, :focus-visible) {
+  border-color: var(--laranja);
+  background: var(--laranja);
+  color: var(--noite);
+}
 .oferta-favorito:hover { background: #45466e; }
 .oferta-favorito[aria-pressed="true"] { color: #ffbd93; }
 .oferta-favorito[aria-pressed="true"] .icon { fill: currentColor; }
