@@ -1,0 +1,341 @@
+{
+  "descricao": "IF-06: ingestão das fontes no n8n com limpeza IF-03 e IA IF-05. Três execuções seguidas sobre a mesma configuração.",
+  "n8n": "3.4.4",
+  "workflow_id": "ifstartIngestao01",
+  "modo": "cli",
+  "servico_ia": "automacao/servico_ia.py (python:3.12-alpine)",
+  "fontes": {
+    "vagas": "POST https://br.jooble.org/api/<JOOBLE_API_KEY> (5 buscas, 1ª página, raio 40 km)",
+    "cursos": "GET https://learn.microsoft.com/api/catalog/?locale=pt-br (sem autenticação)",
+    "projetos": "automacao/entrada-teste/projetos-ensino-teste.csv (dados/projetos-ensino.csv + 3 cenários TESTE)"
+  },
+  "roteiro": [
+    "Execução 5: primeira carga com a saída vazia.",
+    "Execução 6: reexecução com a mesma configuração.",
+    "Execução 7: teste-projeto-aprovado-encerrar trocado para status encerrado na cópia de teste e restaurado em seguida."
+  ],
+  "execucoes": [
+    {
+      "execucao_n8n": "5",
+      "em": "2026-12-06T15:18:49.607Z",
+      "consulta_em": "2026-12-06",
+      "coleta": {
+        "recebidos": 168,
+        "repetidos_na_entrada": 12,
+        "inseridos": 156,
+        "atualizados": 0,
+        "total_antes": 0,
+        "total_depois": 156,
+        "ids_duplicados": 0,
+        "encerrados_nesta_execucao": [],
+        "por_tipo_e_status": {
+          "curso:aberto": 100,
+          "projeto_ensino:aberto": 2,
+          "vaga:aberto": 54
+        },
+        "fontes": [
+          "Jooble: 100 recebidas, 34 fora de TI, 0 buscas com erro",
+          "Projetos (cópia de teste): 5 linhas, 2 aprovadas"
+        ],
+        "avisos": []
+      },
+      "limpeza": {
+        "entrada": 156,
+        "saida": 156,
+        "descartados": 0,
+        "duplicatas_removidas": 0,
+        "pendencias": 0
+      },
+      "catalogo": {
+        "registros": 156,
+        "abertos": 156,
+        "encerrados": 0,
+        "historicos": 0
+      },
+      "ia": {
+        "modelo": "IFstart TF-IDF + vizinho mais próximo (v1)",
+        "avaliado_em": "2026-12-06",
+        "por_perfil": {
+          "tds-uma-lacuna": {
+            "recomendacoes_ativas": 3,
+            "primeiras": [
+              "vaga-jooble-n2439804554496193082",
+              "vaga-jooble-n3430407401405726875",
+              "vaga-jooble-3976763280367893866"
+            ],
+            "estados": {
+              "revisao": 46,
+              "recomendada": 3,
+              "inelegivel": 5
+            },
+            "com_capacitacao": 0
+          },
+          "tds-duas-lacunas": {
+            "recomendacoes_ativas": 3,
+            "primeiras": [
+              "vaga-jooble-n2439804554496193082",
+              "vaga-jooble-n3430407401405726875",
+              "vaga-jooble-3976763280367893866"
+            ],
+            "estados": {
+              "revisao": 46,
+              "recomendada": 3,
+              "inelegivel": 5
+            },
+            "com_capacitacao": 0
+          }
+        }
+      }
+    },
+    {
+      "execucao_n8n": "6",
+      "em": "2026-12-06T15:19:03.827Z",
+      "consulta_em": "2026-12-06",
+      "coleta": {
+        "recebidos": 168,
+        "repetidos_na_entrada": 12,
+        "inseridos": 0,
+        "atualizados": 156,
+        "total_antes": 156,
+        "total_depois": 156,
+        "ids_duplicados": 0,
+        "encerrados_nesta_execucao": [],
+        "por_tipo_e_status": {
+          "curso:aberto": 100,
+          "projeto_ensino:aberto": 2,
+          "vaga:aberto": 54
+        },
+        "fontes": [
+          "Jooble: 100 recebidas, 34 fora de TI, 0 buscas com erro",
+          "Projetos (cópia de teste): 5 linhas, 2 aprovadas"
+        ],
+        "avisos": []
+      },
+      "limpeza": {
+        "entrada": 156,
+        "saida": 156,
+        "descartados": 0,
+        "duplicatas_removidas": 0,
+        "pendencias": 0
+      },
+      "catalogo": {
+        "registros": 156,
+        "abertos": 156,
+        "encerrados": 0,
+        "historicos": 0
+      },
+      "ia": {
+        "modelo": "IFstart TF-IDF + vizinho mais próximo (v1)",
+        "avaliado_em": "2026-12-06",
+        "por_perfil": {
+          "tds-uma-lacuna": {
+            "recomendacoes_ativas": 3,
+            "primeiras": [
+              "vaga-jooble-n2439804554496193082",
+              "vaga-jooble-n3430407401405726875",
+              "vaga-jooble-3976763280367893866"
+            ],
+            "estados": {
+              "revisao": 46,
+              "recomendada": 3,
+              "inelegivel": 5
+            },
+            "com_capacitacao": 0
+          },
+          "tds-duas-lacunas": {
+            "recomendacoes_ativas": 3,
+            "primeiras": [
+              "vaga-jooble-n2439804554496193082",
+              "vaga-jooble-n3430407401405726875",
+              "vaga-jooble-3976763280367893866"
+            ],
+            "estados": {
+              "revisao": 46,
+              "recomendada": 3,
+              "inelegivel": 5
+            },
+            "com_capacitacao": 0
+          }
+        }
+      }
+    },
+    {
+      "execucao_n8n": "7",
+      "em": "2026-12-06T15:24:42.877Z",
+      "consulta_em": "2026-12-06",
+      "coleta": {
+        "recebidos": 170,
+        "repetidos_na_entrada": 14,
+        "inseridos": 1,
+        "atualizados": 155,
+        "total_antes": 156,
+        "total_depois": 157,
+        "ids_duplicados": 0,
+        "encerrados_nesta_execucao": [],
+        "por_tipo_e_status": {
+          "curso:aberto": 100,
+          "projeto_ensino:aberto": 1,
+          "projeto_ensino:encerrado": 1,
+          "vaga:aberto": 55
+        },
+        "fontes": [
+          "Jooble: 100 recebidas, 32 fora de TI, 0 buscas com erro",
+          "Projetos (cópia de teste): 5 linhas, 2 aprovadas"
+        ],
+        "avisos": []
+      },
+      "limpeza": {
+        "entrada": 157,
+        "saida": 157,
+        "descartados": 0,
+        "duplicatas_removidas": 0,
+        "pendencias": 0
+      },
+      "catalogo": {
+        "registros": 157,
+        "abertos": 156,
+        "encerrados": 1,
+        "historicos": 0
+      },
+      "ia": {
+        "modelo": "IFstart TF-IDF + vizinho mais próximo (v1)",
+        "avaliado_em": "2026-12-06",
+        "por_perfil": {
+          "tds-uma-lacuna": {
+            "recomendacoes_ativas": 3,
+            "primeiras": [
+              "vaga-jooble-n2439804554496193082",
+              "vaga-jooble-n3430407401405726875",
+              "vaga-jooble-3976763280367893866"
+            ],
+            "estados": {
+              "revisao": 46,
+              "inelegivel": 6,
+              "recomendada": 3
+            },
+            "com_capacitacao": 0
+          },
+          "tds-duas-lacunas": {
+            "recomendacoes_ativas": 3,
+            "primeiras": [
+              "vaga-jooble-n2439804554496193082",
+              "vaga-jooble-n3430407401405726875",
+              "vaga-jooble-3976763280367893866"
+            ],
+            "estados": {
+              "revisao": 46,
+              "inelegivel": 6,
+              "recomendada": 3
+            },
+            "com_capacitacao": 0
+          }
+        }
+      }
+    }
+  ],
+  "verificacoes": {
+    "reexecucao_sem_duplicar": true,
+    "encerrado_fora_dos_abertos": true,
+    "projeto_em_revisao_ignorado": true,
+    "projetos_reais_em_revisao_ignorados": true,
+    "limpeza_sem_descartes": true
+  },
+  "amostra_saida": {
+    "consulta_em": "2026-12-06",
+    "projetos": [
+      {
+        "id": "teste-projeto-aprovado-aberto",
+        "titulo": "TESTE · Monitoria de lógica de programação",
+        "status": "aberto",
+        "status_aprovacao": "aprovado",
+        "motivo_encerramento": null
+      },
+      {
+        "id": "teste-projeto-aprovado-encerrar",
+        "titulo": "TESTE · Projeto que será encerrado",
+        "status": "encerrado",
+        "status_aprovacao": "aprovado",
+        "motivo_encerramento": "Situação informada pela fonte."
+      }
+    ],
+    "perfil": "tds-uma-lacuna",
+    "recomendadas": [
+      {
+        "id": "vaga-jooble-3976763280367893866",
+        "titulo": "Estágio Em TI",
+        "instituicao": "PROCECONTA",
+        "estado": "recomendada",
+        "explicacao": "O anúncio aceita curso técnico na área.",
+        "url_oficial": "https://br.jooble.org/desc/3976763280367893866?ckey=est%C3%A1gio+inform%C3%A1tica&rgn=4787&pos=18&elckey=-2162556992234311195&p=1&aq=4535288513828820201&cid=985&jobAge=589&relb=110&brelb=110&bscr=2627.035&scr=2627.035",
+        "trechos": {
+          "1": "Contribuir com projetos de melhoria e inovação tecnológica.",
+          "2": "Requisitos: Estar cursando Ensino Técnico ou Superior em Informática, Ciência da Computação, Sistemas de Informação, Análise e Desenvolvimento de Sistemas ou áreas correlatas;",
+          "3": "Conhecimentos."
+        }
+      },
+      {
+        "id": "vaga-jooble-n2439804554496193082",
+        "titulo": "Técnico de Informática",
+        "instituicao": null,
+        "estado": "recomendada",
+        "explicacao": "O anúncio aceita curso técnico na área. A vaga combina com seu interesse em suporte.",
+        "url_oficial": "https://br.jooble.org/desc/-2439804554496193082?ckey=est%C3%A1gio+inform%C3%A1tica&rgn=4787&pos=10&elckey=-2162556992234311195&p=1&aq=4535288513828820201&cid=985&jobAge=3973&relb=100&brelb=100&bscr=2968.4902&scr=2968.4902",
+        "trechos": {
+          "1": "executar o setup, configuração inicial e testes de equipamentos novos;",
+          "2": "Efetuar diagnósticos, testes e reparos em equipamentos de informática e automação.",
+          "3": "Requisitos: Curso técnico ou Graduação na área de TI;",
+          "4": "Sólida experiência em suporte técnico;."
+        }
+      },
+      {
+        "id": "vaga-jooble-n3430407401405726875",
+        "titulo": "Técnico de Suporte Jr",
+        "instituicao": "MINSAIT BRASIL",
+        "estado": "recomendada",
+        "explicacao": "O anúncio aceita curso técnico na área. A vaga combina com seu interesse em suporte.",
+        "url_oficial": "https://br.jooble.org/desc/-3430407401405726875?ckey=suporte+t%C3%A9cnico&rgn=4787&pos=15&elckey=-5950959074517340725&p=1&aq=6228436843570288072&cid=985&jobAge=949&relb=110&brelb=110&bscr=4171.6484&scr=4171.6484",
+        "trechos": {
+          "1": "Integral Área e especialização profissional: Informática, TI, Telecomunicações - Informática Nível hierárquico: Auxiliar VALORIZADO Tempo de experiência: Entre 1 e 3 anos Requisitos Escolaridade Mínima: Curso Técnico Benefícios adicionais."
+        }
+      }
+    ],
+    "inelegiveis": [
+      {
+        "id": "vaga-jooble-1451622531814503965",
+        "titulo": "Tecnico Informatica Jr - Vaga Afirmativa para Pessoa com Deficência",
+        "estado": "inelegivel",
+        "explicacao": "O anúncio exige graduação."
+      },
+      {
+        "id": "vaga-jooble-6641091381037262983",
+        "titulo": "Desenvolvedor Java Backend Sênior (Foco em IA)",
+        "estado": "inelegivel",
+        "explicacao": "O anúncio exige graduação."
+      },
+      {
+        "id": "vaga-jooble-8004912566348100422",
+        "titulo": "Assistente de Informática",
+        "estado": "inelegivel",
+        "explicacao": "A área técnica exigida é incompatível com TDS."
+      },
+      {
+        "id": "vaga-jooble-8464034474131356188",
+        "titulo": "INSTRUTOR DE INFORMÁTICA - Especialista",
+        "estado": "inelegivel",
+        "explicacao": "O anúncio exige graduação."
+      },
+      {
+        "id": "vaga-jooble-n1179987293303348097",
+        "titulo": "Desenvolvedor Júnior",
+        "estado": "inelegivel",
+        "explicacao": "O anúncio exige graduação."
+      },
+      {
+        "id": "vaga-jooble-n5069317863099523187",
+        "titulo": "Analista de Sistemas",
+        "estado": "inelegivel",
+        "explicacao": "O anúncio exige graduação."
+      }
+    ]
+  }
+}

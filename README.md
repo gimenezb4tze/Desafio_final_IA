@@ -28,6 +28,10 @@ npm.cmd run dev
 
 Abra a URL `Local` impressa no terminal. A porta padrão é `http://localhost:5173`. Após editar `.env.local`, reinicie o Vite.
 
+## Atualizar o catálogo pelo n8n
+
+Siga o [guia da automação](automacao/README.md#revisar-e-publicar) para configurar a curadoria, validar os links e ligar a publicação. O n8n envia os dados para limpeza, EDA e IA. O serviço grava no Supabase um pacote único de oportunidades revisadas e suas interpretações. O frontend lê esse pacote quando `VITE_CATALOGO_DINAMICO=true` e usa o catálogo incluído no build quando a leitura dinâmica está indisponível.
+
 ## Preparar o banco
 
 Em um projeto novo ou sem a tabela `public.perfis`, execute o [esquema SQL](frontend/src/supabase/esquema.sql) no **SQL Editor**. Em um projeto já usado pela equipe, compare o esquema, os privilégios e as políticas da tabela antes de aplicar somente os ajustes necessários. O aplicativo usa autenticação por e-mail e senha. O ID do perfil corresponde a `auth.users.id`, e a política da tabela restringe o acesso ao dono autenticado.
