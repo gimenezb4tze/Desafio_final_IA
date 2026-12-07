@@ -12,7 +12,7 @@ import { contarSequencia, lerRegistro, registrarAbertura } from './atividade'
 import logoIfsul from './assets/logo-circuito.svg'
 import Landing from './Landing'
 import Login from './Login'
-import { CopyButton, FlowButton, FlyingDropdown } from './Interface'
+import { CopyButton, FlowButton, FlyingDropdown, TituloAba } from './Interface'
 import { aoMudarSessao, sessaoAtual, sair } from './services/auth'
 import { buscarPerfil } from './services/perfil'
 import './Catalogo.css'
@@ -227,7 +227,7 @@ function Vagas({ q, onVer, nivel, setNivel, mod, setMod, folha, onMudarPagina, o
   )
   return (
     <>
-      <h1 id="vagas" className="catalogo-titulo"><Icon name="vagas" />Vagas</h1>
+      <TituloAba id="vagas" icone={<Icon name="vagas" />}>Vagas</TituloAba>
       <ContagemCatalogo total={lista.length} />
       <div className="catalogo-filtros">
         <FlyingDropdown rotulo="Nível" valor={nivel} onChange={setNivel} controleRef={nivelRef} opcoes={opcoesFiltro(['Aprendiz', 'Estágio', 'Júnior'])} />
@@ -251,7 +251,7 @@ function Programas({ q, onVer, tema, setTema, folha, onMudarPagina, onLimparBusc
   const lista = programas.filter((p) => bate(p, q) && (!tema || p.tema === tema))
   return (
     <>
-      <h1 id="programas" className="catalogo-titulo"><Icon name="programas" />Programas</h1>
+      <TituloAba id="programas" icone={<Icon name="programas" />}>Programas</TituloAba>
       <ContagemCatalogo total={lista.length} />
       <div className="catalogo-filtros">
         <FlyingDropdown rotulo="Tema" valor={tema} onChange={setTema} controleRef={temaRef} opcoes={opcoesFiltro(temasProgramas)} />
@@ -274,7 +274,7 @@ function Cursos({ q, onVer, tema, setTema, onLimparBusca }) {
   const lista = cursos.filter((c) => bate(c, q) && (!tema || c.tema === tema))
   return (
     <>
-      <h1 id="cursos" className="catalogo-titulo"><Icon name="cursos" />Cursos gratuitos</h1>
+      <TituloAba id="cursos" icone={<Icon name="cursos" />}>Cursos gratuitos</TituloAba>
       <ContagemCatalogo total={lista.length} />
       <div className="catalogo-filtros">
         <FlyingDropdown rotulo="Tema" valor={tema} onChange={setTema} controleRef={temaRef} opcoes={opcoesFiltro(temasCursos)} />
@@ -291,7 +291,7 @@ function Mundi() {
   return (
     <div className="mundi">
       <section className="mundi-apresentacao" aria-labelledby="mundi">
-        <h1 id="mundi">Mundi</h1>
+        <TituloAba id="mundi">Mundi</TituloAba>
         <h2>O que é?</h2>
         <p>É a plataforma de cursos online e gratuitos do IFSul, aberta à comunidade. Você escolhe o que quer aprender e estuda no seu ritmo.</p>
         <Icon name="mundi" />
@@ -334,7 +334,7 @@ function Salvos({ saved, q, onVer, folha, onMudarPagina, onLimparBusca }) {
 
   return (
     <>
-      <h1 className="catalogo-titulo"><Icon name="salvos" />Salvos</h1>
+      <TituloAba icone={<Icon name="salvos" />}>Salvos</TituloAba>
       <ContagemCatalogo total={lista.length} />
       {itens.length === 0 ? (
         <VazioCatalogo icone="salvos" titulo="Você ainda não salvou oportunidades"
@@ -648,7 +648,7 @@ function Aplicacao({ usuarioId }) {
     mundi: <Mundi />,
     salvos: <Salvos saved={saved} q={q} onVer={setAberto} onLimparBusca={limparBusca}
       folha={folhas.salvos} onMudarPagina={(numero) => mudarFolha('salvos', numero)} />,
-    horas: <Horas usuarioId={usuarioId} />,
+    horas: <Horas usuarioId={usuarioId} icone={<Icon name="horas" />} />,
     perfil: <Perfil
       atividade={atividade.registro} animarSequencia={atividade.animar}
       onFimSequencia={() => setAtividade((anterior) => ({ ...anterior, animar: false }))}

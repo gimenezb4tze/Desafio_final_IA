@@ -1,6 +1,14 @@
 import { useEffect, useEffectEvent, useId, useRef, useState } from 'react'
 import './Interface.css'
 
+export function TituloAba({ id, icone, children }) {
+  return <h1 id={id} className="catalogo-titulo">
+    {icone}
+    <span className="catalogo-barras" aria-hidden="true">//</span>
+    <span>{children}</span>
+  </h1>
+}
+
 export function Espera({ texto, ativa }) {
   const [visivel, setVisivel] = useState(false)
   useEffect(() => {
