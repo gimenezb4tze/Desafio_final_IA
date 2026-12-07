@@ -28,6 +28,6 @@ export default function PreviaSalvo({ item, onDetalhes, onFechar }) {
     </header>
     <p className="previa-org">{item.org}</p>
     <p>{item.resumo || item.evidenciaStatus || item.publico || 'Consulte os detalhes da oportunidade.'}</p>
-    <button type="button" className="btn-cta" onClick={onDetalhes}>Abrir detalhes completos</button>
+    <button type="button" className="btn-cta flow-button" onClick={onDetalhes}>Abrir detalhes completos</button>
   </dialog>
 }

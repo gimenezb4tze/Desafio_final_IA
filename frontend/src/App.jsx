@@ -5,13 +5,14 @@ import './App.css'
 import Horas from './Horas'
 import Perfil from './Perfil'
 import PreviaSalvo, { TELA_ESTREITA } from './PreviaSalvo'
+import MarcaOrganizacao from './MarcaOrganizacao'
 import { habilidadesObrigatorias, interpretarVaga, lerHabilidades, normalizar, trechosAtendidos } from './habilidades'
 import ListaPaginada, { ITENS_POR_PAGINA } from './PaginacaoCatalogo'
 import { contarSequencia, lerRegistro, registrarAbertura } from './atividade'
 import logoIfsul from './assets/logo-circuito.svg'
 import Landing from './Landing'
 import Login from './Login'
-import { CopyButton, FlowButton, FlyingDropdown, FluidTooltip } from './Interface'
+import { CopyButton, FlowButton, FlyingDropdown, TituloAba } from './Interface'
 import { aoMudarSessao, sessaoAtual, sair } from './services/auth'
 import { buscarPerfil } from './services/perfil'
 import './Catalogo.css'
@@ -31,6 +32,8 @@ const ICONS = {
   busca: 'M11 4a7 7 0 1 0 0 14a7 7 0 0 0 0-14z M20 20l-4-4',
   recolher: 'M15 6l-6 6 6 6',
   sair: 'M10 5H5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h5 M9 12h11m-4-4 4 4-4 4',
+  lista: 'm3 6 1.5 1.5L7 5 M10 6h11 M3 12l1.5 1.5L7 11 M10 12h11 M3 18l1.5 1.5L7 17 M10 18h11',
+  resumo: 'M5 3h10l4 4v14H5z M14 3v5h5 M8 12h8 M8 16h8',
   voltar: 'M20 12H4m7-7-7 7 7 7',
 }
 
@@ -60,45 +63,56 @@ const Favoritos = createContext(null)
 const PRIMEIRAS_PAGINAS = { vagas: 1, programas: 1, salvos: 1 }
 const itensSalvos = (saved) => todos.filter(({ id }) => saved.has(id))
 
-function LinkPrograma({ children, onClick, ...props }) {
-  return <Link {...props} className="programa-link" onPress={onClick}>
+function LinkPrograma({ children, onClick, className = "programa-link", ...props }) {
+  return <Link {...props} className={className} onPress={onClick}>
     {children}<Link.Icon aria-hidden="true" />
   </Link>
 }
 
-function Linha({ item, meta, onVer, emSalvos = false, favoritar = false }) {
+function Linha({ item, onVer, emSalvos = false }) {
   const { saved, alternar } = useContext(Favoritos)
   const salvo = saved.has(item.id)
   const status = situacaoDaOferta(item)
+  const demonstracao = !status
+  const modalidade = item.modalidadeRotulo ?? item.modalidade
+  const meta = ({
+    Vaga: [['Nível', item.nivel], ['Modalidade', modalidade], ['Local', item.local]],
+    Curso: [['Tema', item.tema], ['Carga horária', item.horas], ['Modalidade', modalidade]],
+    Programa: [['Tema', item.tema], ['Prazo', formatarPrazo(item.prazo)]],
+    Projeto: [['Tema', item.tema], ['Prazo', formatarPrazo(item.prazo)]],
+  })[item.kind].filter(([, valor]) => valor)
+  const publico = (item.kind === 'Programa' || item.kind === 'Projeto') && item.publico
   return (
-    <li className="oferta-linha">
+    <li className="oferta-linha" data-situacao={status ?? 'Exemplo'}>
+      <MarcaOrganizacao nome={item.org} demonstracao={demonstracao} />
       <div className="oferta-identidade">
         {emSalvos && <span className="oferta-tipo">{item.kind}</span>}
         <h2>{item.titulo}</h2>
         <p>{item.org}</p>
       </div>
       <div className="oferta-contexto">
-        <span className="oferta-situacao" data-aberta={status === 'Aberto'}>
+        <span className="oferta-situacao" data-situacao={status ?? 'Exemplo'}>
           {status ?? 'Exemplo de demonstração'}
         </span>
         {meta.length > 0 && <dl className="oferta-meta">
           {meta.map(([rotulo, valor]) => <div key={rotulo}><dt>{rotulo}</dt><dd>{valor}</dd></div>)}
         </dl>}
       </div>
+      {publico && <p className="oferta-publico"><strong>Público</strong> {publico}</p>}
       <div className="oferta-acoes">
-        <button className="oferta-abrir" data-item={item.id} aria-label={'Abrir ' + item.titulo + ' · ' + item.org}
+        <button className="oferta-abrir flow-button" data-item={item.id} aria-label={'Abrir ' + item.titulo + ' · ' + item.org}
           onClick={(evento) => onVer(item, evento.currentTarget)}>
           <span className={emSalvos ? 'salvos-acao-detalhes' : undefined}>Abrir detalhes</span>
           {emSalvos && <span className="salvos-acao-previa">Abrir prévia</span>}
         </button>
-        {emSalvos && <button className="oferta-favorito" onClick={(evento) => {
+        {emSalvos ? <button className="oferta-favorito" onClick={(evento) => {
           const linha = evento.currentTarget.closest('li')
           const vizinha = linha.nextElementSibling ?? linha.previousElementSibling
           if (alternar(item.id)) (vizinha?.querySelector('[data-item]') ?? linha.closest('main')).focus()
-        }} aria-label={'Remover ' + item.titulo + ' dos salvos'}>Remover</button>}
-        {favoritar && <button className="oferta-favorito" aria-pressed={salvo}
+        }} aria-label={'Remover ' + item.titulo + ' dos salvos'}>Remover</button>
+        : <button className="oferta-favorito" aria-pressed={salvo}
           aria-label={'Salvar ' + item.titulo} onClick={() => alternar(item.id)}>
-          <Icon name="salvos" /> {salvo ? 'Salva' : 'Salvar'}
+          <Icon name="salvos" /> {salvo ? (item.kind === 'Vaga' ? 'Salva' : 'Salvo') : 'Salvar'}
         </button>}
       </div>
     </li>
@@ -113,7 +127,7 @@ function Cartao({ item, destaque, onVer }) {
       <h3>{item.titulo}</h3>
       <p>{item.org}</p>
       {destaque && <p className="oport-resumo">{item.resumo}</p>}
-      <button className="oferta-abrir" data-item={item.id} aria-label={'Abrir ' + item.titulo + ' · ' + item.org} onClick={() => onVer(item)}>
+      <button className="oferta-abrir flow-button" data-item={item.id} aria-label={'Abrir ' + item.titulo + ' · ' + item.org} onClick={() => onVer(item)}>
         Ver detalhes
       </button>
     </li>
@@ -124,6 +138,10 @@ const opcoesFiltro = (nomes) => [{ id: '', nome: 'Todos' }, ...nomes.map((nome) 
 const temasProgramas = [...new Set(programas.map(({ tema }) => tema).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt-BR'))
 const temasCursos = [...new Set(cursos.map(({ tema }) => tema).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt-BR'))
 const formatarPrazo = (prazo) => /^\d{4}-\d{2}-\d{2}$/.test(prazo ?? '') ? prazo.split('-').reverse().join('/') : prazo
+
+function ContagemCatalogo({ total }) {
+  return <p className="catalogo-contagem" role="status">{total} {total === 1 ? 'resultado' : 'resultados'}</p>
+}
 
 function Vazio({ texto }) {
   return <p className="vazio">{texto}</p>
@@ -209,7 +227,8 @@ function Vagas({ q, onVer, nivel, setNivel, mod, setMod, folha, onMudarPagina, o
   )
   return (
     <>
-      <h1 id="vagas">Vagas</h1>
+      <TituloAba id="vagas" icone={<Icon name="vagas" />}>Vagas</TituloAba>
+      <ContagemCatalogo total={lista.length} />
       <div className="catalogo-filtros">
         <FlyingDropdown rotulo="Nível" valor={nivel} onChange={setNivel} controleRef={nivelRef} opcoes={opcoesFiltro(['Aprendiz', 'Estágio', 'Júnior'])} />
         <FlyingDropdown rotulo="Modalidade" valor={mod} onChange={setMod} controleRef={modalidadeRef} opcoes={opcoesFiltro(['Presencial', 'Híbrido', 'Remoto'])} />
@@ -219,11 +238,7 @@ function Vagas({ q, onVer, nivel, setNivel, mod, setMod, folha, onMudarPagina, o
         <SemResultados q={q} filtros={filtros} total={vagas.length} nome="vagas" onLimparBusca={onLimparBusca} />
       ) : (
         <ListaPaginada lista={lista} folha={folha} onMudar={onMudarPagina} titulo="vagas">
-          {(v) => (
-            <Linha key={v.id} item={v} favoritar meta={[
-              ['Nível', v.nivel], ['Modalidade', v.modalidadeRotulo ?? v.modalidade], ['Local', v.local],
-            ].filter(([, valor]) => valor)} onVer={onVer} />
-          )}
+          {(v) => <Linha key={v.id} item={v} onVer={onVer} />}
         </ListaPaginada>
       )}
     </>
@@ -236,7 +251,8 @@ function Programas({ q, onVer, tema, setTema, folha, onMudarPagina, onLimparBusc
   const lista = programas.filter((p) => bate(p, q) && (!tema || p.tema === tema))
   return (
     <>
-      <h1 id="programas">Programas</h1>
+      <TituloAba id="programas" icone={<Icon name="programas" />}>Programas</TituloAba>
+      <ContagemCatalogo total={lista.length} />
       <div className="catalogo-filtros">
         <FlyingDropdown rotulo="Tema" valor={tema} onChange={setTema} controleRef={temaRef} opcoes={opcoesFiltro(temasProgramas)} />
       </div>
@@ -245,37 +261,28 @@ function Programas({ q, onVer, tema, setTema, folha, onMudarPagina, onLimparBusc
         <SemResultados q={q} filtros={filtros} total={programas.length} nome="programas" onLimparBusca={onLimparBusca} />
       ) : (
         <ListaPaginada lista={lista} folha={folha} onMudar={onMudarPagina} titulo="programas">
-          {(p) => (
-            <Linha
-              key={p.id}
-              item={p}
-              meta={[
-                ['Tema', p.tema], ['Público', p.publico], ['Prazo', formatarPrazo(p.prazo) ?? 'Sem prazo informado'],
-              ].filter(([, valor]) => valor)}
-              onVer={onVer}
-            />
-          )}
+          {(p) => <Linha key={p.id} item={p} onVer={onVer} />}
         </ListaPaginada>
       )}
     </>
   )
 }
 
-function Cursos({ q, onVer }) {
-  const [tema, setTema] = useState('')
+function Cursos({ q, onVer, tema, setTema, onLimparBusca }) {
+  const temaRef = useRef(null)
+  const filtros = [{ rotulo: 'tema', valor: tema, alterar: setTema, controle: temaRef }]
   const lista = cursos.filter((c) => bate(c, q) && (!tema || c.tema === tema))
   return (
     <>
-      <h1 id="cursos">Cursos gratuitos</h1>
+      <TituloAba id="cursos" icone={<Icon name="cursos" />}>Cursos gratuitos</TituloAba>
+      <ContagemCatalogo total={lista.length} />
       <div className="catalogo-filtros">
-        <FlyingDropdown rotulo="Tema" valor={tema} onChange={setTema} opcoes={opcoesFiltro(temasCursos)} />
+        <FlyingDropdown rotulo="Tema" valor={tema} onChange={setTema} controleRef={temaRef} opcoes={opcoesFiltro(temasCursos)} />
       </div>
-      {lista.length === 0 && <Vazio texto="Nenhum curso encontrado. Limpe a busca ou o filtro." />}
-      <ul className="oferta-lista">
-        {lista.map((c) => (
-          <Linha key={c.id} item={c} meta={c.horas ? [['Carga horária', c.horas]] : []} onVer={onVer} />
-        ))}
-      </ul>
+      <EtiquetasFiltros filtros={filtros} />
+      {lista.length === 0
+        ? <SemResultados q={q} filtros={filtros} total={cursos.length} nome="cursos" onLimparBusca={onLimparBusca} />
+        : <ul className="oferta-lista">{lista.map((c) => <Linha key={c.id} item={c} onVer={onVer} />)}</ul>}
     </>
   )
 }
@@ -284,7 +291,7 @@ function Mundi() {
   return (
     <div className="mundi">
       <section className="mundi-apresentacao" aria-labelledby="mundi">
-        <h1 id="mundi">Mundi</h1>
+        <TituloAba id="mundi">Mundi</TituloAba>
         <h2>O que é?</h2>
         <p>É a plataforma de cursos online e gratuitos do IFSul, aberta à comunidade. Você escolhe o que quer aprender e estuda no seu ritmo.</p>
         <Icon name="mundi" />
@@ -327,7 +334,8 @@ function Salvos({ saved, q, onVer, folha, onMudarPagina, onLimparBusca }) {
 
   return (
     <>
-      <h1>Salvos</h1>
+      <TituloAba icone={<Icon name="salvos" />}>Salvos</TituloAba>
+      <ContagemCatalogo total={lista.length} />
       {itens.length === 0 ? (
         <VazioCatalogo icone="salvos" titulo="Você ainda não salvou oportunidades"
           descricao="Salve vagas, programas ou cursos para encontrar tudo aqui depois.">
@@ -338,7 +346,7 @@ function Salvos({ saved, q, onVer, folha, onMudarPagina, onLimparBusca }) {
       ) : (
         <ListaPaginada lista={lista} folha={folha} onMudar={onMudarPagina} titulo="salvos">
           {(i) => (
-            <Linha key={i.id} item={i} emSalvos meta={i.fonte ? [['Consulta', formatarPrazo(i.data)]] : []} onVer={abrirItem} />
+            <Linha key={i.id} item={i} emSalvos onVer={abrirItem} />
           )}
         </ListaPaginada>
       )}
@@ -393,114 +401,74 @@ function Detalhe({ item, salvo, onSalvar, onVoltar, onAtividade, pagina, perfil 
     graduacao_obrigatoria: 'Esta vaga exige graduação.',
     ambigua: 'Confirme com o recrutador se a vaga aceita estudantes de TDS.',
   }[item.escolaridade]
-  const requisitos = item.requisitos.length > 0 && <ul className="requisitos">
-    {item.requisitos.map((r) => <li key={r}>{r}</li>)}
-  </ul>
-  const botaoSalvar = <button className="btn-sec" aria-pressed={salvo}
-    aria-label={salvo ? 'Remover dos salvos' : 'Salvar oportunidade'} onClick={() => onSalvar(item.id)}>
-    {ehVaga && <Icon name="salvos" />}
-    {salvo ? 'Salvo' : 'Salvar'}
-  </button>
-  const copiar = item.url && <CopyButton key={item.id} value={item.url} />
+  const tipo = item.kind.toLowerCase()
+  const dados = [
+    ['Nível', ehVaga && item.nivel],
+    ['Modalidade', item.modalidadeRotulo ?? item.modalidade],
+    ['Local', item.local],
+    ['Tema', item.tema],
+    ['Carga horária', item.horas],
+    ['Conclusão até', formatarPrazo(item.conclusaoAte)],
+    ['Prazo mínimo para certificado', item.diasMinimosCertificado > 0 && item.diasMinimosCertificado + ' dias'],
+    ['Fonte', item.fonte],
+    ['Consulta', item.fonte && formatarPrazo(item.data)],
+    ['Prazo', item.fonte && (formatarPrazo(item.prazo) || (ehVaga && 'Sem prazo publicado'))],
+    ['Registro', item.referencia],
+  ].filter(([, valor]) => valor)
+  const origem = NAV.find(([id]) => id === pagina)?.[1]
+  const voltar = pagina === 'inicio' ? 'Voltar ao Início' : 'Voltar para ' + origem
+  const acessar = { Vaga: 'Candidatar-se', Curso: 'Acessar curso' }[item.kind] ?? 'Acessar inscrição'
+  const mostrarAviso = !inscricao && avisoFonte !== item.resumo && avisoFonte !== item.evidenciaStatus
 
-  if (ehVaga) {
-    const dados = [
-      ['Nível', item.nivel],
-      ['Modalidade', item.modalidadeRotulo ?? item.modalidade],
-      ['Local', item.local],
-      ['Fonte', item.fonte],
-      ['Consulta', item.fonte ? formatarPrazo(item.data) : null],
-      ['Prazo', item.fonte ? formatarPrazo(item.prazo) || 'Sem prazo publicado' : null],
-    ].filter(([, valor]) => valor)
-    const origem = NAV.find(([id]) => id === pagina)?.[1]
-    const voltar = pagina === 'inicio' ? 'Voltar ao Início' : 'Voltar para ' + origem
-    return <div className="vaga-detalhe">
-      <button className="vaga-voltar link" onClick={onVoltar}><Icon name="voltar" />{voltar}</button>
-      <header className="vaga-cabecalho">
-        <div className="vaga-identidade">
-          <h1>{item.titulo}</h1>
-          <p>{item.org}</p>
-          <span className="oferta-situacao" data-aberta={status === 'Aberto'}>{status ?? 'Exemplo de demonstração'}</span>
-        </div>
-        <div className="vaga-acoes">
-          {item.url && (
-            <a className={inscricao ? 'btn-cta flow-button' : 'btn-sec'} href={item.url}
-              target="_blank" rel="noreferrer" onClick={onAtividade}>
-              {inscricao ? 'Candidatar-se' : textoFonte}
-            </a>
-          )}
-          {copiar}
-          {botaoSalvar}
-        </div>
-      </header>
-      <div className="vaga-informacoes">
-        <section className="vaga-requisitos">
-          <h2>Requisitos</h2>
-          {item.requisitos.length > 0 ? <RequisitosVaga item={item} perfil={perfil} /> : <p>Requisitos indisponíveis.</p>}
-          <div className="vaga-notas">
-            {avisoEscolaridade && <p>{avisoEscolaridade}</p>}
-            {item.resumo && <p>{item.resumo}</p>}
-            {item.evidenciaStatus && <p>{item.evidenciaStatus}</p>}
-            {!inscricao && avisoFonte !== item.resumo && avisoFonte !== item.evidenciaStatus && <p>{avisoFonte}</p>}
-          </div>
-        </section>
-        {dados.length > 0 && <section className="vaga-resumo">
-          <h2>Resumo da vaga</h2>
-          <dl>
-            {dados.map(([rotulo, valor]) => <div key={rotulo}><dt>{rotulo}</dt><dd>{valor}</dd></div>)}
-          </dl>
-        </section>}
+  return <div className="vaga-detalhe">
+    <button className="vaga-voltar link" onClick={onVoltar}><Icon name="voltar" />{voltar}</button>
+    <header className="vaga-cabecalho">
+      <div className="vaga-identidade">
+        <h1>{item.titulo}</h1>
+        <p>{item.org}</p>
+        <span className="oferta-situacao" data-aberta={status === 'Aberto'}>{status ?? 'Exemplo de demonstração'}</span>
       </div>
+      <div className="vaga-acoes">
+        {item.url && <LinkFonte className={inscricao ? 'btn-cta flow-button' : 'btn-sec'} href={item.url}
+          target="_blank" rel="noreferrer" onClick={onAtividade}>
+          {inscricao ? acessar : textoFonte}
+        </LinkFonte>}
+        {item.url && <CopyButton key={item.id} value={item.url} />}
+        <button className="btn-sec" aria-pressed={salvo}
+          aria-label={salvo ? 'Remover dos salvos' : 'Salvar oportunidade'} onClick={() => onSalvar(item.id)}>
+          <Icon name="salvos" /> {salvo ? 'Salvo' : 'Salvar'}
+        </button>
+      </div>
+    </header>
+    <div className="vaga-informacoes">
+      <section className="vaga-requisitos">
+        {!ehVaga && <>
+          <h2><Icon name="resumo" />Sobre o {tipo}</h2>
+          {item.resumo && <p>{item.resumo}</p>}
+          {item.referencia && <p>
+            Se o AVA estiver indisponível, consulte os{' '}
+            <LinkPrograma href={PORTAL_EDITAIS_CAMPUS} target="_blank" rel="noreferrer">editais do câmpus Sapucaia do Sul</LinkPrograma>.
+          </p>}
+        </>}
+        {(ehVaga || item.requisitos.length > 0) && <>
+          <h2 className={!ehVaga ? 'detalhe-subsecao' : undefined}><Icon name="lista" />Requisitos</h2>
+          {ehVaga ? (
+            item.requisitos.length ? <RequisitosVaga item={item} perfil={perfil} /> : <p>Requisitos indisponíveis.</p>
+          ) : <ul className="requisitos">{item.requisitos.map((texto) => <li key={texto}>{texto}</li>)}</ul>}
+        </>}
+        <div className="vaga-notas">
+          {avisoEscolaridade && <p>{avisoEscolaridade}</p>}
+          {ehVaga && item.resumo && <p>{item.resumo}</p>}
+          {item.evidenciaStatus && <p>{item.evidenciaStatus}</p>}
+          {mostrarAviso && <p>{avisoFonte}</p>}
+        </div>
+      </section>
+      {dados.length > 0 && <section className="vaga-resumo">
+        <h2><Icon name="resumo" />{ehVaga ? 'Resumo da vaga' : 'Resumo do ' + tipo}</h2>
+        <dl>{dados.map(([rotulo, valor]) => <div key={rotulo}><dt>{rotulo}</dt><dd>{valor}</dd></div>)}</dl>
+      </section>}
     </div>
-  }
-
-  return (
-    <>
-      <button className="link voltar" onClick={onVoltar}>
-        Voltar
-      </button>
-      <h1>{item.titulo}</h1>
-      <p className="sub">{item.org}</p>
-      <p>{item.fonte ? 'Fonte: ' + item.fonte + ' · Consulta: ' + item.data : 'Exemplo de demonstração'}</p>
-      <p className="resumo">{item.resumo}</p>
-      {item.evidenciaStatus && <p>{item.evidenciaStatus}</p>}
-      {avisoEscolaridade && <p>{avisoEscolaridade}</p>}
-      {item.referencia && (
-        <>
-          <p>{item.referencia}</p>
-          <p>
-            Se o AVA estiver indisponível ou exibir erro de certificado, consulte os{' '}
-            <LinkFonte href={PORTAL_EDITAIS_CAMPUS} target="_blank" rel="noreferrer">editais do câmpus Sapucaia do Sul</LinkFonte>{' '}
-            para outras oportunidades.
-          </p>
-        </>
-      )}
-      {requisitos && <>
-        <h2>Requisitos</h2>
-        {requisitos}
-      </>}
-      {item.conclusaoAte && <p>Conclusão até {item.conclusaoAte.split('-').reverse().join('/')}.
-        {item.diasMinimosCertificado > 0 && ' Prazo mínimo para certificado: ' + item.diasMinimosCertificado + ' dias.'}
-      </p>}
-      {item.fonte && item.prazo && <p className="prazo">Inscrições até <b className="alerta">{item.prazo.split('-').reverse().join('/')}</b></p>}
-      <div className="acoes">
-        {inscricao ? (
-          <LinkFonte className={ehPrograma ? undefined : 'btn-cta flow-button'}
-            href={item.url} target="_blank" rel="noreferrer" onClick={onAtividade}>
-            {item.kind === 'Curso' ? 'Acessar curso' : 'Acessar inscrição'}
-          </LinkFonte>
-        ) : (
-          <p>{avisoFonte}
-            {item.url && <> <LinkFonte href={item.url} target="_blank" rel="noreferrer" onClick={onAtividade}>
-              {textoFonte}
-            </LinkFonte></>}
-          </p>
-        )}
-        {copiar}
-        {botaoSalvar}
-      </div>
-    </>
-  )
+  </div>
 }
 
 function lerDestino() {
@@ -541,6 +509,7 @@ function Aplicacao({ usuarioId }) {
   const [nivel, setNivel] = useState('')
   const [mod, setMod] = useState('')
   const [tema, setTema] = useState('')
+  const [temaCurso, setTemaCurso] = useState('')
   const [perfil, setPerfil] = useState({ habilidades: '', interesses: '', modalidade: '' })
   const [estadoPerfil, setEstadoPerfil] = useState('carregando')
   const [tentativaPerfil, setTentativaPerfil] = useState(0)
@@ -655,8 +624,7 @@ function Aplicacao({ usuarioId }) {
             {perfil.personalizacao?.nome?.trim() || 'Aluno'}
           </span>
         )}
-        <FluidTooltip texto="Edite seus interesses e seu personagem.">
-          {(id) => <button className="avatar avatar-foto" aria-describedby={id}
+        <button className="avatar avatar-foto"
             aria-label={'Abrir perfil, ' + contarSequencia(atividade.registro) + ' dias seguidos'}
             onClick={() => irPara('perfil')}>
             <FotoPersonagem personalizacao={perfil.personalizacao} />
@@ -664,8 +632,7 @@ function Aplicacao({ usuarioId }) {
               <svg viewBox="0 0 32 32"><path d="M17 3c1 7-5 9-5 14-2-1-3-3-3-5a10 10 0 1 0 14 0c-1 2-1 3-3 4 2-5 0-10-3-13Z" /></svg>
               <b>{contarSequencia(atividade.registro)}</b>
             </span>
-          </button>}
-        </FluidTooltip>
+          </button>
       </div>
     </header>
   )
@@ -677,11 +644,11 @@ function Aplicacao({ usuarioId }) {
       folha={folhas.vagas} onMudarPagina={(numero) => mudarFolha('vagas', numero)} />,
     programas: <Programas q={q} onVer={setAberto} tema={tema} setTema={mudarFiltro('programas', tema, setTema)} onLimparBusca={limparBusca}
       folha={folhas.programas} onMudarPagina={(numero) => mudarFolha('programas', numero)} />,
-    cursos: <Cursos q={q} onVer={setAberto} />,
+    cursos: <Cursos q={q} onVer={setAberto} tema={temaCurso} setTema={setTemaCurso} onLimparBusca={limparBusca} />,
     mundi: <Mundi />,
     salvos: <Salvos saved={saved} q={q} onVer={setAberto} onLimparBusca={limparBusca}
       folha={folhas.salvos} onMudarPagina={(numero) => mudarFolha('salvos', numero)} />,
-    horas: <Horas usuarioId={usuarioId} />,
+    horas: <Horas usuarioId={usuarioId} icone={<Icon name="horas" />} />,
     perfil: <Perfil
       atividade={atividade.registro} animarSequencia={atividade.animar}
       onFimSequencia={() => setAtividade((anterior) => ({ ...anterior, animar: false }))}
@@ -695,10 +662,10 @@ function Aplicacao({ usuarioId }) {
     <Favoritos.Provider value={{ saved, alternar }}>
       <div className="app">
         <aside className="sidebar">
-          <div className="sidebar-topo">
-            <img className="marca" src={logoIfsul} alt="IFSul" />
+          <a className="sidebar-topo" href="#inicio" aria-label="ImPulsa, voltar ao Início">
+            <img className="marca" src={logoIfsul} alt="" />
             <span className="logo-texto"><span style={{ color: '#fff' }}>Im</span><span style={{ color: 'rgb(240, 134, 12)' }}>Pulsa</span></span>
-          </div>
+          </a>
           <nav aria-label="Menu principal">
             {NAV.map(([id, nome]) => (
               <button

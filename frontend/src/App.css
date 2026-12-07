@@ -119,6 +119,7 @@ h3 {
 }
 
 .sidebar-topo {
+  text-decoration: none;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -972,8 +973,8 @@ select,
 .btn-sec:hover,
 .pagina article button:hover,
 .btn-sec[aria-pressed='true'] {
-  background: var(--texto);
-  color: var(--noite);
+  background: #413952;
+  color: #f5f1ff;
 }
 
 .btn-cta,
@@ -1329,7 +1330,7 @@ h2 {
   margin-bottom: 24px;
 }
 
-.sidebar a,
+.sidebar nav a,
 .sidebar button {
   position: relative;
   overflow: hidden;
@@ -1339,7 +1340,7 @@ h2 {
   transition: color 0.3s ease, border-color 0.3s ease;
 }
 
-.sidebar a::before,
+.sidebar nav a::before,
 .sidebar button::before {
   content: '';
   position: absolute;
@@ -1356,17 +1357,17 @@ h2 {
   margin-right: 8px;
 }
 
-.sidebar a:hover::before,
+.sidebar nav a:hover::before,
 .sidebar button:hover::before,
-.sidebar a.active::before,
-.sidebar a[aria-current='page']::before {
+.sidebar nav a.active::before,
+.sidebar nav a[aria-current='page']::before {
   transform: translateX(0);
 }
 
-.sidebar a:hover,
+.sidebar nav a:hover,
 .sidebar button:hover,
-.sidebar a.active,
-.sidebar a[aria-current='page'] {
+.sidebar nav a.active,
+.sidebar nav a[aria-current='page'] {
   color: #fff;
   border-left-color: #ff8400;
 }

@@ -4,7 +4,7 @@ import { contarSequencia, diaBrasilia } from './atividade'
 import { situacaoDaOferta, todos, vagas } from './data'
 import { salvarPerfil } from './services/perfil'
 import Personagem from './Personagem'
-import { Espera, FlyingDropdown } from './Interface'
+import { Espera, FlyingDropdown, TituloAba } from './Interface'
 
 const modalidades = [
   { id: '', nome: 'Sem preferência' },
@@ -98,13 +98,13 @@ export default function Perfil({ atividade, animarSequencia, onFimSequencia, per
   }
   const hoje = diaBrasilia()
   const dias = contarSequencia(atividade, hoje)
-  if (estado === 'carregando') return <><h1>Perfil</h1><p><Espera ativa texto="Carregando perfil…" /></p></>
+  if (estado === 'carregando') return <><TituloAba>Perfil</TituloAba><p><Espera ativa texto="Carregando perfil…" /></p></>
   if (estado === 'erro') return <>
-    <h1>Perfil</h1>
+    <TituloAba>Perfil</TituloAba>
     <p role="alert">Não foi possível carregar o perfil.</p>
     <button type="button" className="btn-sec" onClick={onRecarregar}>Tentar novamente</button>
   </>
-  return <><h1>Perfil</h1>
+  return <><TituloAba>Perfil</TituloAba>
     <Personagem usuarioId={usuarioId} personalizacao={perfil.personalizacao} onSalvar={onSalvarPersonagem} />
     <div className="sequencia-perfil">
       <svg className="sequencia-icone" viewBox="0 0 32 32" aria-hidden="true">
