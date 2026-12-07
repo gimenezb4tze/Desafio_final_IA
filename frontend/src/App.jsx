@@ -11,7 +11,7 @@ import { contarSequencia, lerRegistro, registrarAbertura } from './atividade'
 import logoIfsul from './assets/logo-circuito.svg'
 import Landing from './Landing'
 import Login from './Login'
-import { CopyButton, FlowButton, FlyingDropdown, FluidTooltip } from './Interface'
+import { CopyButton, FlowButton, FlyingDropdown } from './Interface'
 import { aoMudarSessao, sessaoAtual, sair } from './services/auth'
 import { buscarPerfil } from './services/perfil'
 import './Catalogo.css'
@@ -31,6 +31,8 @@ const ICONS = {
   busca: 'M11 4a7 7 0 1 0 0 14a7 7 0 0 0 0-14z M20 20l-4-4',
   recolher: 'M15 6l-6 6 6 6',
   sair: 'M10 5H5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h5 M9 12h11m-4-4 4 4-4 4',
+  lista: 'm3 6 1.5 1.5L7 5 M10 6h11 M3 12l1.5 1.5L7 11 M10 12h11 M3 18l1.5 1.5L7 17 M10 18h11',
+  resumo: 'M5 3h10l4 4v14H5z M14 3v5h5 M8 12h8 M8 16h8',
   voltar: 'M20 12H4m7-7-7 7 7 7',
 }
 
@@ -60,8 +62,8 @@ const Favoritos = createContext(null)
 const PRIMEIRAS_PAGINAS = { vagas: 1, programas: 1, salvos: 1 }
 const itensSalvos = (saved) => todos.filter(({ id }) => saved.has(id))
 
-function LinkPrograma({ children, onClick, ...props }) {
-  return <Link {...props} className="programa-link" onPress={onClick}>
+function LinkPrograma({ children, onClick, className = "programa-link", ...props }) {
+  return <Link {...props} className={className} onPress={onClick}>
     {children}<Link.Icon aria-hidden="true" />
   </Link>
 }
@@ -209,7 +211,7 @@ function Vagas({ q, onVer, nivel, setNivel, mod, setMod, folha, onMudarPagina, o
   )
   return (
     <>
-      <h1 id="vagas">Vagas</h1>
+      <h1 id="vagas" className="catalogo-titulo"><Icon name="vagas" />Vagas</h1>
       <div className="catalogo-filtros">
         <FlyingDropdown rotulo="Nível" valor={nivel} onChange={setNivel} controleRef={nivelRef} opcoes={opcoesFiltro(['Aprendiz', 'Estágio', 'Júnior'])} />
         <FlyingDropdown rotulo="Modalidade" valor={mod} onChange={setMod} controleRef={modalidadeRef} opcoes={opcoesFiltro(['Presencial', 'Híbrido', 'Remoto'])} />
@@ -236,7 +238,7 @@ function Programas({ q, onVer, tema, setTema, folha, onMudarPagina, onLimparBusc
   const lista = programas.filter((p) => bate(p, q) && (!tema || p.tema === tema))
   return (
     <>
-      <h1 id="programas">Programas</h1>
+      <h1 id="programas" className="catalogo-titulo"><Icon name="programas" />Programas</h1>
       <div className="catalogo-filtros">
         <FlyingDropdown rotulo="Tema" valor={tema} onChange={setTema} controleRef={temaRef} opcoes={opcoesFiltro(temasProgramas)} />
       </div>
@@ -266,7 +268,7 @@ function Cursos({ q, onVer }) {
   const lista = cursos.filter((c) => bate(c, q) && (!tema || c.tema === tema))
   return (
     <>
-      <h1 id="cursos">Cursos gratuitos</h1>
+      <h1 id="cursos" className="catalogo-titulo"><Icon name="cursos" />Cursos gratuitos</h1>
       <div className="catalogo-filtros">
         <FlyingDropdown rotulo="Tema" valor={tema} onChange={setTema} opcoes={opcoesFiltro(temasCursos)} />
       </div>
@@ -393,114 +395,74 @@ function Detalhe({ item, salvo, onSalvar, onVoltar, onAtividade, pagina, perfil 
     graduacao_obrigatoria: 'Esta vaga exige graduação.',
     ambigua: 'Confirme com o recrutador se a vaga aceita estudantes de TDS.',
   }[item.escolaridade]
-  const requisitos = item.requisitos.length > 0 && <ul className="requisitos">
-    {item.requisitos.map((r) => <li key={r}>{r}</li>)}
-  </ul>
-  const botaoSalvar = <button className="btn-sec" aria-pressed={salvo}
-    aria-label={salvo ? 'Remover dos salvos' : 'Salvar oportunidade'} onClick={() => onSalvar(item.id)}>
-    {ehVaga && <Icon name="salvos" />}
-    {salvo ? 'Salvo' : 'Salvar'}
-  </button>
-  const copiar = item.url && <CopyButton key={item.id} value={item.url} />
+  const tipo = item.kind.toLowerCase()
+  const dados = [
+    ['Nível', ehVaga && item.nivel],
+    ['Modalidade', item.modalidadeRotulo ?? item.modalidade],
+    ['Local', item.local],
+    ['Tema', item.tema],
+    ['Carga horária', item.horas],
+    ['Conclusão até', formatarPrazo(item.conclusaoAte)],
+    ['Prazo mínimo para certificado', item.diasMinimosCertificado > 0 && item.diasMinimosCertificado + ' dias'],
+    ['Fonte', item.fonte],
+    ['Consulta', item.fonte && formatarPrazo(item.data)],
+    ['Prazo', item.fonte && (formatarPrazo(item.prazo) || (ehVaga && 'Sem prazo publicado'))],
+    ['Registro', item.referencia],
+  ].filter(([, valor]) => valor)
+  const origem = NAV.find(([id]) => id === pagina)?.[1]
+  const voltar = pagina === 'inicio' ? 'Voltar ao Início' : 'Voltar para ' + origem
+  const acessar = { Vaga: 'Candidatar-se', Curso: 'Acessar curso' }[item.kind] ?? 'Acessar inscrição'
+  const mostrarAviso = !inscricao && avisoFonte !== item.resumo && avisoFonte !== item.evidenciaStatus
 
-  if (ehVaga) {
-    const dados = [
-      ['Nível', item.nivel],
-      ['Modalidade', item.modalidadeRotulo ?? item.modalidade],
-      ['Local', item.local],
-      ['Fonte', item.fonte],
-      ['Consulta', item.fonte ? formatarPrazo(item.data) : null],
-      ['Prazo', item.fonte ? formatarPrazo(item.prazo) || 'Sem prazo publicado' : null],
-    ].filter(([, valor]) => valor)
-    const origem = NAV.find(([id]) => id === pagina)?.[1]
-    const voltar = pagina === 'inicio' ? 'Voltar ao Início' : 'Voltar para ' + origem
-    return <div className="vaga-detalhe">
-      <button className="vaga-voltar link" onClick={onVoltar}><Icon name="voltar" />{voltar}</button>
-      <header className="vaga-cabecalho">
-        <div className="vaga-identidade">
-          <h1>{item.titulo}</h1>
-          <p>{item.org}</p>
-          <span className="oferta-situacao" data-aberta={status === 'Aberto'}>{status ?? 'Exemplo de demonstração'}</span>
-        </div>
-        <div className="vaga-acoes">
-          {item.url && (
-            <a className={inscricao ? 'btn-cta flow-button' : 'btn-sec'} href={item.url}
-              target="_blank" rel="noreferrer" onClick={onAtividade}>
-              {inscricao ? 'Candidatar-se' : textoFonte}
-            </a>
-          )}
-          {copiar}
-          {botaoSalvar}
-        </div>
-      </header>
-      <div className="vaga-informacoes">
-        <section className="vaga-requisitos">
-          <h2>Requisitos</h2>
-          {item.requisitos.length > 0 ? <RequisitosVaga item={item} perfil={perfil} /> : <p>Requisitos indisponíveis.</p>}
-          <div className="vaga-notas">
-            {avisoEscolaridade && <p>{avisoEscolaridade}</p>}
-            {item.resumo && <p>{item.resumo}</p>}
-            {item.evidenciaStatus && <p>{item.evidenciaStatus}</p>}
-            {!inscricao && avisoFonte !== item.resumo && avisoFonte !== item.evidenciaStatus && <p>{avisoFonte}</p>}
-          </div>
-        </section>
-        {dados.length > 0 && <section className="vaga-resumo">
-          <h2>Resumo da vaga</h2>
-          <dl>
-            {dados.map(([rotulo, valor]) => <div key={rotulo}><dt>{rotulo}</dt><dd>{valor}</dd></div>)}
-          </dl>
-        </section>}
+  return <div className="vaga-detalhe">
+    <button className="vaga-voltar link" onClick={onVoltar}><Icon name="voltar" />{voltar}</button>
+    <header className="vaga-cabecalho">
+      <div className="vaga-identidade">
+        <h1>{item.titulo}</h1>
+        <p>{item.org}</p>
+        <span className="oferta-situacao" data-aberta={status === 'Aberto'}>{status ?? 'Exemplo de demonstração'}</span>
       </div>
+      <div className="vaga-acoes">
+        {item.url && <LinkFonte className={inscricao ? 'btn-cta flow-button' : 'btn-sec'} href={item.url}
+          target="_blank" rel="noreferrer" onClick={onAtividade}>
+          {inscricao ? acessar : textoFonte}
+        </LinkFonte>}
+        {item.url && <CopyButton key={item.id} value={item.url} />}
+        <button className="btn-sec" aria-pressed={salvo}
+          aria-label={salvo ? 'Remover dos salvos' : 'Salvar oportunidade'} onClick={() => onSalvar(item.id)}>
+          <Icon name="salvos" /> {salvo ? 'Salvo' : 'Salvar'}
+        </button>
+      </div>
+    </header>
+    <div className="vaga-informacoes">
+      <section className="vaga-requisitos">
+        {!ehVaga && <>
+          <h2><Icon name="resumo" />Sobre o {tipo}</h2>
+          {item.resumo && <p>{item.resumo}</p>}
+          {item.referencia && <p>
+            Se o AVA estiver indisponível, consulte os{' '}
+            <LinkPrograma href={PORTAL_EDITAIS_CAMPUS} target="_blank" rel="noreferrer">editais do câmpus Sapucaia do Sul</LinkPrograma>.
+          </p>}
+        </>}
+        {(ehVaga || item.requisitos.length > 0) && <>
+          <h2 className={!ehVaga ? 'detalhe-subsecao' : undefined}><Icon name="lista" />Requisitos</h2>
+          {ehVaga ? (
+            item.requisitos.length ? <RequisitosVaga item={item} perfil={perfil} /> : <p>Requisitos indisponíveis.</p>
+          ) : <ul className="requisitos">{item.requisitos.map((texto) => <li key={texto}>{texto}</li>)}</ul>}
+        </>}
+        <div className="vaga-notas">
+          {avisoEscolaridade && <p>{avisoEscolaridade}</p>}
+          {ehVaga && item.resumo && <p>{item.resumo}</p>}
+          {item.evidenciaStatus && <p>{item.evidenciaStatus}</p>}
+          {mostrarAviso && <p>{avisoFonte}</p>}
+        </div>
+      </section>
+      {dados.length > 0 && <section className="vaga-resumo">
+        <h2><Icon name="resumo" />{ehVaga ? 'Resumo da vaga' : 'Resumo do ' + tipo}</h2>
+        <dl>{dados.map(([rotulo, valor]) => <div key={rotulo}><dt>{rotulo}</dt><dd>{valor}</dd></div>)}</dl>
+      </section>}
     </div>
-  }
-
-  return (
-    <>
-      <button className="link voltar" onClick={onVoltar}>
-        Voltar
-      </button>
-      <h1>{item.titulo}</h1>
-      <p className="sub">{item.org}</p>
-      <p>{item.fonte ? 'Fonte: ' + item.fonte + ' · Consulta: ' + item.data : 'Exemplo de demonstração'}</p>
-      <p className="resumo">{item.resumo}</p>
-      {item.evidenciaStatus && <p>{item.evidenciaStatus}</p>}
-      {avisoEscolaridade && <p>{avisoEscolaridade}</p>}
-      {item.referencia && (
-        <>
-          <p>{item.referencia}</p>
-          <p>
-            Se o AVA estiver indisponível ou exibir erro de certificado, consulte os{' '}
-            <LinkFonte href={PORTAL_EDITAIS_CAMPUS} target="_blank" rel="noreferrer">editais do câmpus Sapucaia do Sul</LinkFonte>{' '}
-            para outras oportunidades.
-          </p>
-        </>
-      )}
-      {requisitos && <>
-        <h2>Requisitos</h2>
-        {requisitos}
-      </>}
-      {item.conclusaoAte && <p>Conclusão até {item.conclusaoAte.split('-').reverse().join('/')}.
-        {item.diasMinimosCertificado > 0 && ' Prazo mínimo para certificado: ' + item.diasMinimosCertificado + ' dias.'}
-      </p>}
-      {item.fonte && item.prazo && <p className="prazo">Inscrições até <b className="alerta">{item.prazo.split('-').reverse().join('/')}</b></p>}
-      <div className="acoes">
-        {inscricao ? (
-          <LinkFonte className={ehPrograma ? undefined : 'btn-cta flow-button'}
-            href={item.url} target="_blank" rel="noreferrer" onClick={onAtividade}>
-            {item.kind === 'Curso' ? 'Acessar curso' : 'Acessar inscrição'}
-          </LinkFonte>
-        ) : (
-          <p>{avisoFonte}
-            {item.url && <> <LinkFonte href={item.url} target="_blank" rel="noreferrer" onClick={onAtividade}>
-              {textoFonte}
-            </LinkFonte></>}
-          </p>
-        )}
-        {copiar}
-        {botaoSalvar}
-      </div>
-    </>
-  )
+  </div>
 }
 
 function lerDestino() {
@@ -655,8 +617,7 @@ function Aplicacao({ usuarioId }) {
             {perfil.personalizacao?.nome?.trim() || 'Aluno'}
           </span>
         )}
-        <FluidTooltip texto="Edite seus interesses e seu personagem.">
-          {(id) => <button className="avatar avatar-foto" aria-describedby={id}
+        <button className="avatar avatar-foto"
             aria-label={'Abrir perfil, ' + contarSequencia(atividade.registro) + ' dias seguidos'}
             onClick={() => irPara('perfil')}>
             <FotoPersonagem personalizacao={perfil.personalizacao} />
@@ -664,8 +625,7 @@ function Aplicacao({ usuarioId }) {
               <svg viewBox="0 0 32 32"><path d="M17 3c1 7-5 9-5 14-2-1-3-3-3-5a10 10 0 1 0 14 0c-1 2-1 3-3 4 2-5 0-10-3-13Z" /></svg>
               <b>{contarSequencia(atividade.registro)}</b>
             </span>
-          </button>}
-        </FluidTooltip>
+          </button>
       </div>
     </header>
   )
