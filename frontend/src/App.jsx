@@ -655,10 +655,10 @@ function Aplicacao({ usuarioId }) {
     <Favoritos.Provider value={{ saved, alternar }}>
       <div className="app">
         <aside className="sidebar">
-          <div className="sidebar-topo">
-            <img className="marca" src={logoIfsul} alt="IFSul" />
+          <a className="sidebar-topo" href="#inicio" aria-label="ImPulsa, voltar ao Início">
+            <img className="marca" src={logoIfsul} alt="" />
             <span className="logo-texto"><span style={{ color: '#fff' }}>Im</span><span style={{ color: 'rgb(240, 134, 12)' }}>Pulsa</span></span>
-          </div>
+          </a>
           <nav aria-label="Menu principal">
             {NAV.map(([id, nome]) => (
               <button
