@@ -4,6 +4,7 @@ import { contarSequencia, diaBrasilia } from './atividade'
 import { situacaoDaOferta, todos, vagas } from './data'
 import { salvarPerfil } from './services/perfil'
 import Personagem from './Personagem'
+import PerfilSocial from './PerfilSocial'
 import { Espera, FlyingDropdown, TituloAba } from './Interface'
 
 const modalidades = [
@@ -68,7 +69,7 @@ function Recomendacoes({ perfil, onVer }) {
   </section>
 }
 
-export default function Perfil({ atividade, animarSequencia, onFimSequencia, perfil, estado, usuarioId, onEditar, onVer, onRecarregar, onSalvarPersonagem }) {
+export default function Perfil({ atividade, animarSequencia, onFimSequencia, perfil, estado, usuarioId, onEditar, onVer, onRecarregar, onSalvarPersonagem, habilidadesSalvas, onSalvarHabilidades }) {
   const [aviso, setAviso] = useState('')
   const [erro, setErro] = useState('')
   const [salvando, setSalvando] = useState(false)
@@ -89,6 +90,7 @@ export default function Perfil({ atividade, animarSequencia, onFimSequencia, per
     setErro('')
     try {
       await salvarPerfil(usuarioId, perfil)
+      onSalvarHabilidades(perfil.habilidades)
       setAviso('Perfil salvo.')
     } catch {
       setErro('Não foi possível salvar o perfil. Tente novamente.')
@@ -117,7 +119,7 @@ export default function Perfil({ atividade, animarSequencia, onFimSequencia, per
       <p>{atividade?.dia === hoje ? 'Atividade registrada hoje' : 'Abra um link oficial para contar hoje.'}</p>
     </div>
     <form className="perfil-form" onSubmit={salvar}>
-      <label>Habilidades técnicas<input {...campo('habilidades')} placeholder="Ex.: redes e manutenção de computadores" /></label>
+      <label>Habilidades técnicas (separe por vírgulas)<input {...campo('habilidades')} placeholder="Ex.: redes, manutenção de computadores" /></label>
       <label>Interesses (separe por vírgulas)<input {...campo('interesses')} placeholder="Ex.: suporte, infraestrutura" /></label>
       <FlyingDropdown rotulo="Modalidade preferida" valor={perfil.modalidade} opcoes={modalidades}
         disabled={salvando} onChange={(valor) => editar('modalidade', valor)} />
@@ -125,6 +127,7 @@ export default function Perfil({ atividade, animarSequencia, onFimSequencia, per
       <span role="status" className="retorno-perfil">{aviso}</span>
       {erro && <p role="alert">{erro}</p>}
     </form>
+    <PerfilSocial usuarioId={usuarioId} habilidadesSalvas={habilidadesSalvas} personalizacao={perfil.personalizacao} />
     <Recomendacoes perfil={perfil} onVer={onVer} />
   </>
 }

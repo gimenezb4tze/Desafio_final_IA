@@ -4,6 +4,7 @@ import { vagas, programas, cursos, todos, situacaoDaOferta } from './data'
 import './App.css'
 import Horas from './Horas'
 import Perfil from './Perfil'
+import Social from './Social'
 import PreviaSalvo, { TELA_ESTREITA } from './PreviaSalvo'
 import MarcaOrganizacao from './MarcaOrganizacao'
 import { habilidadesObrigatorias, interpretarVaga, lerHabilidades, normalizar, trechosAtendidos } from './habilidades'
@@ -28,6 +29,7 @@ const ICONS = {
   mundi: 'M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18z M3 12h18 M12 3c3 3 3 15 0 18 M12 3c-3 3-3 15 0 18',
   salvos: 'M6 3h12v18l-6-4-6 4z',
   horas: 'M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18z M12 7v5l3 2',
+  social: 'M9 4a3 3 0 1 0 0 6a3 3 0 0 0 0-6 M3 20v-2a6 6 0 0 1 12 0v2 M16 4a3 3 0 0 1 0 6 M17 13a5 5 0 0 1 4 5v2',
   perfil: 'M12 4a4 4 0 1 0 0 8a4 4 0 1 0 0-8 M4 21a8 8 0 0 1 16 0',
   busca: 'M11 4a7 7 0 1 0 0 14a7 7 0 0 0 0-14z M20 20l-4-4',
   recolher: 'M15 6l-6 6 6 6',
@@ -53,6 +55,7 @@ const NAV = [
   ['mundi', 'Mundi'],
   ['salvos', 'Salvos'],
   ['horas', 'Horas complementares'],
+  ['social', 'Social'],
   ['perfil', 'Perfil'],
 ]
 
@@ -512,6 +515,7 @@ function Aplicacao({ usuarioId }) {
   const [tema, setTema] = useState('')
   const [temaCurso, setTemaCurso] = useState('')
   const [perfil, setPerfil] = useState({ habilidades: '', interesses: '', modalidade: '' })
+  const [habilidadesSalvas, setHabilidadesSalvas] = useState('')
   const [estadoPerfil, setEstadoPerfil] = useState('carregando')
   const [tentativaPerfil, setTentativaPerfil] = useState(0)
   const chaveSalvos = 'ifstart.salvos.' + usuarioId
@@ -569,7 +573,10 @@ function Aplicacao({ usuarioId }) {
     let ativo = true
     buscarPerfil(usuarioId).then((dados) => {
       if (!ativo) return
-      if (dados) setPerfil(dados)
+      if (dados) {
+        setPerfil(dados)
+        setHabilidadesSalvas(dados.habilidades)
+      }
       setEstadoPerfil('pronto')
     }).catch(() => {
       if (ativo) setEstadoPerfil('erro')
@@ -607,8 +614,8 @@ function Aplicacao({ usuarioId }) {
 
   const naHome = pagina === 'inicio' && !aberto
   const cabecalho = (
-    <header className="topo">
-      <label className="busca">
+    <header className={pagina === 'social' ? 'topo social-topo' : 'topo'}>
+      {pagina !== 'social' && <label className="busca">
         <Icon name="busca" />
         <input
           ref={campoBusca}
@@ -617,7 +624,7 @@ function Aplicacao({ usuarioId }) {
           value={q}
           onChange={(e) => mudarBusca(e.target.value)}
         />
-      </label>
+      </label>}
 
       <div className="topo-usuario">
         {!naHome && (
@@ -650,10 +657,12 @@ function Aplicacao({ usuarioId }) {
     salvos: <Salvos saved={saved} q={q} onVer={setAberto} onLimparBusca={limparBusca}
       folha={folhas.salvos} onMudarPagina={(numero) => mudarFolha('salvos', numero)} />,
     horas: <Horas usuarioId={usuarioId} icone={<Icon name="horas" />} />,
+    social: <Social icone={<Icon name="social" />} />,
     perfil: <Perfil
       atividade={atividade.registro} animarSequencia={atividade.animar}
       onFimSequencia={() => setAtividade((anterior) => ({ ...anterior, animar: false }))}
       perfil={perfil} estado={estadoPerfil} usuarioId={usuarioId}
+      habilidadesSalvas={habilidadesSalvas} onSalvarHabilidades={setHabilidadesSalvas}
       onEditar={setPerfil} onVer={setAberto} onRecarregar={recarregarPerfil}
       onSalvarPersonagem={(personalizacao) => setPerfil((atual) => ({ ...atual, personalizacao }))}
     />,

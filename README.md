@@ -42,6 +42,10 @@ Se o Supabase já tem a tabela `public.perfis`, execute [personalizacao.sql](fro
 
 Abra **Perfil → Personalize seu personagem** para editar nome, cor, acessório e estilo de assinatura. **Salvar personagem** grava apenas a aparência. **Salvar perfil** grava os dados usados nas recomendações. A animação de folhas dura 2,7 segundos e respeita a preferência de movimento do sistema.
 
+### Aba Social
+
+Execute a [migração e a validação do Social](docs/produto/SOCIAL.md) antes de publicar o frontend com a nova aba.
+
 ## Gerar e verificar os dados
 
 Na raiz do repositório, rode os comandos abaixo para reproduzir a entrega de 6 de dezembro de 2026. A limpeza parte da amostra bruta e preserva os IDs das publicações. Para publicar uma nova versão, confira as fontes, atualize a entrada e informe a data da nova consulta em `--data`. O Vite incorpora o catálogo e a saída das interpretações no próximo build.
