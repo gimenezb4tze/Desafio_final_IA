@@ -32,6 +32,12 @@ Abra a URL `Local` impressa no terminal. A porta padrão é `http://localhost:51
 
 Em um projeto novo ou sem a tabela `public.perfis`, execute o [esquema SQL](frontend/src/supabase/esquema.sql) no **SQL Editor**. Em um projeto já usado pela equipe, compare o esquema, os privilégios e as políticas da tabela antes de aplicar somente os ajustes necessários. O aplicativo usa autenticação por e-mail e senha. O ID do perfil corresponde a `auth.users.id`, e a política da tabela restringe o acesso ao dono autenticado.
 
+### Personalização do personagem
+
+Se o Supabase já tem a tabela `public.perfis`, execute [personalizacao.sql](frontend/src/supabase/personalizacao.sql) no SQL Editor. Para uma instalação nova, o esquema inicial já inclui a coluna. Os perfis antigos começam com a aparência padrão e continuam sob a mesma política de acesso por conta.
+
+Abra **Perfil → Personalize seu personagem** para editar nome, cor, acessório e estilo de assinatura. **Salvar personagem** grava apenas a aparência. **Salvar perfil** grava os dados usados nas recomendações. A animação de folhas dura 2,7 segundos e respeita a preferência de movimento do sistema.
+
 ## Gerar e verificar os dados
 
 Na raiz do repositório, rode os comandos abaixo para reproduzir a entrega de 6 de dezembro de 2026. A limpeza parte da amostra bruta e preserva os IDs das publicações. Para publicar uma nova versão, confira as fontes, atualize a entrada e informe a data da nova consulta em `--data`. O Vite incorpora o catálogo e a saída das interpretações no próximo build.

@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import './Landing.css'
 import codigoImg from './assets/codigo.png'
+import { FlowButton } from './Interface'
 
 const CARTOES = [
     { chave: 'vagas', tag: '<Vaga />', titulo: 'Vagas', texto: 'Estágios e oportunidades de TI, com a data da última consulta e link direto para candidatura.' },
@@ -95,16 +96,23 @@ function useHalftone(ref) {
     }, [ref])
 }
 
-function rolar(e, id) {
-    e.preventDefault()
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
+function FaixaCatalogo({ totais }) {
+    const conteudo = <>
+        <li><b>{totais.vagas}</b> vagas</li>
+        <li><b>{totais.programas}</b> programas e projetos</li>
+        <li><b>{totais.cursos}</b> cursos gratuitos</li>
+    </>
+    return <div className="lp-faixa">
+        <div className="lp-faixa-trilho">
+            <ul aria-label="Totais no catálogo">{conteudo}</ul>
+            <ul aria-hidden="true">{conteudo}</ul>
+        </div>
+    </div>
 }
 
 export default function Landing({ topo, totais, children }) {
     const canvasRef = useRef(null)
     useHalftone(canvasRef)
-
-   
 
     return (
         <div className="lp">
@@ -122,19 +130,14 @@ export default function Landing({ topo, totais, children }) {
                         </div>
                         <h1 className="lp-h1">
                             <span className="lp-linha" ><span style={{ animationDelay: '.15s' }}>Seu primeiro</span></span>
-                            <span className="lp-linha"><span style={{ animationDelay: '.3s' }}>passo na TI</span></span>
+                            <span className="lp-linha"><span style={{ animationDelay: '.3s' }}>passo na <mark className="lp-highlight">TI</mark></span></span>
                             <span className="lp-linha"><span style={{ animationDelay: '.45s' }}>começa aqui</span><em className="lp-cursor">_</em></span>
                         </h1>
                     </div>
-                    <div className="lp-lado lp-surge" style={{ animationDelay: '.9s' }}>
-                        <p>Vagas, programas de entrada e cursos gratuitos para alunos do curso técnico em Desenvolvimento de Sistemas, reunidos em um só lugar.</p>
-                        <div className="lp-botoes">
-                            <a className="lp-btn lp-laranja" href="#vagas">Ver as vagas →</a>
-                            <a className="lp-btn lp-contorno" href="#catalogo-lp" onClick={(e) => rolar(e, 'catalogo-lp')}>Como funciona</a>
-                        </div>
-                    </div>
                 </div>
             </section>
+
+            <FaixaCatalogo totais={totais} />
 
             <section id="catalogo-lp" className="lp-secao lp-numeros">
                 <img className="lp-fundo" src={codigoImg} alt="" />
@@ -153,19 +156,17 @@ export default function Landing({ topo, totais, children }) {
             </section>
 
             <section className="lp-secao lp-oport">
-                <div className="lp-etiqueta"><em>//</em> Atualizadas por último</div>
                 <h2 className="lp-h2">Oportunidades do catálogo</h2>
                 {children}
             </section>
 
-            <section className="lp-final">
+            <section className="lp-final lp-animated-gradient">
                 <div className="lp-final-texto">
-                    <div className="lp-etiqueta"><em>//</em> Ficou com dúvida?<em className="lp-cursor">_</em></div>
-                    <h2 className="lp-h2 lp-branco">Pergunte no Mundi ou comece pelas vagas.</h2>
+                    <h2 className="lp-h2 lp-branco">Encontre uma vaga ou aprenda algo novo.</h2>
                 </div>
                 <div className="lp-botoes">
                     <a className="lp-btn lp-laranja lp-grande" href="#vagas">Explorar as vagas →</a>
-                    <a className="lp-btn lp-contorno lp-grande" href="https://mundi.ifsul.edu.br/portal/sobre.php" target="_blank" rel="noopener noreferrer">Conhecer o Mundi</a>
+                    <FlowButton className="lp-btn lp-contorno lp-grande" href="#mundi">Conhecer a Mundi</FlowButton>
                 </div>
             </section>
         </div>

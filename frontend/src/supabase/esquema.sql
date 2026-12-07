@@ -3,6 +3,7 @@ create table perfis (
   habilidades text not null default '',
   interesses text not null default '',
   modalidade text not null default '',
+  personalizacao jsonb not null default '{}'::jsonb,
   atualizado_em timestamptz not null default now()
 );
 

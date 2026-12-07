@@ -4,6 +4,10 @@ import { diaBrasilia } from './atividade'
 
 const diaISO = (dia) => new Date(dia * 86400000).toISOString().slice(0, 10)
 const rotulosStatus = { aberto: 'Aberto', encerrado: 'Encerrado', historico: 'Histórico' }
+const temasProjetos = {
+  'projeto-ifsul-pje2022057': 'Tecnologia',
+  'projeto-ifsul-pje2022172': 'Arte e cultura',
+}
 
 export function situacaoDaOferta(item, hoje = diaBrasilia()) {
   if (item.status !== 'Aberto') return item.status
@@ -29,9 +33,10 @@ const catalogo = catalogoLimpo.registros.map((r) => ({
   resumo: r.descricao || r.evidencia_status,
   evidenciaStatus: r.descricao && r.evidencia_status,
   referencia: r.localizador_fonte,
+  publico: r.publico,
   requisitos: [r.publico, ...Object.keys(r.revisao_humana?.obrigatorias ?? {})].filter(Boolean),
   horas: r.carga_horaria && r.carga_horaria + ' h',
-  tema: r.tema ?? (r.ementa_por_habilidade?.redes ? 'Redes' : undefined),
+  tema: r.tema ?? temasProjetos[r.id] ?? (r.ementa_por_habilidade?.redes ? 'Redes' : undefined),
   ementa: r.gratuito && (r.tipo !== 'projeto_ensino' || r.status_aprovacao === 'aprovado')
     ? r.ementa_por_habilidade : undefined,
 }))
@@ -50,18 +55,21 @@ const programasVerificados = [
     id: 'p1', titulo: 'Geração Caldeira 2026', org: 'Instituto Caldeira', status: 'Encerrado',
     url: 'https://www.geracaocaldeira.org/docs/regulamento-gc-2026.pdf',
     resumo: 'Formação em tecnologia com uma etapa presencial em Porto Alegre.',
+    tema: 'Tecnologia', publico: 'Jovens de 16 a 24 anos que atendam às condições de escolaridade do regulamento.',
     requisitos: ['Jovens de 16 a 24 anos que atendam às condições de escolaridade do regulamento.'],
   },
   {
     id: 'p2', titulo: 'Residência Tecnológica em IA', org: 'Instituto Eldorado', status: 'Encerrado',
     url: 'https://formacao.eldorado.org.br/residencia-ia-poa',
     resumo: 'Formação presencial em IA e análise de dados em Porto Alegre. Esta turma exige ensino superior.',
+    tema: 'IA e dados', publico: 'Maiores de 18 anos que cursam ou concluíram graduação ou pós-graduação.',
     requisitos: ['Ter mais de 18 anos e estar cursando ou ter concluído graduação ou pós-graduação.'],
   },
   {
     id: 'p3', titulo: 'Programadores do Amanhã', org: 'Programadores do Amanhã', status: 'A confirmar',
     url: 'https://programadoresdoamanha.org.br/pt',
     resumo: 'Iniciativa de formação em tecnologia para jovens. Consulte a organização sobre novas turmas.',
+    tema: 'Programação', publico: 'Jovens. Consulte os requisitos da turma.',
     requisitos: ['Confira o público e os requisitos no edital da turma.'],
   },
 ]
