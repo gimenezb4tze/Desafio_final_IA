@@ -973,8 +973,8 @@ select,
 .btn-sec:hover,
 .pagina article button:hover,
 .btn-sec[aria-pressed='true'] {
-  background: var(--texto);
-  color: var(--noite);
+  background: #413952;
+  color: #f5f1ff;
 }
 
 .btn-cta,
