@@ -1,12 +1,14 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
-import App from './App.jsx'
+import { carregarCatalogoPublico } from './lib/catalogoPublico'
 import { supabase } from './lib/supabase'
 
-createRoot(document.getElementById('root')).render(
-  <StrictMode>
-    {supabase ? <App /> : (
+const root = createRoot(document.getElementById('root'))
+
+async function iniciar() {
+  if (!supabase) {
+    root.render(
       <main className="login-pagina">
         <section className="login-cartao" aria-labelledby="configuracao-titulo">
           <p className="login-marca"><span>Im</span><b>Pulsa</b></p>
@@ -17,6 +19,14 @@ createRoot(document.getElementById('root')).render(
           </p>
         </section>
       </main>
-    )}
-  </StrictMode>,
-)
+    )
+    return
+  }
+
+  root.render(<main className="login-pagina"><p role="status">Carregando ImPulsa…</p></main>)
+  await carregarCatalogoPublico()
+  const { default: App } = await import('./App.jsx')
+  root.render(<StrictMode><App /></StrictMode>)
+}
+
+void iniciar()

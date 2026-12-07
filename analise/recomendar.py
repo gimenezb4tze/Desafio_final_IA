@@ -131,7 +131,7 @@ def gerar(registros, perfis, dia):
     vagas = [item for item in registros if item["tipo"] == "vaga"]
     leituras = {}
     for vaga in vagas:
-        bruta = modelo.interpretar(vaga["trechos"])
+        bruta = modelo.interpretar(vaga["trechos"], fonte=vaga.get("fonte"))
         leituras[vaga["id"]] = {"modelo": bruta, **vincular_evidencias(bruta, vaga["trechos"])}
 
     resultados = []

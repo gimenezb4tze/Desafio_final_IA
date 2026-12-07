@@ -1,76 +1,40 @@
 # Automação no n8n
 
-| Workflow | O que faz | Evidência |
-| --- | --- | --- |
-| [`resumo-amostra.n8n.json`](resumo-amostra.n8n.json) | Agrupa por situação os 8 registros da amostra versionada | [`resumo-amostra.execucao.json`](resumo-amostra.execucao.json) |
-| [`ifstart-ingestao.n8n.json`](ifstart-ingestao.n8n.json) | IF-06: coleta as fontes, consolida sem duplicar, retira encerrados e passa pela limpeza e pela IA | [`ingestao.execucao.json`](ingestao.execucao.json) |
+O [workflow de resumo](resumo-amostra.n8n.json) e sua [execução registrada](resumo-amostra.execucao.json) demonstram a leitura e o agrupamento dos oito registros da amostra. O [workflow de ingestão](ifstart-ingestao.n8n.json) é o fluxo da IF-06. Os [registros de execução 5 a 7](ingestao.execucao.json) correspondem à versão anterior do workflow, com fontes reais de vagas e cursos e uma curadoria de teste.
 
-## IF-06 — Ingestão de oportunidades
+## Como rodar
 
-```
-Agendamento (6h) ─┬─ Buscas Jooble ─ Jooble API ─ Normalizar vagas ───────┐
-Execução manual ──┼─ Microsoft Learn API ─ Normalizar cursos ─────────────┼─ Juntar ─ Consolidar coleta ─ IA ─ Gravar
-                  └─ Curadoria de projetos (CSV) ─ Normalizar projetos ───┘
-```
+1. Abra o Docker Desktop. Em `automacao/`, copie `.env.example` para `.env` e preencha `JOOBLE_API_KEY` e `PLANILHA_PROJETOS_CSV_URL`. Use um endereço CSV ao qual a instância tenha acesso autorizado. Para exercitar apenas a cópia de curadoria de teste, configure `IFSTART_MODO_TESTE=true`.
+2. Suba os serviços e importe o workflow.
 
-- **Fontes:** Jooble para vagas e catálogo público do Microsoft Learn para cursos (ver [IF-14](../docs/dados/IF-14-FONTES.md)), mais a curadoria de projetos com as colunas de `dados/projetos-ensino.csv`.
-- **Normalizar:** cada fonte vira o esquema da amostra bruta (IF-03), com `id` estável, `tipo`, `fonte`, `url_oficial`, `consultado_em`, `status` e `trechos`.
-- **Consolidar coleta:** junta a coleta com a da execução anterior pelo `id` e marca como `encerrado`, com `motivo_encerramento`:
-  - o item que a fonte informa como encerrado;
-  - o que tem prazo vencido;
-  - o projeto que saiu da curadoria;
-  - a vaga ou o curso que a fonte deixou de devolver há mais de 7 dias.
-
-  Uma fonte fora do ar não encerra nada.
-- **IA:** o nó HTTP envia a coleta ao serviço `ia` ([`servico_ia.py`](servico_ia.py)), que roda `analise/limpar.py` e `analise/recomendar.py` com os perfis de `dados/perfis-tds.json`. São o mesmo código e os mesmos perfis do pacote da IF-05.
-- **Gravar:** escreve em `automacao/saida/` (fora do Git):
-  - `coleta-n8n.json`;
-  - `catalogo-n8n.json`, no esquema IF-03;
-  - `limpeza-n8n.json`;
-  - `recomendacoes-n8n.json`, na saída v1;
-  - `execucoes.jsonl`, uma linha por execução.
-
-O catálogo e as recomendações do frontend (`dados/catalogo-if03.json` e `analise/resultado-recomendacoes.json`) não são alterados.
-
-### Como rodar
-
-Com o Docker Desktop aberto, dentro de `automacao/`:
-
-1. Copie `.env.example` para `.env` e preencha `JOOBLE_API_KEY`. Sem `PLANILHA_PROJETOS_CSV_URL`, o fluxo lê `entrada-teste/projetos-ensino-teste.csv`.
-2. Suba o n8n e o serviço de IA, depois importe o workflow:
    ```powershell
    docker compose up -d
    docker exec impulsa-n8n n8n import:workflow --input=/repo/automacao/ifstart-ingestao.n8n.json
    ```
-3. Execute de um destes jeitos:
-   - **Pela interface:** abra http://localhost:5678, crie o usuário local, abra **ImPulsa · Ingestão de oportunidades (IF-06)** e use **Execute workflow**. Para o agendamento das 6h, ative o workflow.
-   - **Pelo terminal:** as variáveis `-e` evitam conflito de porta com o servidor em execução.
-     ```powershell
-     docker exec -e N8N_RUNNERS_BROKER_PORT=5690 -e N8N_PORT=5691 impulsa-n8n n8n execute --id=ifstartIngestao01 --rawOutput *> $null
-     Get-Content saida/execucoes.jsonl -Tail 1
-     ```
 
-No Git Bash, use `MSYS_NO_PATHCONV=1` antes do `docker exec`. Sem isso, o caminho `/repo/...` é convertido para um caminho do Windows.
+3. Abra [o editor local](http://localhost:5678), selecione **ImPulsa · Ingestão de oportunidades (IF-06)** e execute manualmente para conferir a saúde das fontes. Em produção, publique e ative o workflow para rodar diariamente às 6h de Brasília. Confirme o tipo de gatilho na execução seguinte.
 
-Para mudar a lógica de um nó, edite o arquivo em [`nos/`](nos/), rode `python -B automacao/gerar_workflow.py` na raiz e reimporte o JSON.
+A execução grava `saida/execucao-n8n.json` com catálogo, relatório de limpeza, EDA, IA e identificador da execução. O histórico fica em `saida/execucoes-n8n.jsonl`. O modo de teste usa arquivos separados e a etapa de publicação recusa o pacote. O status de publicação aparece no último nó.
 
-### Critérios de aceite e resultado de 06/12/2026
+A curadoria só é considerada completa quando o CSV é válido. Uma resposta vazia com cabeçalho válido retira projetos que perderam aprovação. Uma falha preserva a curadoria anterior. A Jooble registra sucesso por consulta e o Microsoft Learn registra a saúde da resposta. Ausência nesses recortes não encerra vagas nem cursos. Prazo vencido e situação explícita continuam tendo efeito.
 
-Rodado no n8n 3.4.4 (Docker), com dados reais da Jooble e do Microsoft Learn e a cópia de teste da curadoria. [Registro completo](ingestao.execucao.json).
+## Revisar e publicar
 
-| Execução | Teste | Resultado |
-| --- | --- | --- |
-| 5 | Primeira carga, com a saída vazia | 156 registros: 54 vagas, 100 cursos e 2 projetos de teste aprovados. Os 2 projetos reais e o de teste `em_revisao` ficaram fora. A limpeza IF-03 não descartou nada. A IA recomendou 3 vagas a cada perfil, marcou 5 como inelegíveis e 46 para revisão. |
-| 6 | Reexecução com a mesma configuração | 0 inseridos, 156 atualizados, 0 IDs duplicados |
-| 7 | `teste-projeto-aprovado-encerrar` trocado para `encerrado` na cópia de teste | Ficou `encerrado` no catálogo, com o motivo, e saiu dos abertos (155 abertos). Uma vaga nova publicada na Jooble entrou com ID próprio. |
+1. Rode a primeira coleta real com `IFSTART_PUBLICAR=false`. Use a saída para conferir requisitos, escolaridade, situação, título e destino oficial. Na Jooble, registre a URL final do recrutador. Anúncios sem evidência suficiente ficam em revisão.
+2. Na raiz do repositório, liste os candidatos com `python -B automacao/registrar_revisao.py`. Após conferir uma publicação, registre o aceite com o ID e o endereço final.
 
-Para repetir o teste de encerramento:
-1. Troque o `status` da linha `teste-projeto-aprovado-encerrar` para `encerrado` em `entrada-teste/projetos-ensino-teste.csv`.
-2. Execute o workflow e confira a última linha de `saida/execucoes.jsonl`.
-3. Desfaça a troca.
+   ```powershell
+   python -B automacao/registrar_revisao.py --id ID_REVISADO --url-oficial URL_HTTPS_FINAL
+   ```
 
-### Limites conhecidos
+   O comando verifica se a URL final responde e grava `saida/aprovacoes.json` com a assinatura do conteúdo revisado. Quando dois anúncios parecidos forem comprovadamente distintos, use `--distinta-de ID` para registrar a decisão. Duplicatas com o mesmo destino mantêm o ID da publicação já conhecida.
+3. Aplique [catalogo.sql](../frontend/src/supabase/catalogo.sql) no Supabase do ImPulsa. Configure `IFSTART_SUPABASE_URL` e `IFSTART_SUPABASE_SERVICE_KEY` só no serviço Python. Use `IFSTART_PUBLICAR=true` depois da revisão e da migração. Defina `VITE_CATALOGO_DINAMICO=true` na produção do Vercel e faça um deploy da configuração.
+4. Confirme que o último nó retorna `publicado`, confira o campo `execucao` no pacote do Supabase e procure no site uma oportunidade aprovada nessa execução. Em falha de fonte, aprovação incompatível ou execução mais antiga, o Supabase mantém o último pacote aceito. O frontend usa o catálogo revisado do build quando a leitura dinâmica está indisponível.
 
-- **A IA precisa de revisão humana nas vagas da Jooble.** Os trechos são curtos, então quase todas as vagas ficam em `revisao`, sem lacunas nem capacitação. Algumas `inelegivel` citam trechos que não falam de escolaridade. Detalhes na [IF-14](../docs/dados/IF-14-FONTES.md).
-- **Link intermediário.** O `url_oficial` das vagas é o link da Jooble, que redireciona ao anúncio no navegador.
-- **Planilha real.** A leitura da planilha do Google depende de publicar o CSV e preencher `PLANILHA_PROJETOS_CSV_URL`.
+O serviço Python recalcula a IA a partir dos mesmos registros que publica e não envia os perfis fictícios ao catálogo público. O projeto web usa a chave pública para leitura. Somente o serviço autorizado pode substituir o pacote.
+
+## Verificação local
+
+Na raiz, execute `node --test automacao/testar_nos.cjs` e `python -B automacao/testar_publicacao.py`. Os testes cobrem falha total e parcial, curadoria vazia válida, fixture isolado, IDs estáveis, encerramento confirmado, evidência de escolaridade e publicação restrita a itens revisados. Para reproduzir o catálogo de referência, use os [comandos do projeto](../README.md#gerar-e-verificar-os-dados).
+
+Edite os nós em [nos/](nos/), regenere o workflow com `python -B automacao/gerar_workflow.py` e reimporte o JSON. A [IF-14](../docs/dados/IF-14-FONTES.md) registra a cobertura, os limites e os testes históricos das fontes.

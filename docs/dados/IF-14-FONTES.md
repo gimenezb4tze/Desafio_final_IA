@@ -30,6 +30,8 @@ Responsável: Mohamad. Consultas em 04/12/2026 (testes isolados) e 06/12/2026 (e
 
 Buscas de 06/12: estágio informática e suporte técnico (Sapucaia do Sul), técnico em informática e estágio em desenvolvimento de sistemas (Porto Alegre) e desenvolvedor júnior (Canoas). Recrutadores mais frequentes em 04/12: infojobs, pandape, vagaspoa, gupy e quickin.
 
+Os números de 06/12 são evidência da versão anterior da ingestão. O fluxo revisado exige evidência explícita para concluir escolaridade, mantém anúncios inconclusivos para revisão e exige o destino final do recrutador antes da publicação.
+
 **Limitações.**
 - **Busca ampla.** "Júnior" e "estágio" trazem vagas de outras áreas (advogada, pedagogia, promotor de vendas). O n8n filtra pelo título antes da IA.
 - **Trecho curto.** O `snippet` raramente informa a escolaridade. Sem o texto completo, a IA deixa a maioria em `revisao` e quase não encontra habilidades obrigatórias. Por isso não aparecem lacunas nem capacitações.

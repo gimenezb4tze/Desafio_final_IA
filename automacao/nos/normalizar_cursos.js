@@ -9,7 +9,8 @@ const hoje = new Date().toLocaleDateString('sv-SE', { timeZone: 'America/Sao_Pau
 
 const cat = $input.first().json;
 if (!Array.isArray(cat.modules)) {
-  return [{ json: { _aviso: 'Microsoft Learn não respondeu com o catálogo' } }];
+  return [{ json: { _fonte: { id: 'microsoft-learn', ok: false, completa: false },
+    _aviso: 'Microsoft Learn não respondeu com o catálogo' } }];
 }
 const semAcento = s => (s || '').normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase()
   .split(/\s+/).join(' ');
@@ -48,7 +49,7 @@ const candidatos = [...cat.modules, ...(cat.learningPaths || [])]
     || (b.i.popularity || 0) - (a.i.popularity || 0))
   .slice(0, LIMITE);
 
-return candidatos.map(({ i, ementa }) => ({ json: {
+const registros = candidatos.map(({ i, ementa }) => ({ json: {
   id: `curso-mslearn-${i.uid.replace(/[^a-z0-9]+/gi, '-').toLowerCase()}`,
   tipo: 'curso',
   titulo: i.title,
@@ -63,9 +64,13 @@ return candidatos.map(({ i, ementa }) => ({ json: {
   modalidade: 'online',
   publico: null,
   gratuito: true,
-  carga_horaria: Math.max(1, Math.round((i.duration_in_minutes || 0) / 60)),
+  carga_horaria: Number.isInteger(i.duration_in_minutes) && i.duration_in_minutes > 0 && i.duration_in_minutes % 60 === 0
+    ? i.duration_in_minutes / 60 : null,
   descricao: i.summary,
   ementa_por_habilidade: ementa,
   tipo_learn: i.type,
   duracao_min: i.duration_in_minutes,
 }}));
+
+return [{ json: { _fonte: { id: 'microsoft-learn', ok: true, completa: false },
+  _resumo: 'Microsoft Learn: ' + registros.length + ' itens selecionados' } }, ...registros];

@@ -78,9 +78,9 @@ n8n import:workflow --input=automacao/resumo-amostra.n8n.json
 n8n execute --id=ifstartAmostra01 --rawOutput
 ```
 
-#### Integração completa das fontes (IF-06)
+#### Teste histórico de ingestão das fontes (IF-06)
 
-O [workflow de ingestão](../../automacao/ifstart-ingestao.n8n.json) rodou no n8n 3.4.4 em 06/12/2026, com o serviço de IA em Python no mesmo `docker-compose`. [Registro das execuções 5 a 7](../../automacao/ingestao.execucao.json) · [Instruções](../../automacao/README.md)
+A versão anterior do workflow de ingestão rodou no n8n 3.4.4 em 06/12/2026, com o serviço de IA em Python no mesmo `docker-compose`. O [workflow atual](../../automacao/ifstart-ingestao.n8n.json) registra saúde por fonte e por consulta, separa o modo de teste e publica somente o pacote revisado. A evidência histórica abaixo corresponde a execuções manuais. [Registro das execuções 5 a 7](../../automacao/ingestao.execucao.json) · [Instruções](../../automacao/README.md)
 
 | Etapa | Evidência | Resultado |
 | --- | --- | --- |
@@ -88,6 +88,12 @@ O [workflow de ingestão](../../automacao/ifstart-ingestao.n8n.json) rodou no n8
 | Leitura da curadoria | Cópia de [`projetos-ensino.csv`](../../automacao/entrada-teste/projetos-ensino-teste.csv) com três cenários `teste-`. | Entraram os 2 projetos de teste aprovados. Os 2 projetos reais e o de teste `em_revisao` ficaram fora. |
 | Produção de recomendações | O fluxo envia a coleta a `analise/limpar.py` e `analise/recomendar.py` e grava o catálogo IF-03 e a saída v1 da mesma execução. | Limpeza sem descartes. Para cada perfil: 3 vagas recomendadas, 5 inelegíveis e 46 em revisão. Os trechos curtos da Jooble não geram lacunas nem capacitação, e as decisões `inelegivel` precisam de revisão humana. |
 | Duplicatas e encerramentos | Reexecução com a mesma configuração e encerramento do projeto de teste. | 0 inseridos, 156 atualizados e 0 IDs duplicados. O projeto de teste ficou `encerrado`, com o motivo, e saiu dos abertos. |
+
+### Publicação do catálogo revisado
+
+O [guia de publicação](../../automacao/README.md#revisar-e-publicar) cobre a migração do Supabase, a revisão editorial e a leitura no Vercel. O pacote armazena o ID da execução, a data, os registros aprovados e as interpretações compatíveis. A saída de teste não pode ser publicada. A confirmação de produção exige o ID de uma execução agendada e uma oportunidade dessa execução visível no domínio público.
+
+Na validação isolada do fechamento, o módulo [Introdução ao Git](https://learn.microsoft.com/pt-br/training/modules/intro-to-git/) foi coletado da API pública do Microsoft Learn, normalizado, revisado com a URL direta e exibido no navegador com um pacote de teste. A leitura do Supabase e a autenticação foram simuladas nesse ensaio. Também foram testados a rejeição de um pacote sem interpretações e o reconhecimento de Microsoft Office como pacote Office. Os arquivos de referência da limpeza, EDA e IA foram reproduzidos; o roteiro continua com 12 verificações e zero divergências.
 
 ### Repasses para avaliação e integração
 

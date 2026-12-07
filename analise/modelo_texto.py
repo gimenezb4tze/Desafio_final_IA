@@ -22,6 +22,25 @@ ALTERNATIVA_TECNICA = re.compile(
 NEGACAO_TECNICO = re.compile(
     r"\bnao (?:aceita\w*|admite\w*) (?:(?:ensino|curso|nivel) )?tecnic[oa]\b"
 )
+MATRICULA_TECNICA = re.compile(r"\b(?:cursando|matriculad[oa] em|estudante de|aceitamos)\b.{0,35}\btecnic[oa]\b")
+EXIGENCIA_FORMACAO = re.compile(r"\b(?:requisitos?|obrigatori[oa]s?|exig\w+|necessari[oa]s?)\b")
+NIVEL_SUPERIOR = re.compile(r"\b(?:ensino superior|graduacao|curso superior)\b")
+
+
+def escolaridade_jooble(texto):
+    """Exige escolaridade explícita e encaminha trechos inconclusivos à revisão."""
+    if NEGACAO_TECNICO.search(texto):
+        return "ambigua"
+    aceita_tecnico = ALTERNATIVA_TECNICA.search(texto) or MATRICULA_TECNICA.search(texto) or (
+        EXIGENCIA_FORMACAO.search(texto) and NIVEL_TECNICO.search(texto)
+    )
+    if aceita_tecnico and AREAS_TDS.search(texto):
+        if not NIVEL_SUPERIOR.search(texto) or ALTERNATIVA_TECNICA.search(texto):
+            return "tecnico_aceito"
+    if EXIGENCIA_FORMACAO.search(texto) and NIVEL_SUPERIOR.search(texto) and not aceita_tecnico:
+        if not re.search(r"\b(?:desejavel|diferencial|preferencial|nao|dispensavel)\b", texto):
+            return "graduacao_obrigatoria"
+    return "sem_escolaridade"
 
 
 def sem_acentos(texto):
@@ -104,7 +123,7 @@ class Interpretador:
                 return nome
         return termo
 
-    def interpretar(self, trechos):
+    def interpretar(self, trechos, *, fonte=None):
         leituras = {}
         evidencias = defaultdict(list)
         grupos = {"obrigatorias": {}, "diferenciais": {}}
@@ -124,6 +143,8 @@ class Interpretador:
                 not (alternativa or NIVEL_TECNICO.search(texto)) or not AREAS_TDS.search(texto)
             ):
                 rotulo = "ambigua"
+            if fonte == "Jooble":
+                rotulo = escolaridade_jooble(texto)
             if rotulo in ESCOLARIDADES:
                 evidencias[rotulo].append(id_trecho)
 

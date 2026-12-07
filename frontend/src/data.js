@@ -1,5 +1,5 @@
 
-import catalogoLimpo from '../../dados/catalogo-if03.json'
+import { catalogoPublico } from './lib/catalogoPublico'
 import { diaBrasilia } from './atividade'
 
 const diaISO = (dia) => new Date(dia * 86400000).toISOString().slice(0, 10)
@@ -18,7 +18,7 @@ export function situacaoDaOferta(item, hoje = diaBrasilia()) {
   return item.status
 }
 
-const catalogo = catalogoLimpo.registros.map((r) => ({
+const catalogo = catalogoPublico.registros.map((r) => ({
   id: r.id, titulo: r.titulo, org: r.instituicao,
   kind: { vaga: 'Vaga', projeto_ensino: 'Projeto', curso: 'Curso' }[r.tipo],
   local: r.cidade, modalidade: r.modalidade,
@@ -34,8 +34,10 @@ const catalogo = catalogoLimpo.registros.map((r) => ({
   evidenciaStatus: r.descricao && r.evidencia_status,
   referencia: r.localizador_fonte,
   publico: r.publico,
-  requisitos: [r.publico, ...Object.keys(r.revisao_humana?.obrigatorias ?? {})].filter(Boolean),
-  horas: r.carga_horaria && r.carga_horaria + ' h',
+  requisitos: [r.publico, ...Object.keys(r.revisao_humana?.obrigatorias ??
+    catalogoPublico.interpretacoes[r.id]?.obrigatorias ?? {})].filter(Boolean),
+  horas: r.carga_horaria ? r.carga_horaria + ' h'
+    : (r.duracao_min > 0 ? r.duracao_min + ' min' : undefined),
   tema: r.tema ?? temasProjetos[r.id] ?? (r.ementa_por_habilidade?.redes ? 'Redes' : undefined),
   ementa: r.gratuito && (r.tipo !== 'projeto_ensino' || r.status_aprovacao === 'aprovado')
     ? r.ementa_por_habilidade : undefined,

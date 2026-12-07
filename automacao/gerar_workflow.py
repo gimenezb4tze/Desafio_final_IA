@@ -48,7 +48,7 @@ NOS = [
     }, **CONTINUAR),
     no_codigo("Normalizar cursos", [700, 20], "normalizar_cursos.js"),
     no("Curadoria de projetos (CSV)", "n8n-nodes-base.httpRequest", 4.2, [480, 240], {
-        "url": "={{ $env.PLANILHA_PROJETOS_CSV_URL || 'http://127.0.0.1:9/sem-planilha' }}",
+        "url": "={{ ($env.IFSTART_MODO_TESTE !== 'true' && $env.PLANILHA_PROJETOS_CSV_URL) || 'http://127.0.0.1:9/sem-planilha' }}",
         "options": {"response": {"response": {"responseFormat": "text"}}},
     }, **CONTINUAR),
     no_codigo("Normalizar projetos", [700, 240], "normalizar_projetos.js"),
@@ -62,6 +62,14 @@ NOS = [
         "options": {"timeout": 300000},
     }),
     no_codigo("Gravar catálogo e recomendações", [1600, 20], "gravar_resultado.js"),
+    no("Publicar catálogo revisado", "n8n-nodes-base.httpRequest", 4.2, [1820, 20], {
+        "method": "POST",
+        "url": "={{ $env.IFSTART_IA_URL || 'http://ia:8000' }}/publicar",
+        "sendBody": True, "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ catalogo: $json.catalogo, coleta: $json.coleta }) }}",
+        "options": {"timeout": 300000},
+    }),
+    no_codigo("Registrar publicação", [2040, 20], "registrar_publicacao.js"),
     no("Sobre este workflow", "n8n-nodes-base.stickyNote", 1, [240, -440], {
         "content": "## ImPulsa · IF-06\nColeta vagas (Jooble), cursos (Microsoft Learn) e projetos aprovados "
                    "da curadoria, consolida sem duplicar, marca encerrados e envia ao serviço `ia`, que roda "
@@ -83,6 +91,8 @@ LIGACOES = [
     ("Juntar fontes", "Consolidar coleta", 0),
     ("Consolidar coleta", "IA: limpeza IF-03 e recomendação IF-05", 0),
     ("IA: limpeza IF-03 e recomendação IF-05", "Gravar catálogo e recomendações", 0),
+    ("Gravar catálogo e recomendações", "Publicar catálogo revisado", 0),
+    ("Publicar catálogo revisado", "Registrar publicação", 0),
 ]
 
 

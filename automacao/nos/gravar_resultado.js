@@ -1,6 +1,5 @@
 // Grava o catálogo limpo e a saída v1 da IA da mesma execução e registra a execução.
-// Arquivos em automacao/saida/: catalogo-n8n.json, limpeza-n8n.json,
-// recomendacoes-n8n.json e execucoes.jsonl (uma linha por execução).
+// O artefato de execução reúne catálogo, limpeza, EDA e IA antes da publicação.
 const fs = require('fs');
 const SAIDA = $env.IFSTART_SAIDA || '/saida';
 const ia = $input.first().json;
@@ -9,11 +8,6 @@ const { resumo_coleta } = $('Consolidar coleta').first().json;
 if (!ia.catalogo || !ia.recomendacoes) {
   throw new Error(`O serviço de IA não devolveu catálogo e recomendações: ${JSON.stringify(ia).slice(0, 300)}`);
 }
-const gravar = (nome, obj) => fs.writeFileSync(`${SAIDA}/${nome}`, JSON.stringify(obj, null, 2) + '\n');
-gravar('catalogo-n8n.json', ia.catalogo);
-gravar('limpeza-n8n.json', ia.limpeza);
-gravar('recomendacoes-n8n.json', ia.recomendacoes);
-
 const registros = ia.catalogo.registros;
 const porPerfil = {};
 for (const r of ia.recomendacoes.resultados) {
@@ -46,5 +40,10 @@ const registro = {
   },
   ia: { modelo: ia.recomendacoes.modelo, avaliado_em: ia.recomendacoes.avaliado_em, por_perfil: porPerfil },
 };
-fs.appendFileSync(`${SAIDA}/execucoes.jsonl`, JSON.stringify(registro) + '\n');
-return [{ json: registro }];
+const modo = resumo_coleta.teste ? 'teste' : 'n8n';
+const destino = SAIDA + '/execucao-' + modo + '.json';
+const temporario = destino + '.' + $execution.id + '.tmp';
+fs.writeFileSync(temporario, JSON.stringify({ registro, ...ia }, null, 2) + '\n');
+fs.renameSync(temporario, destino);
+fs.appendFileSync(SAIDA + '/execucoes-' + modo + '.jsonl', JSON.stringify(registro) + '\n');
+return [{ json: { registro, catalogo: ia.catalogo, coleta: resumo_coleta } }];

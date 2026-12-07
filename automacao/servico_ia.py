@@ -10,6 +10,7 @@ No docker-compose, o serviço `ia` sobe com este arquivo.
 """
 import argparse
 import json
+import os
 import sys
 from datetime import date
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -19,10 +20,13 @@ RAIZ = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RAIZ / "analise"))
 
 from catalogo import ler_json  # noqa: E402
+from explorar import explorar  # noqa: E402
 from limpar import limpar  # noqa: E402
 from recomendar import gerar  # noqa: E402
+from publicacao import enviar_snapshot, montar_publicacao  # noqa: E402
 
 PERFIS = RAIZ / "dados/perfis-tds.json"
+APROVACOES = "/saida/aprovacoes.json"
 
 
 def processar(coleta):
@@ -31,7 +35,31 @@ def processar(coleta):
     catalogo, relatorio = limpar(coleta)
     dia = date.fromisoformat(catalogo["consulta_em"])
     recomendacoes = gerar(catalogo["registros"], ler_json(PERFIS), dia)
-    return {"catalogo": catalogo, "limpeza": relatorio, "recomendacoes": recomendacoes}
+    revisoes = {r["id"]: r["revisao_humana"] for r in coleta["registros"] if r.get("revisao_humana")}
+    eda = {
+        "consulta_em": dia.isoformat(),
+        "amostra_bruta": explorar(coleta["registros"], revisoes),
+        "catalogo_if03": explorar(catalogo["registros"], revisoes),
+    }
+    return {"catalogo": catalogo, "limpeza": relatorio, "eda": eda, "recomendacoes": recomendacoes}
+
+
+def publicar(payload):
+    coleta = payload["coleta"]
+    if coleta.get("teste") is not False:
+        return {"status": "preservado", "motivo": "Execução de teste."}
+    if os.getenv("IFSTART_PUBLICAR") != "true":
+        return {"status": "preservado", "motivo": "Publicação desativada no ambiente."}
+    try:
+        caminho = Path(os.getenv("IFSTART_APROVACOES") or APROVACOES)
+        pacote = montar_publicacao(payload["catalogo"], coleta, ler_json(caminho))
+        if enviar_snapshot(pacote):
+            return {"status": "publicado", "execucao": pacote["execucao"],
+                    "registros": len(pacote["registros"]), "duplicatas": pacote["duplicatas"]}
+        return {"status": "preservado", "motivo": "Já existe um catálogo com a mesma data ou mais recente."}
+    except (ValueError, KeyError, OSError, TypeError) as erro:
+        motivo = str(erro) if isinstance(erro, ValueError) else "Configuração ou arquivo de aprovação indisponível."
+        return {"status": "preservado", "motivo": motivo}
 
 
 class Manipulador(BaseHTTPRequestHandler):
@@ -50,13 +78,17 @@ class Manipulador(BaseHTTPRequestHandler):
             self.responder(404, {"erro": "Use POST /processar ou GET /saude."})
 
     def do_POST(self):
-        if self.path != "/processar":
-            self.responder(404, {"erro": "Use POST /processar."})
+        operacao = {"/processar": processar, "/publicar": publicar}.get(self.path)
+        if operacao is None:
+            self.responder(404, {"erro": "Use POST /processar ou POST /publicar."})
             return
         try:
             tamanho = int(self.headers.get("Content-Length", 0))
-            coleta = json.loads(self.rfile.read(tamanho).decode("utf-8"))
-            self.responder(200, processar(coleta))
+            if not 0 < tamanho <= 16 * 1024 * 1024:
+                self.responder(413, {"erro": "Tamanho da entrada fora do limite."})
+                return
+            corpo = json.loads(self.rfile.read(tamanho).decode("utf-8"))
+            self.responder(200, operacao(corpo))
         except (ValueError, KeyError, TypeError) as erro:
             self.responder(400, {"erro": f"{type(erro).__name__}: {erro}"})
 

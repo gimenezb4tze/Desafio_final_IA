@@ -15,7 +15,7 @@ VERSAO = "if03-v1"
 DATAS = ("prazo", "consultado_em", "conclusao_ate")
 TEXTOS = (
     "titulo", "instituicao", "publico", "evidencia_status", "descricao",
-    "localizador_fonte", "fonte_gratuidade",
+    "localizador_fonte", "fonte_gratuidade", "motivo_encerramento",
 )
 ISO = re.compile(r"\d{4}-\d{2}-\d{2}")
 

@@ -26,9 +26,15 @@ const emTrechos = texto => {
 };
 
 const saida = [];
+const buscas = $('Buscas Jooble').all();
+const porConsulta = new Map();
+const respostas = $input.all();
 let recebidas = 0, foraDeTi = 0, buscasComErro = 0;
-for (const item of $input.all()) {
+for (const [indice, item] of respostas.entries()) {
+  const vinculo = Array.isArray(item.pairedItem) ? item.pairedItem[0] : item.pairedItem;
+  const buscaId = vinculo?.item ?? indice;
   const jobs = item.json.jobs;
+  porConsulta.set(buscaId, { ok: Array.isArray(jobs), recebidas: Array.isArray(jobs) ? jobs.length : 0 });
   if (!Array.isArray(jobs)) { buscasComErro++; continue; }
   for (const job of jobs) {
     recebidas++;
@@ -37,7 +43,8 @@ for (const item of $input.all()) {
     const trecho = limparHtml(job.snippet);
     const tudo = `${titulo} ${semAcento(trecho)}`;
     // O ID exato vem do link (/desc/<id>): no campo numérico ele já chega arredondado.
-    const idJooble = ((job.link || '').match(/\/desc\/(-?\d+)/) || [])[1] || String(job.id);
+    const idJooble = (job.link || '').match(/^https:\/\/(?:[a-z]+\.)?jooble\.org\/desc\/(-?\d+)(?:[/?#]|$)/i)?.[1];
+    if (!idJooble || !job.company?.trim()) continue;
     saida.push({ json: {
       id: `vaga-jooble-${idJooble.replace(/^-/, 'n')}`,
       tipo: 'vaga',
@@ -45,7 +52,7 @@ for (const item of $input.all()) {
       instituicao: (job.company || '').trim() || null,
       fonte: 'Jooble',
       localizador_fonte: `Jooble ${idJooble} · anúncio de ${job.source || 'recrutador não informado'}`,
-      url_oficial: job.link,
+      url_oficial: 'https://br.jooble.org/desc/' + idJooble,
       consultado_em: hoje,
       prazo: null,
       status: 'aberto',
@@ -61,5 +68,11 @@ for (const item of $input.all()) {
   }
 }
 const resumo = `Jooble: ${recebidas} recebidas, ${foraDeTi} fora de TI, ${buscasComErro} buscas com erro`;
-return saida.length ? saida.map((s, i) => (i ? s : { json: { ...s.json, _resumo: resumo } }))
-  : [{ json: { _aviso: resumo } }];
+const consultas = buscas.map(({ json }, indice) => ({
+  termos: json.keywords, local: json.location, pagina: json.page,
+  ...(porConsulta.get(indice) ?? { ok: false, recebidas: 0 }),
+}));
+return [{ json: {
+  _fonte: { id: 'jooble', ok: consultas.length > 0 && consultas.every(c => c.ok), completa: false, consultas },
+  _resumo: resumo,
+} }, ...saida];

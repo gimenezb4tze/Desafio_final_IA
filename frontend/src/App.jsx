@@ -390,7 +390,8 @@ function Detalhe({ item, salvo, onSalvar, onVoltar, onAtividade, pagina, perfil 
   const ehPrograma = item.kind === 'Programa' || item.kind === 'Projeto'
   const LinkFonte = ehPrograma ? LinkPrograma : 'a'
   const inscricao = item.url && status === 'Aberto' && item.escolaridade !== 'graduacao_obrigatoria'
-  const textoFonte = item.referencia ? 'Consultar registro no AVA' : 'Consultar fonte oficial'
+  const registroAva = item.referencia && /^https:\/\/ava\.ifsul\.edu\.br\//i.test(item.url ?? '')
+  const textoFonte = registroAva ? 'Consultar registro no AVA' : 'Consultar fonte oficial'
   const mensagem = {
     Encerrado: 'Inscrições encerradas.',
     Histórico: 'Registro histórico. Oferta atual sem confirmação.',
@@ -445,7 +446,7 @@ function Detalhe({ item, salvo, onSalvar, onVoltar, onAtividade, pagina, perfil 
         {!ehVaga && <>
           <h2><Icon name="resumo" />Sobre o {tipo}</h2>
           {item.resumo && <p>{item.resumo}</p>}
-          {item.referencia && <p>
+          {registroAva && <p>
             Se o AVA estiver indisponível, consulte os{' '}
             <LinkPrograma href={PORTAL_EDITAIS_CAMPUS} target="_blank" rel="noreferrer">editais do câmpus Sapucaia do Sul</LinkPrograma>.
           </p>}

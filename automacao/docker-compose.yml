@@ -5,8 +5,7 @@ services:
     image: n8nio/n8n:3.4.4
     container_name: impulsa-n8n
     ports:
-      - "5678:5678"
-    env_file: .env
+      - "127.0.0.1:5678:5678"
     environment:
       GENERIC_TIMEZONE: America/Sao_Paulo
       TZ: America/Sao_Paulo
@@ -17,6 +16,10 @@ services:
       IFSTART_REPO: /repo
       IFSTART_SAIDA: /saida
       IFSTART_IA_URL: http://ia:8000
+      JOOBLE_API_KEY: ${JOOBLE_API_KEY:-}
+      PLANILHA_PROJETOS_CSV_URL: ${PLANILHA_PROJETOS_CSV_URL:-}
+      IFSTART_MODO_TESTE: "${IFSTART_MODO_TESTE:-false}"
+      N8N_CONCURRENCY_PRODUCTION_LIMIT: 1
     volumes:
       - n8n_dados:/home/node/.n8n
       - ..:/repo:ro
@@ -29,8 +32,13 @@ services:
     container_name: impulsa-ia
     working_dir: /repo
     command: ["python", "-B", "automacao/servico_ia.py", "--porta", "8000"]
+    environment:
+      IFSTART_PUBLICAR: "${IFSTART_PUBLICAR:-false}"
+      IFSTART_SUPABASE_URL: ${IFSTART_SUPABASE_URL:-}
+      IFSTART_SUPABASE_SERVICE_KEY: ${IFSTART_SUPABASE_SERVICE_KEY:-}
     volumes:
       - ..:/repo:ro
+      - ./saida:/saida:ro
 
 volumes:
   n8n_dados:
