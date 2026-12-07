@@ -5,6 +5,7 @@ import './App.css'
 import Horas from './Horas'
 import Perfil from './Perfil'
 import PreviaSalvo, { TELA_ESTREITA } from './PreviaSalvo'
+import MarcaOrganizacao from './MarcaOrganizacao'
 import { habilidadesObrigatorias, interpretarVaga, lerHabilidades, normalizar, trechosAtendidos } from './habilidades'
 import ListaPaginada, { ITENS_POR_PAGINA } from './PaginacaoCatalogo'
 import { contarSequencia, lerRegistro, registrarAbertura } from './atividade'
@@ -68,39 +69,50 @@ function LinkPrograma({ children, onClick, className = "programa-link", ...props
   </Link>
 }
 
-function Linha({ item, meta, onVer, emSalvos = false, favoritar = false }) {
+function Linha({ item, onVer, emSalvos = false }) {
   const { saved, alternar } = useContext(Favoritos)
   const salvo = saved.has(item.id)
   const status = situacaoDaOferta(item)
+  const demonstracao = !status
+  const modalidade = item.modalidadeRotulo ?? item.modalidade
+  const meta = ({
+    Vaga: [['Nível', item.nivel], ['Modalidade', modalidade], ['Local', item.local]],
+    Curso: [['Tema', item.tema], ['Carga horária', item.horas], ['Modalidade', modalidade]],
+    Programa: [['Tema', item.tema], ['Prazo', formatarPrazo(item.prazo)]],
+    Projeto: [['Tema', item.tema], ['Prazo', formatarPrazo(item.prazo)]],
+  })[item.kind].filter(([, valor]) => valor)
+  const publico = (item.kind === 'Programa' || item.kind === 'Projeto') && item.publico
   return (
-    <li className="oferta-linha">
+    <li className="oferta-linha" data-situacao={status ?? 'Exemplo'}>
+      <MarcaOrganizacao nome={item.org} demonstracao={demonstracao} />
       <div className="oferta-identidade">
         {emSalvos && <span className="oferta-tipo">{item.kind}</span>}
         <h2>{item.titulo}</h2>
         <p>{item.org}</p>
       </div>
       <div className="oferta-contexto">
-        <span className="oferta-situacao" data-aberta={status === 'Aberto'}>
+        <span className="oferta-situacao" data-situacao={status ?? 'Exemplo'}>
           {status ?? 'Exemplo de demonstração'}
         </span>
         {meta.length > 0 && <dl className="oferta-meta">
           {meta.map(([rotulo, valor]) => <div key={rotulo}><dt>{rotulo}</dt><dd>{valor}</dd></div>)}
         </dl>}
       </div>
+      {publico && <p className="oferta-publico"><strong>Público</strong> {publico}</p>}
       <div className="oferta-acoes">
         <button className="oferta-abrir" data-item={item.id} aria-label={'Abrir ' + item.titulo + ' · ' + item.org}
           onClick={(evento) => onVer(item, evento.currentTarget)}>
           <span className={emSalvos ? 'salvos-acao-detalhes' : undefined}>Abrir detalhes</span>
           {emSalvos && <span className="salvos-acao-previa">Abrir prévia</span>}
         </button>
-        {emSalvos && <button className="oferta-favorito" onClick={(evento) => {
+        {emSalvos ? <button className="oferta-favorito" onClick={(evento) => {
           const linha = evento.currentTarget.closest('li')
           const vizinha = linha.nextElementSibling ?? linha.previousElementSibling
           if (alternar(item.id)) (vizinha?.querySelector('[data-item]') ?? linha.closest('main')).focus()
-        }} aria-label={'Remover ' + item.titulo + ' dos salvos'}>Remover</button>}
-        {favoritar && <button className="oferta-favorito" aria-pressed={salvo}
+        }} aria-label={'Remover ' + item.titulo + ' dos salvos'}>Remover</button>
+        : <button className="oferta-favorito" aria-pressed={salvo}
           aria-label={'Salvar ' + item.titulo} onClick={() => alternar(item.id)}>
-          <Icon name="salvos" /> {salvo ? 'Salva' : 'Salvar'}
+          <Icon name="salvos" /> {salvo ? (item.kind === 'Vaga' ? 'Salva' : 'Salvo') : 'Salvar'}
         </button>}
       </div>
     </li>
@@ -126,6 +138,10 @@ const opcoesFiltro = (nomes) => [{ id: '', nome: 'Todos' }, ...nomes.map((nome) 
 const temasProgramas = [...new Set(programas.map(({ tema }) => tema).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt-BR'))
 const temasCursos = [...new Set(cursos.map(({ tema }) => tema).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt-BR'))
 const formatarPrazo = (prazo) => /^\d{4}-\d{2}-\d{2}$/.test(prazo ?? '') ? prazo.split('-').reverse().join('/') : prazo
+
+function ContagemCatalogo({ total }) {
+  return <p className="catalogo-contagem" role="status">{total} {total === 1 ? 'resultado' : 'resultados'}</p>
+}
 
 function Vazio({ texto }) {
   return <p className="vazio">{texto}</p>
@@ -212,6 +228,7 @@ function Vagas({ q, onVer, nivel, setNivel, mod, setMod, folha, onMudarPagina, o
   return (
     <>
       <h1 id="vagas" className="catalogo-titulo"><Icon name="vagas" />Vagas</h1>
+      <ContagemCatalogo total={lista.length} />
       <div className="catalogo-filtros">
         <FlyingDropdown rotulo="Nível" valor={nivel} onChange={setNivel} controleRef={nivelRef} opcoes={opcoesFiltro(['Aprendiz', 'Estágio', 'Júnior'])} />
         <FlyingDropdown rotulo="Modalidade" valor={mod} onChange={setMod} controleRef={modalidadeRef} opcoes={opcoesFiltro(['Presencial', 'Híbrido', 'Remoto'])} />
@@ -221,11 +238,7 @@ function Vagas({ q, onVer, nivel, setNivel, mod, setMod, folha, onMudarPagina, o
         <SemResultados q={q} filtros={filtros} total={vagas.length} nome="vagas" onLimparBusca={onLimparBusca} />
       ) : (
         <ListaPaginada lista={lista} folha={folha} onMudar={onMudarPagina} titulo="vagas">
-          {(v) => (
-            <Linha key={v.id} item={v} favoritar meta={[
-              ['Nível', v.nivel], ['Modalidade', v.modalidadeRotulo ?? v.modalidade], ['Local', v.local],
-            ].filter(([, valor]) => valor)} onVer={onVer} />
-          )}
+          {(v) => <Linha key={v.id} item={v} onVer={onVer} />}
         </ListaPaginada>
       )}
     </>
@@ -239,6 +252,7 @@ function Programas({ q, onVer, tema, setTema, folha, onMudarPagina, onLimparBusc
   return (
     <>
       <h1 id="programas" className="catalogo-titulo"><Icon name="programas" />Programas</h1>
+      <ContagemCatalogo total={lista.length} />
       <div className="catalogo-filtros">
         <FlyingDropdown rotulo="Tema" valor={tema} onChange={setTema} controleRef={temaRef} opcoes={opcoesFiltro(temasProgramas)} />
       </div>
@@ -247,37 +261,28 @@ function Programas({ q, onVer, tema, setTema, folha, onMudarPagina, onLimparBusc
         <SemResultados q={q} filtros={filtros} total={programas.length} nome="programas" onLimparBusca={onLimparBusca} />
       ) : (
         <ListaPaginada lista={lista} folha={folha} onMudar={onMudarPagina} titulo="programas">
-          {(p) => (
-            <Linha
-              key={p.id}
-              item={p}
-              meta={[
-                ['Tema', p.tema], ['Público', p.publico], ['Prazo', formatarPrazo(p.prazo) ?? 'Sem prazo informado'],
-              ].filter(([, valor]) => valor)}
-              onVer={onVer}
-            />
-          )}
+          {(p) => <Linha key={p.id} item={p} onVer={onVer} />}
         </ListaPaginada>
       )}
     </>
   )
 }
 
-function Cursos({ q, onVer }) {
-  const [tema, setTema] = useState('')
+function Cursos({ q, onVer, tema, setTema, onLimparBusca }) {
+  const temaRef = useRef(null)
+  const filtros = [{ rotulo: 'tema', valor: tema, alterar: setTema, controle: temaRef }]
   const lista = cursos.filter((c) => bate(c, q) && (!tema || c.tema === tema))
   return (
     <>
       <h1 id="cursos" className="catalogo-titulo"><Icon name="cursos" />Cursos gratuitos</h1>
+      <ContagemCatalogo total={lista.length} />
       <div className="catalogo-filtros">
-        <FlyingDropdown rotulo="Tema" valor={tema} onChange={setTema} opcoes={opcoesFiltro(temasCursos)} />
+        <FlyingDropdown rotulo="Tema" valor={tema} onChange={setTema} controleRef={temaRef} opcoes={opcoesFiltro(temasCursos)} />
       </div>
-      {lista.length === 0 && <Vazio texto="Nenhum curso encontrado. Limpe a busca ou o filtro." />}
-      <ul className="oferta-lista">
-        {lista.map((c) => (
-          <Linha key={c.id} item={c} meta={c.horas ? [['Carga horária', c.horas]] : []} onVer={onVer} />
-        ))}
-      </ul>
+      <EtiquetasFiltros filtros={filtros} />
+      {lista.length === 0
+        ? <SemResultados q={q} filtros={filtros} total={cursos.length} nome="cursos" onLimparBusca={onLimparBusca} />
+        : <ul className="oferta-lista">{lista.map((c) => <Linha key={c.id} item={c} onVer={onVer} />)}</ul>}
     </>
   )
 }
@@ -329,7 +334,8 @@ function Salvos({ saved, q, onVer, folha, onMudarPagina, onLimparBusca }) {
 
   return (
     <>
-      <h1>Salvos</h1>
+      <h1 className="catalogo-titulo"><Icon name="salvos" />Salvos</h1>
+      <ContagemCatalogo total={lista.length} />
       {itens.length === 0 ? (
         <VazioCatalogo icone="salvos" titulo="Você ainda não salvou oportunidades"
           descricao="Salve vagas, programas ou cursos para encontrar tudo aqui depois.">
@@ -340,7 +346,7 @@ function Salvos({ saved, q, onVer, folha, onMudarPagina, onLimparBusca }) {
       ) : (
         <ListaPaginada lista={lista} folha={folha} onMudar={onMudarPagina} titulo="salvos">
           {(i) => (
-            <Linha key={i.id} item={i} emSalvos meta={i.fonte ? [['Consulta', formatarPrazo(i.data)]] : []} onVer={abrirItem} />
+            <Linha key={i.id} item={i} emSalvos onVer={abrirItem} />
           )}
         </ListaPaginada>
       )}
@@ -503,6 +509,7 @@ function Aplicacao({ usuarioId }) {
   const [nivel, setNivel] = useState('')
   const [mod, setMod] = useState('')
   const [tema, setTema] = useState('')
+  const [temaCurso, setTemaCurso] = useState('')
   const [perfil, setPerfil] = useState({ habilidades: '', interesses: '', modalidade: '' })
   const [estadoPerfil, setEstadoPerfil] = useState('carregando')
   const [tentativaPerfil, setTentativaPerfil] = useState(0)
@@ -637,7 +644,7 @@ function Aplicacao({ usuarioId }) {
       folha={folhas.vagas} onMudarPagina={(numero) => mudarFolha('vagas', numero)} />,
     programas: <Programas q={q} onVer={setAberto} tema={tema} setTema={mudarFiltro('programas', tema, setTema)} onLimparBusca={limparBusca}
       folha={folhas.programas} onMudarPagina={(numero) => mudarFolha('programas', numero)} />,
-    cursos: <Cursos q={q} onVer={setAberto} />,
+    cursos: <Cursos q={q} onVer={setAberto} tema={temaCurso} setTema={setTemaCurso} onLimparBusca={limparBusca} />,
     mundi: <Mundi />,
     salvos: <Salvos saved={saved} q={q} onVer={setAberto} onLimparBusca={limparBusca}
       folha={folhas.salvos} onMudarPagina={(numero) => mudarFolha('salvos', numero)} />,
