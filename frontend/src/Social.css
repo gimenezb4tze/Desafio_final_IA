@@ -1,0 +1,248 @@
+.social-topo .topo-usuario {
+  margin-inline-start: auto;
+}
+
+.social-pagina,
+.social-editor,
+.social-estado {
+  max-width: 980px;
+  color: #f8eef5;
+  overflow-wrap: anywhere;
+}
+
+.social-barra,
+.social-acoes,
+.social-opcoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 10px 14px;
+}
+
+.social-barra {
+  margin-block: 18px;
+}
+
+.social-barra .social-campo {
+  flex: 0 1 360px;
+}
+
+.social-campo {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  font-size: .875rem;
+  font-weight: 650;
+}
+
+.social-campo input {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid #7a7096;
+  border-radius: 9px;
+  background: #211d36;
+  color: #fff5ee;
+  font: inherit;
+}
+
+.social-campo input::placeholder {
+  color: #b8afca;
+}
+
+.social-pagina :focus-visible,
+.social-editor :focus-visible {
+  outline: 2px solid #ffd0a9;
+  outline-offset: 3px;
+}
+
+.social-contagem,
+.social-editor p,
+.social-locais {
+  color: #dfd3e8;
+  font-size: .875rem;
+}
+
+.social-grade,
+.social-habilidades,
+.social-links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.social-grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: 16px;
+  margin-block-start: 14px;
+}
+
+.social-cartao {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  min-width: 0;
+  height: 100%;
+  padding: clamp(14px, 3vw, 20px);
+  border: 1px solid #5c5377;
+  border-radius: 16px;
+  background: #29263e;
+}
+
+.social-identidade {
+  display: grid;
+  grid-template-columns: 66px minmax(0, 1fr);
+  align-items: start;
+  gap: 12px;
+}
+
+.social-personagem {
+  position: relative;
+  width: 66px;
+  height: 66px;
+  overflow: hidden;
+  border-radius: 16px;
+  background: radial-gradient(ellipse, #504365, #312743);
+}
+
+.social-personagem .personagem-palco {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 270px;
+  transform: translate(-50%, -53%) scale(.35);
+}
+
+.social-cartao :is(h2, h4),
+.social-editor :is(h2, h3),
+.social-estado h2 {
+  margin: 0;
+  color: #fff0e4;
+  font-size: 1.2rem;
+  font-weight: 750;
+  line-height: 1.25;
+}
+
+.social-locais {
+  display: grid;
+  gap: 3px;
+  margin: 6px 0 0;
+}
+
+.social-locais dt,
+.social-locais dd {
+  display: inline;
+  margin: 0;
+}
+
+.social-locais dt {
+  margin-inline-end: .35em;
+  color: #c7b9d8;
+}
+
+.social-habilidades,
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+}
+
+.social-habilidades li {
+  max-width: 100%;
+  padding: 2px 9px;
+  border: 1px solid #6c6288;
+  border-radius: 999px;
+  background: #38314e;
+  color: #f4e5ff;
+  font-size: .8rem;
+  font-weight: 650;
+}
+
+.social-pagina a,
+.social-links a {
+  color: #ffe0c4;
+}
+
+.social-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding-inline: 4px;
+  font-size: .875rem;
+  text-decoration: underline;
+}
+
+.social-editor {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, .9fr);
+  align-items: start;
+  gap: 18px 24px;
+  margin-block: 22px;
+  padding: clamp(14px, 3vw, 24px);
+  border: 1px solid #5c5377;
+  border-radius: 20px;
+  background: #242136;
+}
+
+.social-previa h3 {
+  margin-block-end: 10px;
+}
+
+.social-campos,
+.social-competencias {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.social-competencias legend {
+  padding: 0;
+  font-weight: 700;
+}
+
+.social-escolha {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  font-size: .875rem;
+}
+
+.social-escolha input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: #ffb680;
+}
+
+.social-acoes {
+  margin-block-start: 16px;
+}
+
+.social-editor .social-salvar {
+  background: #ffd0a9;
+  color: #241b32;
+}
+
+.social-editor :is(.social-erro, .social-campo [role="alert"]) {
+  color: #ffc1bc;
+  margin: 0;
+}
+
+.social-editor .social-aviso {
+  color: #bcebd5;
+  margin-bottom: 0;
+}
+
+@media (max-width: 850px) {
+  .social-editor {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
