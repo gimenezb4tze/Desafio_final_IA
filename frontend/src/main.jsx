@@ -3,8 +3,10 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import { carregarCatalogoPublico } from './lib/catalogoPublico'
 import { supabase } from './lib/supabase'
+import { avisoDoLink } from './retornoAuth'
 
 const root = createRoot(document.getElementById('root'))
+const avisoConfirmacao = avisoDoLink(window.location.href)
 
 async function iniciar() {
   if (!supabase) {
@@ -26,7 +28,7 @@ async function iniciar() {
   root.render(<main className="login-pagina"><p role="status">Carregando ImPulsa…</p></main>)
   await carregarCatalogoPublico()
   const { default: App } = await import('./App.jsx')
-  root.render(<StrictMode><App /></StrictMode>)
+  root.render(<StrictMode><App avisoConfirmacao={avisoConfirmacao} /></StrictMode>)
 }
 
 void iniciar()

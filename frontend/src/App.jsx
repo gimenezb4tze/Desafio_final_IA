@@ -723,7 +723,7 @@ function Aplicacao({ usuarioId }) {
   )
 }
 
-export default function App() {
+export default function App({ avisoConfirmacao }) {
   const [usuario, setUsuario] = useState(undefined)
   const [erroSessao, setErroSessao] = useState('')
 
@@ -745,6 +745,6 @@ export default function App() {
   }, [])
 
   if (usuario === undefined) return <main className="login-pagina"><p role="status">Verificando sessão…</p></main>
-  if (!usuario) return <Login avisoSessao={erroSessao} />
+  if (!usuario) return <Login avisoSessao={erroSessao} avisoConfirmacao={avisoConfirmacao} />
   return <Aplicacao key={usuario.id} usuarioId={usuario.id} />
 }
