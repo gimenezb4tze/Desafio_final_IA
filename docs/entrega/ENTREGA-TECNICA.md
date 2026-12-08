@@ -95,6 +95,19 @@ O [guia de publicação](../../automacao/README.md#revisar-e-publicar) cobre a m
 
 Na validação isolada do fechamento, o módulo [Introdução ao Git](https://learn.microsoft.com/pt-br/training/modules/intro-to-git/) foi coletado da API pública do Microsoft Learn, normalizado, revisado com a URL direta e exibido no navegador com um pacote de teste. A leitura do Supabase e a autenticação foram simuladas nesse ensaio. Também foram testados a rejeição de um pacote sem interpretações e o reconhecimento de Microsoft Office como pacote Office. Os arquivos de referência da limpeza, EDA e IA foram reproduzidos; o roteiro continua com 12 verificações e zero divergências.
 
+### Verificação de fechamento em 07/12/2026
+
+| Verificação | Ambiente e resultado |
+| --- | --- |
+| Código e dados | Instalação limpa, lint e build passaram. Foram 6 testes de frontend, 8 de limpeza, 7 de publicação e 5 dos nós da automação. As cinco saídas versionadas de catálogo, limpeza, EDA e IA e o workflow do n8n foram reproduzidos sem diferenças. A validação da IA executou 12 verificações sem divergências. |
+| Cadastro e confirmação | Chrome com Playwright CLI, Supabase local e Mailpit. A primeira conta recebeu a confirmação, solicitou um novo link e recebeu uma segunda mensagem. O link anterior apresentou o aviso de expiração e o novo abriu a sessão. Também foi verificado o retorno neutro para e-mail inexistente e o foco ao entrar no formulário de reenvio. |
+| Fluxo acadêmico | O perfil com manutenção de computadores e pacote Office encontrou a recomendação da Proceconta e o curso do IFRS para a lacuna de redes. Foram conferidos busca, abertura da fonte oficial, favoritos após recarregar e as cargas das matrizes 669 e 254. O percurso foi testado a 390 px e incluiu navegação por teclado. |
+| Aba Social | Duas contas de teste confirmadas. Foram conferidos adesão, busca, edição e retirada. A consulta anônima retornou HTTP 401 (`42501`). A conta B recebeu zero linhas ao tentar ler ou editar a linha privada da conta A, e a consulta do diretório retornou apenas os campos compartilhados. |
+| Vercel e Supabase da equipe | O site publicado respondeu HTTP 200, serviu a aba Social e usou o `impulsa-dev`. O Supabase exigiu autenticação na consulta ao Social. A correção de confirmação fica disponível na Vercel após a integração e o deploy. |
+
+- **Entrega de e-mail em produção.** O SMTP próprio está desativado no `impulsa-dev`. O teste com Mailpit comprova o fluxo local. Para confirmar e-mails fora da equipe, o responsável pelo Supabase precisa configurar um provedor SMTP e verificar a entrega a uma caixa autorizada para o teste. [Configuração de SMTP do Supabase](https://supabase.com/docs/guides/auth/auth-smtp)
+- **Catálogo em produção.** A API do projeto usado na Vercel retornou HTTP 404 (`PGRST205`) para `catalogo_impulsa`. A Vercel usa o catálogo incluído no build. A confirmação da publicação dinâmica depende da revisão de uma coleta, das configurações de publicação do n8n e do Supabase e de um deploy com a leitura dinâmica habilitada. [Passos para Mohamad e Nick](../../automacao/README.md#revisar-e-publicar)
+
 ### Repasses para avaliação e integração
 
 | Quem entrega | Evidência | Critério que permite validar |
