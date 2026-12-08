@@ -1,6 +1,6 @@
 # Automação no n8n
 
-O [workflow de resumo](resumo-amostra.n8n.json) e sua [execução registrada](resumo-amostra.execucao.json) demonstram a leitura e o agrupamento dos oito registros da amostra. O [workflow de ingestão](ifstart-ingestao.n8n.json) é o fluxo da IF-06. Os [registros de execução 5 a 7](ingestao.execucao.json) correspondem à versão anterior do workflow, com fontes reais de vagas e cursos e uma curadoria de teste.
+O [workflow de resumo](resumo-amostra.n8n.json) e sua [execução registrada](resumo-amostra.execucao.json) demonstram a leitura e o agrupamento dos oito registros da amostra. O [workflow de ingestão](ifstart-ingestao.n8n.json) é o fluxo da IF-06. Os [registros de execução 5 a 7](ingestao.execucao.json) correspondem à versão anterior do workflow, com fontes reais de vagas e cursos e uma curadoria de teste. A [execução nº 10](agendamento.execucao.json), em 07/12/2026 às 22h19 de Brasília, foi iniciada pelo Schedule Trigger de uma cópia de teste do workflow, com publicação desligada. Terminou com sucesso, com as três fontes respondendo e 141 registros coletados e processados.
 
 ## Como rodar
 
