@@ -1,0 +1,164 @@
+{
+  "descricao": "Execução da ingestão IF-06 iniciada pelo Schedule Trigger do n8n (cópia de teste do workflow, publicação desligada).",
+  "n8n": "3.4.4",
+  "workflow": {
+    "id": "ifstartAgendTeste01",
+    "nome": "TESTE AGENDADO · cópia da Ingestão IF-06 (publicação desligada)",
+    "origem": "automacao/ifstart-ingestao.n8n.json da main (commit 12b608f)",
+    "gatilho": "Schedule Trigger, cron '19 22 7 12 *', fuso America/Sao_Paulo",
+    "diferencas_da_original": [
+      "gatilho de disparo único em 07/12/2026 22:19",
+      "saída em automacao/saida/agendamento-teste/",
+      "curadoria lida do CSV versionado dados/projetos-ensino.csv (commit 12b608f), pois a URL da planilha do Google não está configurada"
+    ]
+  },
+  "execucao_no_historico_n8n": {
+    "id": 10,
+    "workflowId": "ifstartAgendTeste01",
+    "mode": "trigger",
+    "status": "success",
+    "finished": 1,
+    "startedAt_utc": "2026-12-08 01:19:00.091",
+    "stoppedAt_utc": "2026-12-08 01:19:08.039"
+  },
+  "horario_brasilia": "07/12/2026 22:19:00 a 22:19:08",
+  "verificacao_do_gatilho": "execution_entity.mode = 'trigger' e o registro da execução parte do nó 'Agendamento de teste (22:19)'. As execuções 1 a 9 têm mode = 'cli'.",
+  "resultado": {
+    "execucao_n8n": "10",
+    "em": "2026-12-08T01:19:07.912Z",
+    "consulta_em": "2026-12-07",
+    "coleta": {
+      "recebidos": 148,
+      "repetidos_na_entrada": 7,
+      "inseridos": 141,
+      "atualizados": 0,
+      "total_antes": 0,
+      "total_depois": 141,
+      "ids_duplicados": 0,
+      "encerrados_nesta_execucao": [],
+      "por_tipo_e_status": {
+        "curso:aberto": 100,
+        "vaga:aberto": 41
+      },
+      "fontes": [
+        "Jooble: 100 recebidas, 34 fora de TI, 0 buscas com erro",
+        "Microsoft Learn: 100 itens selecionados",
+        "Projetos (planilha publicada): 2 linhas, 0 aprovadas"
+      ],
+      "saude": [
+        {
+          "id": "jooble",
+          "ok": true,
+          "completa": false,
+          "consultas": [
+            {
+              "termos": "estágio informática",
+              "local": "Sapucaia do Sul, RS",
+              "pagina": "1",
+              "ok": true,
+              "recebidas": 20
+            },
+            {
+              "termos": "suporte técnico",
+              "local": "Sapucaia do Sul, RS",
+              "pagina": "1",
+              "ok": true,
+              "recebidas": 20
+            },
+            {
+              "termos": "técnico em informática",
+              "local": "Porto Alegre, RS",
+              "pagina": "1",
+              "ok": true,
+              "recebidas": 20
+            },
+            {
+              "termos": "estágio desenvolvimento de sistemas",
+              "local": "Porto Alegre, RS",
+              "pagina": "1",
+              "ok": true,
+              "recebidas": 20
+            },
+            {
+              "termos": "desenvolvedor júnior",
+              "local": "Canoas, RS",
+              "pagina": "1",
+              "ok": true,
+              "recebidas": 20
+            }
+          ]
+        },
+        {
+          "id": "microsoft-learn",
+          "ok": true,
+          "completa": false
+        },
+        {
+          "id": "curadoria",
+          "ok": true,
+          "completa": true,
+          "teste": false
+        }
+      ],
+      "fontes_validadas": true,
+      "teste": false,
+      "execucao": "10",
+      "coletado_em": "2026-12-08T01:19:07.446Z",
+      "avisos": []
+    },
+    "limpeza": {
+      "entrada": 141,
+      "saida": 141,
+      "descartados": 0,
+      "duplicatas_removidas": 0,
+      "pendencias": 0
+    },
+    "catalogo": {
+      "registros": 141,
+      "abertos": 141,
+      "encerrados": 0,
+      "historicos": 0
+    },
+    "ia": {
+      "modelo": "IFstart TF-IDF + vizinho mais próximo (v1)",
+      "avaliado_em": "2026-12-07",
+      "por_perfil": {
+        "tds-uma-lacuna": {
+          "recomendacoes_ativas": 2,
+          "primeiras": [
+            "vaga-jooble-n3430407401405726875",
+            "vaga-jooble-3976763280367893866"
+          ],
+          "estados": {
+            "revisao": 38,
+            "recomendada": 2,
+            "inelegivel": 1
+          },
+          "com_capacitacao": 0
+        },
+        "tds-duas-lacunas": {
+          "recomendacoes_ativas": 2,
+          "primeiras": [
+            "vaga-jooble-n3430407401405726875",
+            "vaga-jooble-3976763280367893866"
+          ],
+          "estados": {
+            "revisao": 38,
+            "recomendada": 2,
+            "inelegivel": 1
+          },
+          "com_capacitacao": 0
+        }
+      }
+    }
+  },
+  "publicacao": {
+    "execucao": "10",
+    "coletado_em": "2026-12-08T01:19:07.446Z",
+    "resultado": {
+      "status": "preservado",
+      "motivo": "Publicação desativada no ambiente."
+    }
+  },
+  "copia_desativada": "unpublish:workflow executado após o teste; workflow_entity.active = 0 e nenhuma execução posterior."
+}
